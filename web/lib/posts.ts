@@ -36,6 +36,77 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "api-key-shown-on-screen-share",
+    title: "API key shown on a screen share: what to do first",
+    seoTitle: "API Key Shown on a Screen Share: What to Do First",
+    metaDescription:
+      "Revoke or rotate the key before anything else. The order to do it in, what AWS, Stripe, GitHub, OpenAI and Google say, and how to check if it was used.",
+    description:
+      "A real API key was on your shared screen. Revoke or rotate it first, before the recording or the cleanup. The order to work in, when to revoke at once and when to rotate with an overlap, what each provider's own page says, how to check whether the key was used, which copies to clean up, and what may make it less likely next time.",
+    date: "2026-11-30",
+    tags: ["Security", "Clipboard", "Linux"],
+    readingMinutes: 6,
+    related: ["lost-api-key-shown-once", "hide-clipboard-secrets-screen-sharing", "clipboard-manager-saving-passwords-linux"],
+    toc: [
+      { id: "first-revoke-or-rotate-the-key", title: "First: revoke or rotate the key" },
+      { id: "revoke-now-or-rotate-with-an-overlap", title: "Revoke now, or rotate with an overlap?" },
+      { id: "what-each-providers-page-says", title: "What each provider's page says" },
+      { id: "check-whether-it-was-used", title: "Check whether it was used" },
+      { id: "then-clean-up-the-copies", title: "Then clean up the copies" },
+      { id: "what-it-costs-you-your-own-sum", title: "What it costs you: your own sum" },
+      { id: "making-it-less-likely-next-time", title: "Making it less likely next time" },
+      { id: "where-a-clipboard-manager-fits-and-where-it-doesnt", title: "Where a clipboard manager fits, and where it doesn't" },
+    ],
+  },
+  {
+    slug: "copy-from-ssh-to-local-clipboard",
+    title: "How to copy from an SSH session to your local clipboard on Linux",
+    seoTitle: "Copy from SSH to Your Local Clipboard on Linux",
+    metaDescription:
+      "Pipe ssh into wl-copy, or use OSC 52 in kitty, Alacritty, foot and Konsole. Why OSC 52 does nothing in Ubuntu's terminals, plus tmux and Neovim.",
+    description:
+      "Running xclip on a server sets the server's clipboard, not yours. Four ways that reach your own: piping ssh output into wl-copy or xclip, selecting with the mouse, OSC 52, and X11 forwarding. Which terminals accept OSC 52 according to their own documentation or source, why it does nothing in Ubuntu's Ptyxis and GNOME Terminal, and what tmux and Neovim need.",
+    date: "2026-11-30",
+    tags: ["Linux", "Clipboard", "Wayland"],
+    readingMinutes: 5,
+    related: ["copy-paste-linux-terminal", "xclip-not-working-wayland", "copy-paste-not-working-vm-linux"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "pipe-the-output-to-your-own-clipboard", title: "Pipe the output to your own clipboard" },
+      { id: "copy-from-inside-the-session-with-osc-52", title: "Copy from inside the session with OSC 52" },
+      { id: "which-terminals-accept-it", title: "Which terminals accept it" },
+      { id: "inside-tmux", title: "Inside tmux" },
+      { id: "in-neovim-on-the-server", title: "In Neovim on the server" },
+      { id: "x11-forwarding-and-why-it-is-the-last-choice", title: "X11 forwarding, and why it is the last choice" },
+      { id: "letting-a-server-write-your-clipboard", title: "Letting a server write your clipboard" },
+      { id: "keeping-what-you-copied-from-the-server", title: "Keeping what you copied from the server" },
+    ],
+  },
+  {
+    slug: "copy-paste-not-working-vm-linux",
+    title: "Copy and paste not working between host and VM on Linux: the fix for each one",
+    seoTitle: "Copy Paste Not Working in a Linux VM: The Fix",
+    metaDescription:
+      "VirtualBox, GNOME Boxes, virt-manager and VMware each need a program in the guest to share the clipboard. Which one, the setting, and the Wayland catch.",
+    description:
+      "A virtual machine has its own clipboard, and a program inside the guest has to connect it to yours: Guest Additions for VirtualBox, spice-vdagent for GNOME Boxes, virt-manager and QEMU, open-vm-tools-desktop for VMware. The setting that is off by default, how to check the SPICE channel, what changed for Wayland and in which VirtualBox version, and SSH for when sharing can't work.",
+    date: "2026-11-30",
+    tags: ["Linux", "Ubuntu", "Clipboard"],
+    readingMinutes: 5,
+    related: ["copy-paste-linux-terminal", "copy-from-ssh-to-local-clipboard", "clipboard-shortcut-not-working-wayland"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "first-find-out-which-half-is-broken", title: "First, find out which half is broken" },
+      { id: "virtualbox", title: "VirtualBox" },
+      { id: "virtualbox-when-the-guest-or-host-uses-wayland", title: "VirtualBox when the guest or host uses Wayland" },
+      { id: "gnome-boxes-virt-manager-and-qemu-kvm", title: "GNOME Boxes, virt-manager and QEMU/KVM" },
+      { id: "vmware-workstation", title: "VMware Workstation" },
+      { id: "when-it-cant-be-made-to-work-use-ssh", title: "When it can't be made to work: use SSH" },
+      { id: "think-before-you-leave-it-on", title: "Think before you leave it on" },
+      { id: "clipboard-history-and-a-vm", title: "Clipboard history and a VM" },
+    ],
+  },
+  {
     slug: "copy-paste-linux-terminal",
     title: "How to copy and paste in the Linux terminal (and why Ctrl+V doesn't)",
     seoTitle: "Copy and Paste in the Linux Terminal: Every Shortcut",
@@ -815,6 +886,12 @@ export const POST_CONTENT: Record<
     import("@/content/blog/copy-paste-linux-terminal.mdx"),
   "paste-without-formatting-linux": () =>
     import("@/content/blog/paste-without-formatting-linux.mdx"),
+  "api-key-shown-on-screen-share": () =>
+    import("@/content/blog/api-key-shown-on-screen-share.mdx"),
+  "copy-from-ssh-to-local-clipboard": () =>
+    import("@/content/blog/copy-from-ssh-to-local-clipboard.mdx"),
+  "copy-paste-not-working-vm-linux": () =>
+    import("@/content/blog/copy-paste-not-working-vm-linux.mdx"),
 };
 
 /** Newest first. */

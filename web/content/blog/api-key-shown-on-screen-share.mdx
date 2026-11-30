@@ -1,0 +1,172 @@
+import { Callout } from "@/components/blog/callout";
+import { Screenshot } from "@/components/screenshot";
+
+You were sharing your screen and a real API key was on it. Maybe for a second, maybe while
+someone was recording. This page is the order to do things in, with each provider's own
+instructions. You don't need any particular tool for it.
+
+Every linked page below was read on 30 November 2026. Provider pages change, so follow the
+page over this summary.
+
+## First: revoke or rotate the key
+
+**Make the shown key stop working before you do anything else.** Not the recording, not the
+chat message, not the cleanup. Until the key is revoked, anyone who saw it can use it, and
+everything else on this list only tidies up around that.
+
+Two providers say it in almost those words. Stripe:
+["rotate it immediately even if you aren't sure anyone saw it"](https://docs.stripe.com/keys-best-practices).
+GitHub, writing about keys in a repository, asks you to consider any leaked secret
+["to be immediately compromised"](https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret)
+and calls revoking it the most important step.
+
+1. **Stop sharing.** Take the key off the screen.
+2. **Open the provider's key page** and find the key by its name or last characters. If you
+   can't reach that page, message the person who can, and don't paste the key into the
+   message.
+3. **Revoke or rotate it**, using the choice below.
+4. **Put the new key where the old one was used**, with your screen not shared.
+5. **Then** [check whether it was used](#check-whether-it-was-used) and clean up the copies.
+
+## Revoke now, or rotate with an overlap?
+
+**Revoke** stops the key at once, along with anything that depends on it. **Rotate** makes a
+new key, and with some providers the old one keeps working for a while, so nothing breaks,
+but the shown key works for that while too.
+
+- **Nothing important uses it** (a test key, a side project): revoke it now.
+- **It can move money, delete data or read customer data:** lean towards revoking now and
+  accepting the outage. That is a decision for whoever owns the system, so ask them, quickly.
+- **Production depends on it and the audience was small and known:** create the new key,
+  deploy it, and end the old one in the same sitting. Don't leave the overlap running for
+  days.
+
+## What each provider's page says
+
+- **AWS access keys.** AWS's steps for an exposed key are
+  [update the key, deactivate the original, check the application, then delete it](https://repost.aws/knowledge-center/potential-account-compromise),
+  and they say not to delete it at the deactivate step, so it can be switched back on.
+- **Stripe.** [Expiring a key](https://docs.stripe.com/keys) stops it. When rotating in the
+  Dashboard, the old and new keys can both work for up to 7 days; choosing **Now** as the
+  expiration [deletes the old key](https://docs.stripe.com/keys), which is the one you want here.
+- **GitHub personal access tokens.** In your settings, under **Personal access tokens**,
+  [click Delete next to the token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+  A revoked token [can't be restored](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation),
+  so you create a new one.
+- **OpenAI.** If you believe a key has leaked, ["rotate your key immediately from the API Keys page"](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety),
+  then update it in your applications.
+- **Claude API.** Anthropic recommends revoking it immediately: in the Console's API keys page, open the menu
+  next to the key and [select "Delete API key"](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure).
+- **Google Cloud API keys.** [Rotate key](https://docs.cloud.google.com/docs/authentication/api-keys)
+  creates a new key with the same restrictions. The old one goes only when you choose
+  **Delete the previous key**, so don't stop before that step.
+- **Cloudflare API tokens.** [Rolling a token](https://developers.cloudflare.com/fundamentals/api/how-to/roll-token/)
+  gives you a new secret with the same permissions and invalidates the previous one.
+
+For any other provider, search its documentation for "revoke", "rotate" or "roll".
+
+## Check whether it was used
+
+Do this after the key is dead, starting from the moment it was on screen.
+
+- **AWS:** IAM shows ["Last used" information](https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html)
+  for each access key, and GitHub's guide points to
+  [CloudTrail logs](https://docs.github.com/en/code-security/tutorials/remediate-leaked-secrets/remediating-a-leaked-secret)
+  for attempts to use a leaked AWS secret.
+- **Stripe:** the key's [request logs](https://docs.stripe.com/keys).
+- **GitHub:** your [security log](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log),
+  or the organization's audit log.
+- **Anything with usage billing:** the usage page, for calls you don't recognise.
+
+If you find use that isn't yours, it is no longer a shown key but a break-in. Tell whoever
+handles security where you work and contact the provider. Don't work through that alone from
+a blog post.
+
+## Then clean up the copies
+
+None of this replaces revoking. It stops a dead key from confusing someone later, and it
+matters more for whatever else was on that screen.
+
+- **The recording.** Ask whoever holds it to cut or delete that part. People may already have
+  watched it or have their own copy.
+- **The meeting chat and shared notes,** if the key was pasted there.
+- **Your shell history,** if you typed or pasted the key into a command.
+- **Your clipboard and its history,** if you copied it. Clearing one
+  [doesn't clear the other](/blog/clear-clipboard-linux).
+- **Everywhere the old key was saved:** `.env` files, CI settings, a teammate's laptop.
+
+## What it costs you: your own sum
+
+Being shown a key costs time even when nobody used it. If it helps to see how much, for
+example to decide whether the habits below are worth setting up, fill in your own numbers:
+
+```text
+minutes a day spent on the cleanup   ____
+÷ 60
+× days it took                       ____
+× your hourly rate                   ____
+= your estimate                      ____
+```
+
+**Estimate. Your numbers will differ.** Count the new key, the redeploy, the log check and
+the messages. It leaves out whatever a misused key could cost, which nobody can work out for
+you in advance.
+
+## Making it less likely next time
+
+No single habit prevents this. Each one can help:
+
+- **Share a window, not the whole screen.** What isn't in that window isn't shared.
+- **Use test keys in demos.** A placeholder such as `EXAMPLE_NOT_A_REAL_KEY` is enough for a
+  slide.
+- **Give keys less power and a shorter life.** OpenAI
+  [recommends keys with an expiration date](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety),
+  GitHub [recommends the same for tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation),
+  and Stripe's [restricted keys](https://docs.stripe.com/keys-best-practices) limit what a
+  key can do.
+- **Keep keys out of the places you open on a call:** a secrets manager or password manager
+  rather than a notes file.
+- **Know where your keys are used,** so that replacing one is a routine job.
+
+## Where a clipboard manager fits, and where it doesn't
+
+One way a key ends up on a shared screen is a clipboard history: you open it to find a link,
+and this morning's key is in the list.
+
+We make Clipmer, a clipboard manager for Linux, so weigh this section accordingly. In it you
+can hide an entry from its **⋯** menu, and this is in the free version. A hidden entry shows
+as ten dots, search skips it, and choosing it still copies the real text.
+
+<Screenshot shot="history" />
+
+Its limits:
+
+- **Hiding is by hand.** A key you just copied is visible until you hide it.
+- **It is on screen only.** The history is a plain-text file on your disk that isn't
+  encrypted, and a hidden entry is stored there like any other.
+- **It only covers Clipmer's own window.** A key in your terminal, your editor or a browser
+  tab is as visible as before, and so is a key you paste.
+- **It reduces the chance of this one mistake. It doesn't prevent a leak,** and a key that was
+  shown still has to be revoked.
+- The free version shows your last 100 entries. It is source-available under PolyForm Strict
+  1.0.0, runs on x86_64 Linux and is tested on Ubuntu with GNOME.
+
+Alternatives, depending on what you want:
+
+- **Keep marked passwords out of the history.** CopyQ
+  [doesn't store clipboard data marked as secret](https://copyq.readthedocs.io/en/latest/security.html)
+  by password managers that set the mark, and KDE Plasma's Klipper
+  [has skipped it since 2018](https://phabricator.kde.org/R120:637cd0bf62e419b8038cb9b1565089fbd341ee7a).
+  Clipmer doesn't read that mark, so for this they are the better choice. A key copied from a
+  web page usually isn't marked, so it doesn't help there.
+- **Keep no history.** Then there is no list to open by accident.
+
+[Hiding clipboard secrets before a screen share](/blog/hide-clipboard-secrets-screen-sharing)
+has the steps for before a call, and
+[a key that was shown once and lost](/blog/lost-api-key-shown-once) is the other half of this
+problem.
+
+<Callout type="note" title="Update log">
+  30 November 2026: first published. Provider instructions read from their own pages the same
+  day.
+</Callout>

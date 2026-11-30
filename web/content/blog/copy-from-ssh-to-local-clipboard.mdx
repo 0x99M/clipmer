@@ -1,0 +1,157 @@
+import { Callout } from "@/components/blog/callout";
+
+You're logged in to a server over SSH, the text you need is on its screen, and you want it
+on the clipboard of the computer in front of you. Running `xclip` or `wl-copy` on the server
+doesn't do that: they set the clipboard of the machine they run on.
+
+There are four ways that work. Which one is easiest depends mostly on your terminal, and on
+Ubuntu the answer that gets recommended most often, OSC 52, does nothing in the default
+terminals. The sources next to each claim were read on 30 November 2026.
+
+## The short answer
+
+- **From any terminal:** run the command through SSH and pipe the output into your own
+  clipboard tool. On Wayland:
+
+  ```bash
+  ssh user@server 'cat /etc/hostname' | wl-copy
+  ```
+
+  On X11, end it with `| xclip -selection clipboard` instead.
+- **A few lines that are already on screen:** select them with the mouse and press
+  **Ctrl + Shift + C**. Your terminal does the copying, so it doesn't matter that the text
+  came from a server.
+- **From inside the session, in kitty, Alacritty, WezTerm, foot, Ghostty or Konsole:** OSC 52.
+- **In Ubuntu's own terminals (Ptyxis, GNOME Terminal):** use the first two. OSC 52 isn't
+  supported there.
+
+## Pipe the output to your own clipboard
+
+`ssh` can run one command and hand you its output, so the copying can happen on your side
+of the connection. The part in quotes runs on the server; everything after the pipe runs on
+your computer:
+
+```bash
+ssh user@server 'journalctl -u nginx -n 50 --no-pager' | wl-copy
+```
+
+`wl-copy` copies whatever it is piped, as the
+[wl-clipboard README](https://github.com/bugaevc/wl-clipboard#readme) shows. On Ubuntu,
+`sudo apt install wl-clipboard` installs it, or `sudo apt install xclip` for X11.
+
+For a whole file, the same shape works: `ssh user@server 'cat path/to/file' | wl-copy`. It
+opens a second connection, so run it in a local tab and leave your session where it is.
+
+## Copy from inside the session with OSC 52
+
+OSC 52 is an escape sequence. A program prints it, and the terminal that receives it, which
+is the one on your own computer, puts the enclosed text on your clipboard. xterm's
+[control sequence reference](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html)
+defines it: the text is base64-encoded between a selection letter and an end marker. It
+travels with the rest of the output, so the tmux wiki points out that it
+["works over an ssh(1) connection even if X11 forwarding is not configured"](https://github.com/tmux/tmux/wiki/Clipboard).
+
+Put this in `~/.bashrc` **on the server**:
+
+```bash
+osc52() { printf '\033]52;c;%s\a' "$(base64 -w0)"; }
+```
+
+Then pipe anything into it:
+
+```bash
+cat /etc/hostname | osc52
+```
+
+`base64 -w0` is the GNU version, which is what a normal Linux server has. The `-w0` matters:
+without it, the encoded text is broken into lines.
+
+We checked the bytes this function prints. We did not run it through every terminal below,
+so the support list comes from each project's own documentation or source code.
+
+## Which terminals accept it
+
+- **kitty:** yes. Its default is ["to allow writing to the clipboard and primary selection and to ask for permission when a program tries to read"](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.clipboard_control).
+- **Alacritty:** yes. The [`osc52` setting](https://alacritty.org/config-alacritty.html)
+  defaults to `"OnlyCopy"`: programs can write the clipboard and can't read it.
+- **Ghostty:** yes. By default it [allows writing and asks before reading](https://ghostty.org/docs/config/reference#clipboard-read).
+- **WezTerm:** yes. It [allows setting the clipboard and ignores requests to read it](https://wezterm.org/escape-sequences.html).
+- **foot:** yes, in both directions: [`osc52` defaults to `enabled`](https://codeberg.org/dnkl/foot/src/branch/master/doc/foot.ini.5.scd),
+  which lets programs read your clipboard too. `copy-enabled` is the write-only value.
+- **Konsole:** yes for writing, in [its current source](https://github.com/KDE/konsole/blob/master/src/Vt102Emulation.cpp).
+  An older Konsole from a long-term release may not have it.
+- **xterm:** off by default. [Its manual](https://invisible-island.net/xterm/manpage/xterm.html)
+  lists `SetSelection` among the operations disabled while `allowWindowOps` is false, which
+  is its default.
+- **Ptyxis, GNOME Terminal and other VTE terminals:** no. In
+  [VTE 0.84.0](https://github.com/GNOME/vte/blob/0.84.0/src/vteseq.cc), the version
+  [in Ubuntu 26.04](https://launchpad.net/ubuntu/resolute/+source/vte2.91), the sequence is in the list of ones that are received and ignored. The development
+  version still had it there when we looked.
+
+## Inside tmux
+
+tmux sits between the program and your terminal, so it has to pass the sequence on. Its
+`set-clipboard` option decides that. The default, `external`, makes text copied in tmux's own
+copy mode reach your clipboard but
+["forbids applications inside from doing so"](https://github.com/tmux/tmux/wiki/Clipboard),
+which is why the `osc52` function appears to do nothing inside tmux. To let it through:
+
+```bash
+tmux set -s set-clipboard on
+```
+
+The same wiki page warns about that setting: with it on, any command that can write to a
+tmux pane can set your clipboard. Copy mode works without it.
+
+## In Neovim on the server
+
+Neovim bundles an OSC 52 clipboard provider. It
+[detects support and uses it](https://neovim.io/doc/user/provider/#clipboard-osc52) when no
+other clipboard tool is found and the `clipboard` option isn't set. To force it:
+
+```lua
+vim.g.clipboard = 'osc52'
+```
+
+Its documentation adds that a multiplexer such as tmux may stop the detection, and that not
+every terminal allows reading, so paste with your terminal's own paste shortcut instead of
+`"+p`.
+
+## X11 forwarding, and why it is the last choice
+
+`ssh -X user@server` lets an X11 program on the server, such as `xclip`, reach the display
+on your computer. The server needs `xclip` installed, and
+[`X11Forwarding`](https://man.openbsd.org/sshd_config#X11Forwarding) switched on in its SSH
+configuration. The
+[ssh manual](https://man.openbsd.org/ssh#X) asks for caution: someone who can bypass file
+permissions on the server "can access the local X11 display through the forwarded
+connection" and may be able to monitor keystrokes. Use it on a server you would trust with
+that, or don't use it for this.
+
+## Letting a server write your clipboard
+
+With OSC 52 enabled for writing, anything that prints to your terminal can replace what is
+on your clipboard, including a log line you only displayed. foot's manual says programs on a
+remote system ["may be untrusted, and you might consider disabling the host clipboard access"](https://codeberg.org/dnkl/foot/src/branch/master/doc/foot.ini.5.scd).
+Two habits can help: leave reading disabled, and look at what you paste before you press
+Enter in a shell.
+
+## Keeping what you copied from the server
+
+All of these replace whatever was on the clipboard before. A clipboard history on your own
+computer keeps the earlier copies.
+
+Clipmer is ours, so weigh this accordingly. It records text that reaches your desktop's
+clipboard, whichever program put it there, so there is nothing to install on the server. It
+doesn't record text you only highlighted. Its history is a plain-text file that isn't
+encrypted, so a password or key you copied from a server is in there until you delete the
+entry. [GNOME and KDE have other options](/blog/best-clipboard-manager-wayland), and
+[on Plasma one is already built in](/blog/kde-plasma-clipboard-history-not-working).
+
+For copying within a local terminal, see
+[copy and paste in the Linux terminal](/blog/copy-paste-linux-terminal).
+
+<Callout type="note" title="Update log">
+  30 November 2026: first published. Terminal support read from each project's documentation
+  or source the same day.
+</Callout>

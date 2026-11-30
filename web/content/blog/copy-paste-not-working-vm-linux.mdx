@@ -1,0 +1,181 @@
+import { Callout } from "@/components/blog/callout";
+
+You copied something on your computer, clicked into a virtual machine, and it won't paste.
+That is normal for a fresh VM. The guest has its own desktop and its own clipboard, and the
+two are only connected if a program inside the guest connects them.
+
+Find your VM software below. The documentation linked next to each step was read on
+30 November 2026. We read the documentation for this page; we did not run every combination
+of host and guest.
+
+## The short answer
+
+- **VirtualBox:** install the Guest Additions in the guest, then choose **Devices → Shared
+  Clipboard → Bidirectional**. It is off by default.
+- **GNOME Boxes, virt-manager, QEMU/KVM:** install `spice-vdagent` in the guest, and use a
+  SPICE display with a SPICE agent channel.
+- **VMware:** install `open-vm-tools-desktop` in the guest. The package without `-desktop`
+  isn't enough.
+- **Then restart the guest,** or at least log out and back in, so the new program starts.
+- **In a terminal,** paste with **Ctrl + Shift + V**.
+  [Ctrl + V does something else there](/blog/copy-paste-linux-terminal), and that alone
+  explains a good share of "paste doesn't work in my VM".
+
+## First, find out which half is broken
+
+1. Inside the guest, copy a word and paste it inside the guest. If that fails, the problem
+   isn't the sharing.
+2. Copy on the host, paste into a plain text editor in the guest. Then try the other way.
+3. If one direction works, look at the direction setting. If neither does, look at the
+   agent in the guest.
+
+## VirtualBox
+
+VirtualBox needs two things, and the setting alone isn't enough.
+
+**The setting.** The manual says
+["For security reasons, the shared clipboard is disabled by default"](https://www.virtualbox.org/manual/topics/BasicConcepts.html).
+Change it while the VM is running, in **Devices → Shared Clipboard**. The
+[four choices](https://www.virtualbox.org/manual/topics/guestadditions.html) are Disabled,
+Host To Guest, Guest To Host and Bidirectional. Or from the host's terminal, with the VM
+running and its own name in place of `my-vm`:
+
+```bash
+VBoxManage controlvm "my-vm" clipboard mode bidirectional
+```
+
+That is the form in the
+[VBoxManage manual](https://www.virtualbox.org/manual/topics/vboxmanage.html).
+
+**The Guest Additions.** The same manual says the feature requires them
+[to be installed in the VM](https://www.virtualbox.org/manual/topics/guestadditions.html),
+and asks for the latest version. In an Ubuntu guest you can install Ubuntu's own packages,
+which are in the
+[`multiverse` section](https://launchpad.net/ubuntu/resolute/+source/virtualbox):
+
+```bash
+sudo apt install virtualbox-guest-utils virtualbox-guest-x11
+```
+
+Restart the guest afterwards. If the host's VirtualBox is newer than the guest's Additions,
+install the matching ones from the disc that
+[**Devices → Insert Guest Additions CD Image**](https://www.virtualbox.org/manual/topics/guestadditions.html)
+puts in the guest.
+
+## VirtualBox when the guest or host uses Wayland
+
+Wayland support here is recent and still changing, so the version matters. From VirtualBox's
+own changelogs:
+
+- **7.1.0** (September 2024) [added Wayland support for clipboard sharing](https://www.virtualbox.org/wiki/Changelog-7.1)
+  on Linux hosts and guests.
+- **7.2.8** (April 2026) [fixed sharing between a Wayland guest and a Windows host](https://www.virtualbox.org/wiki/Changelog-7.2).
+- **7.2.10** (June 2026) [added initial support for Plasma on Wayland guests](https://www.virtualbox.org/wiki/Changelog-7.2),
+  through the Extended Data Control protocol.
+- **7.2.16** (August 2026) [lists more improvements in Wayland clipboard handling](https://www.virtualbox.org/wiki/Changelog-7.2).
+
+The 7.1 series is
+[marked as no longer supported](https://www.virtualbox.org/wiki/Changelog-7.1). So on a
+Wayland guest, update VirtualBox on the host and the Additions in the guest before trying
+anything else. If it still doesn't work and the guest's login screen offers an X11 session,
+trying that one is a quick way to tell whether Wayland is the cause.
+
+## GNOME Boxes, virt-manager and QEMU/KVM
+
+These share the clipboard through SPICE. The
+[SPICE manual](https://www.spice-space.org/spice-user-manual.html) says that installing the
+SPICE vdagent in the guest lets you copy and paste between guest and client, and that the VM
+must also have a virtio serial device and a `spicevmc` channel.
+
+**In the guest,** on Ubuntu or Debian:
+
+```bash
+sudo apt install spice-vdagent
+systemctl status spice-vdagentd
+```
+
+Then log out and back in: the [manual page](https://manpages.ubuntu.com/manpages/resolute/en/man1/spice-vdagent.1.html)
+says the per-session half starts automatically with the desktop.
+
+**Check that the channel exists,** still in the guest:
+
+```bash
+ls /dev/virtio-ports/
+```
+
+You should see `com.redhat.spice.0`, which is the port the
+[manual page](https://manpages.ubuntu.com/manpages/resolute/en/man1/spice-vdagent.1.html)
+names as the agent's default. If it isn't there, add it in virt-manager: open the VM's
+details, choose **Add hardware**, add a **Channel** device, and pick
+[the type "Spice agent (spicevmc)"](https://www.spice-space.org/spice-user-manual.html).
+
+**Check the display.** For a SPICE display, libvirt's copy and paste is
+[enabled by default, and `copypaste='no'` turns it off](https://libvirt.org/formatdomain.html#graphical-framebuffers).
+If the VM's XML has that line, remove it.
+
+**On a Wayland guest, expect less.** The agent's
+[manual page](https://manpages.ubuntu.com/manpages/resolute/en/man1/spice-vdagent.1.html)
+calls it an X11 session agent and promises copy and paste with "the active X11 session". It
+may still work on Wayland, but the documentation doesn't promise it.
+
+## VMware Workstation
+
+The [open-vm-tools README](https://github.com/vmware/open-vm-tools#readme) lists copying and
+pasting text, graphics and files between guest and host among the things it does. It also
+explains why people who installed it still can't paste: most
+distributions split it, with `open-vm-tools` as the core package and `open-vm-tools-desktop`
+as an additional one. In Ubuntu 26.04's packages we checked, the copy-and-paste plugin
+(`libdndcp.so`) is only in the second. In an Ubuntu guest:
+
+```bash
+sudo apt install open-vm-tools-desktop
+```
+
+Then restart the guest.
+
+## When it can't be made to work: use SSH
+
+A server guest with no desktop has no clipboard to share. For text, the network is often
+quicker than fixing the sharing. With SSH running in the guest, send text in from your host:
+
+```bash
+wl-paste | ssh user@vm 'cat > pasted.txt'
+```
+
+and bring text out:
+
+```bash
+ssh user@vm 'cat file.txt' | wl-copy
+```
+
+On X11, use `xclip -selection clipboard -o` and `xclip -selection clipboard` in place of
+`wl-paste` and `wl-copy`. [Copying from SSH to your own clipboard](/blog/copy-from-ssh-to-local-clipboard)
+goes through the other ways.
+
+## Think before you leave it on
+
+A shared clipboard is a hole in the wall between two computers, which is why VirtualBox
+[ships with it off "for security reasons"](https://www.virtualbox.org/manual/topics/BasicConcepts.html).
+With it in both directions, a password you copy on the host is readable inside the guest. If
+the VM is there to run something you don't trust, leave it disabled, or use one direction.
+
+## Clipboard history and a VM
+
+Once sharing works, text copied in the guest arrives on your host's clipboard, and a
+clipboard manager on the host may record it. Not all will: CopyQ's documentation says
+virtualization tools such as VMware or VirtualBox
+[often mark clipboard content as secret](https://copyq.readthedocs.io/en/latest/security.html),
+and by default CopyQ doesn't store what is marked. If copy and paste works but nothing shows
+up in your history, that may be why.
+
+Clipmer is ours, so weigh this accordingly. It records text that reaches the desktop's
+clipboard, on the machine where it runs, and doesn't connect two machines: it has no sync,
+and it won't fix sharing that isn't working. It doesn't read that secret mark. It keeps text only, so shared images and files
+aren't recorded, and its history file isn't encrypted. We haven't tested it inside each of
+the VMs above. [Other clipboard managers](/blog/best-clipboard-manager-wayland) are compared
+by desktop.
+
+<Callout type="note" title="Update log">
+  30 November 2026: first published. Settings and versions read from each project's
+  documentation the same day.
+</Callout>
