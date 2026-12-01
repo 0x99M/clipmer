@@ -30,7 +30,7 @@ const STATIC_PAGES = [
   // its lastmod.
   { path: "/wayland-clipboard-support", lastModified: MATRIX_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
   { path: "/changelog", lastModified: LATEST_RELEASE, changeFrequency: "monthly", priority: 0.6 },
-  { path: "/privacy", lastModified: "2026-04-25", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", lastModified: "2026-12-01", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", lastModified: "2026-08-01", changeFrequency: "yearly", priority: 0.3 },
   { path: "/refund", lastModified: "2026-08-01", changeFrequency: "yearly", priority: 0.3 },
   { path: "/contact", lastModified: "2026-08-01", changeFrequency: "yearly", priority: 0.3 },

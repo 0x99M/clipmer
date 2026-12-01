@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <LegalLayout title="Privacy Policy">
-      <p>Last updated: April 2026</p>
+      <p>Last updated: December 2026</p>
 
       <p>
         Clipmer is operated by <strong>0x99M</strong> (&quot;we&quot;,
@@ -45,6 +45,11 @@ export default function PrivacyPage() {
       <p>
         The Clipmer website (clipmer.app) does not use cookies or third-party
         analytics. We do not track your browsing behavior.
+      </p>
+      <p>
+        Our host, Railway, shows us from its own count of requests how many
+        times each page of this website was requested: totals for each page,
+        which identify no one. We read them to see which pages people use.
       </p>
 
       <h2>Purchases</h2>
