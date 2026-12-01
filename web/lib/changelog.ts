@@ -25,6 +25,21 @@ export type Release = {
  */
 export const CHANGELOG: Release[] = [
   {
+    version: "3.6.4",
+    date: "2026-12-01",
+    highlight: "No more spellcheck dictionary download",
+    changes: [
+      {
+        type: "fixed",
+        text: "The first time Clipmer started on a computer, the browser engine it is built on downloaded an English spellcheck dictionary from Google's servers. Clipmer never asked for it and no clipboard content was sent, but it was a network request, and Clipmer is meant to make none. The engine can no longer look up any internet address, so the download can't happen. We checked a fresh install: it made no DNS lookups and opened no connections.",
+      },
+      {
+        type: "changed",
+        text: "Spelling underlines are gone from the search, folder and note fields, since they depended on that dictionary.",
+      },
+    ],
+  },
+  {
     version: "3.6.3",
     date: "2026-11-25",
     highlight: "The AppImage starts on current Ubuntu",

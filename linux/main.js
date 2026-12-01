@@ -64,6 +64,26 @@ if (shouldDisableSandbox()) {
   app.commandLine.appendSwitch('no-sandbox');
 }
 
+// Clipmer needs no network, so Chromium is not allowed to resolve any hostname.
+//
+// Without this the app did make one request of its own accord: Chromium's
+// spellchecker fetches its dictionary from Google's servers (redirector.gvt1.com)
+// the first time a profile starts. Turning the spellchecker off does not stop
+// that, neither `spellcheck: false` on the window nor setSpellCheckerEnabled(false)
+// on the session, because the download starts while the session is being created,
+// before any JavaScript can reach it. Both were tried and both still downloaded
+// en-US-10-1.bdic. A command-line switch is the only thing that is early enough,
+// and this one covers whatever else Chromium might try, not just the dictionary.
+//
+// Nothing the app does needs a lookup: the window is a file:// page whose CSP
+// has connect-src 'none', and the links to clipmer.app are handed to the user's
+// browser by shell.openExternal().
+//
+// To check it after an Electron upgrade, start with an empty profile under
+// `strace -f -e trace=network` and look for a connect() to port 53 or 443, or
+// a Dictionaries/*.bdic file in the profile. There must be neither.
+app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND');
+
 // ─── Persistence ────────────────────────────────────────────────────────────────
 
 const store = new Store({
@@ -167,6 +187,10 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       preload: path.join(__dirname, 'preload.js'),
+      // The dictionary can no longer be downloaded (see host-resolver-rules
+      // above), so a new install would have no spellchecker while an old one
+      // kept the dictionary it already fetched. Off for everyone instead.
+      spellcheck: false,
     },
   });
 
