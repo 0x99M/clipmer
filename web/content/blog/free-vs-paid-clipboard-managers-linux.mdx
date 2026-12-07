@@ -1,0 +1,173 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { Screenshot } from "@/components/screenshot";
+
+Most clipboard managers on Linux are free, and a few charge, including the one we make. This
+page lists what the paid ones cost and what the money adds, what the free ones already do,
+and a way to work out whether paying makes sense for you. You don't need to install any
+particular tool to use it.
+
+Every price and feature below was read on the project's own page on 7 December 2026. Prices
+change, so check the linked page before you pay for anything. We haven't installed or tested
+the paid tools other than our own.
+
+## The short answer
+
+- **Free covers most needs.** Every common Linux desktop has a free clipboard history with
+  search, and the free [CopyQ](https://github.com/hluk/CopyQ) also has tabs, notes, tags,
+  scripting and [encrypted tabs](https://copyq.readthedocs.io/en/latest/password-protection.html).
+- **What the paid ones add is narrower:** syncing to your phone and other computers, a much
+  larger history, or one developer's take on the window and its features.
+- **The time a clipboard history can give back comes from having a history at all, free or
+  paid.** So compare a paid tool with the best free one for your desktop, not with nothing.
+  [The worksheet below](#work-out-whether-paying-makes-sense-for-you) does that.
+
+## The free ones, and where they ask for support
+
+<SupportTable
+  headers={["Tool", "Desktop", "Licence", "Default history", "Supported by"]}
+  rows={[
+    { name: "CopyQ", cells: ["Any, with caveats on GNOME", "GPL-3.0", "200 per tab", "Liberapay donations"] },
+    { name: "GPaste", cells: ["GNOME", "BSD-2-Clause", "300", "GitHub Sponsors, PayPal"] },
+    { name: "Clipboard Indicator", cells: ["GNOME", "MIT", "15", "No donation link"] },
+    { name: "Clipboard History", cells: ["GNOME", "MIT", "1000", "GitHub Sponsors"] },
+    { name: "Copyous", cells: ["GNOME 48 to 51", "GPL-3.0", "Not checked", "No donation link"] },
+    { name: "Klipper", cells: ["KDE Plasma", "GPL-2.0 or later", "20", "Donations to KDE"] },
+    { name: "cliphist", cells: ["Hyprland, Sway and similar", "GPL-3.0", "750", "GitHub Sponsors"] },
+  ]}
+  caption="Read on 7 December 2026 from each project's repository, settings schema or app page; sources are linked below. Every default history size can be raised in settings."
+/>
+
+Sources: CopyQ's [README](https://github.com/hluk/CopyQ) and
+[default](https://github.com/hluk/CopyQ/blob/master/src/common/appconfig.h);
+[GPaste](https://github.com/Keruspe/GPaste) and its
+[settings schema](https://github.com/Keruspe/GPaste/blob/master/data/gsettings/org.gnome.GPaste.gschema.xml);
+[Clipboard Indicator](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator) and
+[its schema](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/blob/master/schemas/org.gnome.shell.extensions.clipboard-indicator.gschema.xml);
+[Clipboard History](https://github.com/SUPERCILEX/gnome-clipboard-history) and
+[its schema](https://github.com/SUPERCILEX/gnome-clipboard-history/blob/master/schemas/org.gnome.shell.extensions.clipboard-history.gschema.xml);
+[Copyous](https://extensions.gnome.org/extension/8834/copyous/) and
+[its repository](https://github.com/boerdereinar/copyous);
+Klipper's [source](https://invent.kde.org/plasma/plasma-workspace/-/blob/master/klipper/klipper.cpp),
+[settings](https://invent.kde.org/plasma/plasma-workspace/-/blob/master/klipper/klipper.kcfg), and
+KDE's [donation page](https://kde.org/donate/); [cliphist](https://github.com/sentriz/cliphist).
+
+One of them is winding down: Clipboard History says it is
+["in maintenance mode"](https://github.com/SUPERCILEX/gnome-clipboard-history) and being
+replaced by its author's Ringboard. Which ones work on your desktop at all is a separate
+question, and [the per-compositor guide](/blog/best-clipboard-manager-wayland) answers it.
+
+If a free tool saves you time and you want to pay for it, its donation link is the most
+direct way to do that.
+
+## What the free ones already do
+
+Some things people expect to pay for are already free:
+
+- **Encryption at rest.** CopyQ has had built-in
+  [encrypted tabs since version 14.0.0](https://copyq.readthedocs.io/en/latest/password-protection.html),
+  and GPaste has an [optional encrypted history](https://github.com/Keruspe/GPaste).
+- **Skipping passwords.** CopyQ
+  [doesn't store clipboard data that password managers mark as secret](https://copyq.readthedocs.io/en/latest/security.html),
+  and GPaste lets you [mark an item as a password](https://github.com/Keruspe/GPaste) so it
+  shows as a name.
+- **Notes, tags and groups.** CopyQ has
+  [tabs, notes and tags](https://github.com/hluk/CopyQ); Clipboard Indicator has
+  [tags and pinned items](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator).
+- **A long history.** Clipboard History keeps 1,000 entries by default and allows up to
+  [100,000](https://github.com/SUPERCILEX/gnome-clipboard-history/blob/master/schemas/org.gnome.shell.extensions.clipboard-history.gschema.xml).
+- **Syncing between devices.** The desktop app of
+  [CrossPaste](https://github.com/CrossPaste/crosspaste-desktop) is free under AGPL-3.0 and
+  syncs across Linux, Windows and macOS, and
+  [KDE Connect](https://invent.kde.org/network/kdeconnect-kde/-/raw/master/README.md) and
+  [GSConnect](https://github.com/GSConnect/gnome-shell-extension-gsconnect) share the clipboard
+  with your phone.
+
+## The paid ones with a Linux version
+
+These are the ones we found with a Linux download and a price on their own site. All of them
+also have a free version or a trial.
+
+- **[Clypy](https://www.clypy.app/pricing).** Free with unlimited local history. Lifetime
+  Pro is a one-time payment: the page gives the regular price as $29.99 plus tax, and showed
+  an offer price on the day we read it. Pro adds syncing, encrypted backups and the mobile
+  apps. Its [download page](https://www.clypy.app/download) lists a .deb, an .rpm and an
+  AppImage.
+- **[Planck](https://www.planckapp.com/pricing).** The free Community Edition keeps 100
+  items. Max is a subscription, shown at $19.99 a year, and raises that to 10,000 items. Its
+  [download page](https://www.planckapp.com/download) lists a .deb, an .rpm and an AppImage.
+- **[klipa](https://klipa.peterdsp.dev/).** €1.99 once after a 7-day trial, with the
+  licence sold on Ko-fi. Its site lists an AppImage, .deb and .rpm; the release page it links
+  to didn't open for us, so we couldn't check the files.
+- **Clipmer**, which we make, is [below](#where-clipmer-fits).
+
+Read each paid tool's privacy page too. Syncing means your clips leave your computer, and
+your clipboard often holds passwords and tokens.
+
+## Work out whether paying makes sense for you
+
+This needs ten minutes and a week of normal work.
+
+1. **Write down what you actually want.** For example: find a command from yesterday, keep
+   five snippets you paste every day, hide a token before a call, have it on your phone.
+2. **Install the free tool that covers the most of it** on your desktop, and raise its
+   history size.
+3. **Use it for a week** and note what you still miss.
+4. **If something is missing, look for it in a paid tool's feature list,** not on its home
+   page, and check it runs on your desktop.
+5. **Then put a number on the missing part only:**
+
+```text
+times a day the missing feature would help    ____
+× minutes it would save each time             ____
+× working days a year                         ____
+÷ 60
+= hours a year                                ____
+
+price per year (or one-time ÷ years you expect to use it)   ____
+```
+
+**Estimate. Your numbers will differ.** Count only the difference between the paid tool and
+the free one you tried. Whether those hours are worth the price is yours to decide.
+
+**Worked example, made-up numbers.** Someone wants their snippets on their phone too. They
+reckon it would help 2 times a day, saving 1 minute each time, on 220 working days:
+2 × 1 × 220 ÷ 60 ≈ 7 hours a year, set against the price of the one tool that does it. A
+different person, whose free tool already does everything on their list, gets 0, and paying
+adds nothing for them.
+
+## Where Clipmer fits
+
+We make Clipmer, a clipboard manager for Linux, so weigh this section accordingly.
+
+The free version keeps a history of your text copies, opens with **Ctrl + Shift + D**,
+filters as you type, and can hide an entry so it shows as dots on a shared screen. Clipmer
+Pro is [a one-time $9](/pro) and adds:
+
+- folders and notes under each entry, and search that includes the notes;
+- an encrypted backup file you can restore from;
+- 200 entries in the list instead of 100;
+- a minimal view.
+
+<Screenshot shot="folders" />
+
+Its limits, which no payment changes:
+
+- **Text only.** No images.
+- **No syncing.** Nothing goes to your phone or another computer.
+- **Hiding is on screen only.** The history on your disk is a plain file that isn't
+  encrypted; only the backup file is.
+- **Auto-paste works on GNOME only,** is off by default, and works by pressing Ctrl+V for
+  you, so it isn't for terminals.
+- **Linux on x86_64 only,** tested on Ubuntu with GNOME.
+- **Source-available, not open source.** It is under PolyForm Strict 1.0.0. Every free tool
+  in the table above is free software, and if that matters to you, choose one of them.
+
+Pro may be worth it if you're on GNOME and want folders, notes and hidden entries in one
+window. If you want images, sync or a free licence, one of the other tools on this page fits
+better.
+
+<Callout type="note" title="Update log">
+  7 December 2026: first published. Every price, licence and default was read on the
+  project's own page or source the same day.
+</Callout>

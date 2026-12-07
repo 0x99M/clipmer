@@ -1,0 +1,169 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { Screenshot } from "@/components/screenshot";
+
+Ditto is the clipboard manager a lot of people bring with them from Windows, and it has no
+Linux version. This page maps the parts of Ditto people miss most to the Linux tools that
+come closest, and is plain about where nothing comes close.
+
+Every link below was read on 7 December 2026. Projects change, so follow the linked page
+over this summary.
+
+## The short answer
+
+- **Ditto doesn't run on Linux.** Its README calls it
+  ["an extension to the standard windows clipboard"](https://github.com/sabrogden/Ditto),
+  and every way it offers to install it is a Windows one. Requests for a Linux version are
+  open in its issue tracker, [for example #883](https://github.com/sabrogden/Ditto/issues/883),
+  with no answer from the maintainer. We haven't tested it under Wine and wouldn't rely on
+  that for a program that sees every copy.
+- **The closest overall is [CopyQ](https://github.com/hluk/CopyQ).** It has tabs where
+  Ditto has groups, pinned items, search, notes, images and scripting, and it also runs on
+  Windows, so you can keep one tool on both machines.
+- **On GNOME,** GPaste or the Clipboard Indicator extension; **on KDE Plasma,** Klipper,
+  which is already installed; **on Hyprland or Sway,** cliphist. Which ones work at all
+  depends on your desktop, and
+  [the per-compositor guide](/blog/best-clipboard-manager-wayland) has the details.
+- **Sending clips to another computer,** Ditto's "Friends" feature, has no built-in
+  equivalent in any of these. [The workarounds are below](#sending-clips-to-another-computer).
+
+## What each Ditto feature maps to
+
+<SupportTable
+  headers={["Ditto feature", "CopyQ", "GPaste (GNOME)", "Clipboard Indicator (GNOME)", "Klipper (KDE)"]}
+  rows={[
+    { name: "History of every copy", cells: ["Yes, 200 by default", "Yes, 300 by default", "Yes, 15 by default", "Yes, 20 by default"] },
+    { name: "Groups", cells: ["Tabs", "Named histories", "Tags", "No"] },
+    { name: "Items that are never deleted", cells: ["Pinned items", "Favourites", "Pinned items", "Starred items (Plasma 6.5 and later)"] },
+    { name: "Search", cells: ["Yes", "Yes", "Yes, including regex", "Yes"] },
+    { name: "Images", cells: ["Yes", "Yes", "Yes", "Yes, if switched on"] },
+    { name: "Send to another computer", cells: ["Sync a tab to a folder", "No", "No", "No"] },
+  ]}
+  caption="Checked on 7 December 2026 against each project's documentation or source; the defaults are from source and every one can be raised in settings. The sections below link the sources."
+/>
+
+All four can search: CopyQ [filters items](https://github.com/hluk/CopyQ) as you type,
+GPaste has [search](https://github.com/Keruspe/GPaste), Clipboard Indicator's
+[search takes regular expressions](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator),
+and Klipper's popup has a
+[search field](https://invent.kde.org/plasma/plasma-workspace/-/blob/master/klipper/declarative/qml/ClipboardMenu.qml).
+
+## Groups and items that stay
+
+In Ditto you can file clips into groups, and a clip in a group, or one marked "never auto
+delete", is [kept when old clips are cleared](https://github.com/sabrogden/Ditto/wiki/Auto-Delete).
+
+- **CopyQ:** each tab is its own list, and its README lists tabs, notes and tags among its
+  [features](https://github.com/hluk/CopyQ). A
+  [pinned item](https://copyq.readthedocs.io/en/latest/pin-items.html) stays where it is and
+  isn't removed when the tab fills up.
+- **GPaste:** you can keep several [named histories](https://github.com/Keruspe/GPaste) and
+  switch between them, and favourite items are never dropped.
+- **Clipboard Indicator:** items can be
+  [pinned and tagged](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator).
+- **Klipper** has no groups; it keeps one list. Since Plasma 6.5 you can
+  [star an item](https://invent.kde.org/plasma/plasma-workspace/-/blob/v6.5.0/klipper/historymodel.h),
+  and clearing the history keeps starred ones. Images are kept only if
+  [Save images](https://invent.kde.org/plasma/plasma-workspace/-/raw/master/klipper/klipper.kcfg)
+  is switched on.
+
+## History size: raise the default
+
+Ditto's installed version doesn't cap the number of clips unless you switch the limit on,
+going by [its source](https://github.com/sabrogden/Ditto/blob/master/src/Options.cpp). Some
+Linux defaults are much smaller, which can feel like losing things:
+
+- Clipboard Indicator keeps
+  [15 entries](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/blob/master/schemas/org.gnome.shell.extensions.clipboard-indicator.gschema.xml)
+  by default, and Klipper
+  [20](https://invent.kde.org/plasma/plasma-workspace/-/raw/master/klipper/klipper.kcfg),
+  which you can raise up to
+  [2048](https://docs.kde.org/stable_kf6/en/plasma-workspace/klipper/preferences.html).
+- CopyQ keeps [200](https://github.com/hluk/CopyQ/blob/master/src/common/appconfig.h),
+  GPaste [300](https://github.com/Keruspe/GPaste/blob/master/data/gsettings/org.gnome.GPaste.gschema.xml)
+  and cliphist [750](https://github.com/sentriz/cliphist/blob/master/cliphist.go).
+
+If you're moving over from Ditto, raising the limit is the first setting to change.
+
+## The shortcut
+
+Ditto opens with **Ctrl + `** by default, according to
+[its wiki](https://github.com/sabrogden/Ditto/wiki). The Linux tools each have their own:
+
+- GPaste: **Ctrl + Alt + H**, from
+  [its settings schema](https://github.com/Keruspe/GPaste/blob/master/data/gsettings/org.gnome.GPaste.gschema.xml).
+- Clipboard Indicator: **Ctrl + F9**, and Ctrl + F8 for private mode, from
+  [its schema](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/blob/master/schemas/org.gnome.shell.extensions.clipboard-indicator.gschema.xml).
+- Klipper: **Meta + V** opens it at the mouse pointer; see
+  [our Plasma guide](/blog/kde-plasma-clipboard-history-not-working).
+- CopyQ: on Wayland its global shortcuts go through
+  [xdg-desktop-portal](https://copyq.readthedocs.io/en/latest/known-issues.html), so set one
+  in its preferences and check it fires.
+
+You can usually rebind any of them to Ctrl + ` if your fingers expect it, as long as nothing
+else on your desktop uses that key.
+
+## Paste as plain text
+
+In Ditto, **Shift + Enter** pastes a clip as plain text
+([wiki](https://github.com/sabrogden/Ditto/wiki)). CopyQ has no such key by default; its FAQ
+shows how to [add a command for it](https://copyq.readthedocs.io/en/latest/faq.html). For the
+general problem, [pasting without formatting on Linux](/blog/paste-without-formatting-linux)
+covers the shortcuts that already exist in browsers and office apps.
+
+## Sending clips to another computer
+
+Ditto's **Options → Friends** sends clips to other computers
+["on your local network"](https://github.com/sabrogden/Ditto/wiki/Privacy-Policy). We found
+nothing on Linux that does this built in. The nearest options:
+
+- **CopyQ** can keep a tab in step with
+  [a folder on disk](https://copyq.readthedocs.io/en/latest/synchronize.html), and the docs
+  mention a Dropbox folder. Getting that folder to the other computer is up to you, with
+  whatever sync tool you already use.
+- **KDE Connect** shares the clipboard
+  ["between your phone and your computer (or any other device)"](https://invent.kde.org/network/kdeconnect-kde/-/raw/master/README.md),
+  and [GSConnect](https://github.com/GSConnect/gnome-shell-extension-gsconnect) brings
+  the same thing to GNOME. These share the current clipboard; they aren't a shared history.
+
+Whatever you sync, your clipboard often holds passwords and tokens, so think about where
+those copies end up.
+
+## If you also use Windows
+
+CopyQ is the one tool here that [runs on Linux, Windows and macOS](https://github.com/hluk/CopyQ),
+so you can use the same one everywhere instead of Ditto on one side and something else on the
+other. Windows' own **Win + V** can sync its history too, but that is
+[tied to a Microsoft account](https://support.microsoft.com/en-us/windows/clipboard-in-windows-c436501e-985d-1c8d-97ea-fe46ddf338c6),
+and it keeps 25 entries. [Win + V on Linux](/blog/win-v-clipboard-history-linux) shows how to
+put a clipboard history behind the same key on Ubuntu.
+
+## Where Clipmer fits
+
+We make Clipmer, a clipboard manager for Linux, so weigh this section accordingly.
+
+Clipmer is a window that opens with **Ctrl + Shift + D**, shows your recent copies, and
+filters as you type. Its folders and notes are the closest thing it has to Ditto's groups.
+It can also hide an entry so it shows as dots, which helps if your clipboard is on screen
+during a call.
+
+<Screenshot shot="folders" />
+
+What it doesn't do, compared with Ditto:
+
+- **Text only.** No images, no HTML.
+- **No syncing and no sending clips anywhere.**
+- **Folders and notes are paid.** They come with Clipmer Pro, a one-time $9. The free
+  version keeps your last 100 entries; Pro shows 200.
+- **Not free software.** Ditto, CopyQ, GPaste, Clipboard Indicator and Klipper all are.
+  Clipmer is source-available under PolyForm Strict 1.0.0, which isn't an open source
+  licence. If that matters to you, choose one of them.
+- **Linux on x86_64 only,** tested on Ubuntu with GNOME.
+
+If you want the most Ditto-like tool, try CopyQ first. If you're on GNOME and want a simple
+window with folders, notes and hidden entries, [Clipmer is here](/install).
+
+<Callout type="note" title="Update log">
+  7 December 2026: first published. Every project page and source file linked here was read
+  the same day.
+</Callout>

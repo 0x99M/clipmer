@@ -1,0 +1,166 @@
+import { Callout } from "@/components/blog/callout";
+import { SupportTable } from "@/components/blog/support-table";
+
+On Linux, highlighting text and clicking the middle mouse button (or pressing the scroll
+wheel) pastes it. People search for this for two opposite reasons: it keeps pasting things
+by accident, or it stopped working after an upgrade to Ubuntu 26.04 or Fedora 44. This page
+covers both, desktop by desktop, and the browsers that ignore the desktop setting.
+
+Every source linked here was read on 7 December 2026. We checked the GNOME default on
+Ubuntu 26.04.1 LTS with GNOME 50.1, but didn't test each app, so where an app behaves
+differently from what is written here, the app wins.
+
+## The short answer
+
+<SupportTable
+  headers={["Where", "Default", "How to change it"]}
+  rows={[
+    { name: "GNOME 50 and later (Ubuntu 26.04, Fedora 44)", cells: ["Off", "gsettings set org.gnome.desktop.interface gtk-enable-primary-paste true"] },
+    { name: "GNOME 49 and earlier (Ubuntu 24.04)", cells: ["On", "The same key, set to false"] },
+    { name: "Firefox", cells: ["On, on Linux", "about:config → middlemouse.paste"] },
+    { name: "Chrome and Chromium 144 and later", cells: ["Follows GNOME", "The GNOME key above"] },
+    { name: "KDE Plasma on Wayland", cells: ["On", "System Settings → General Behavior → Middle-click, then restart"] },
+    { name: "Hyprland", cells: ["On", "The misc option middle_click_paste"] },
+    { name: "Sway", cells: ["On", "primary_selection disabled, at launch"] },
+  ]}
+  caption="Defaults and settings read from each project's source or documentation on 7 December 2026; links in the sections below."
+/>
+
+## Why middle-click pastes at all
+
+Linux keeps two places for copied text. The **clipboard** is what Ctrl+C and Ctrl+V use. The
+**primary selection** holds whatever you last highlighted. The freedesktop.org clipboard
+specification says selecting text
+["should only set PRIMARY, never CLIPBOARD"](https://specifications.freedesktop.org/clipboard/latest/),
+and that the middle mouse button
+["should paste PRIMARY, never CLIPBOARD"](https://specifications.freedesktop.org/clipboard/latest/).
+
+It comes from X11, and Wayland kept it through a separate protocol,
+[primary-selection-unstable-v1](https://wayland.app/protocols/primary-selection-unstable-v1),
+which GNOME, KDE Plasma, Sway, Hyprland and most other compositors support.
+
+Because the two are separate, highlighting text doesn't replace what you copied with
+Ctrl+C. That is also why the accidental pastes are confusing: what lands is whatever you
+last *highlighted*, not what you copied.
+
+## GNOME and Ubuntu
+
+GNOME controls it with one setting. Check yours:
+
+```bash
+gsettings get org.gnome.desktop.interface gtk-enable-primary-paste
+```
+
+**Since GNOME 50 it is off by default.** GNOME
+[changed the default to false](https://github.com/GNOME/gsettings-desktop-schemas/commit/4278209e6a506dfc795afbf7c75043d64cf6c521)
+in January 2026, calling middle-click paste "an X11ism". GNOME 50 is what
+[Ubuntu 26.04 LTS](https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/)
+and [Fedora 44](https://fedoramagazine.org/announcing-fedora-linux-44/) ship, and Ubuntu
+26.04.1's schema file on our test machine has `false` as the default. On Ubuntu 24.04 and
+other GNOME 49 or earlier desktops it is still on.
+
+To switch it **back on**:
+
+```bash
+gsettings set org.gnome.desktop.interface gtk-enable-primary-paste true
+```
+
+To switch it **off**:
+
+```bash
+gsettings set org.gnome.desktop.interface gtk-enable-primary-paste false
+```
+
+If you prefer a switch, GNOME Tweaks has the same setting as
+[Middle Click Paste](https://github.com/GNOME/gnome-tweaks/blob/master/gtweak/tweaks/tweak_group_mouse.py)
+under Mouse & Touchpad.
+
+What follows it:
+
+- **GTK apps,** such as Files, Text Editor and most GNOME apps. GTK's own documentation
+  describes the
+  [setting](https://docs.gtk.org/gtk4/property.Settings.gtk-enable-primary-paste.html) as
+  whether a middle click pastes the primary selection.
+- **GNOME Terminal and Ptyxis.** The terminal widget both use,
+  [VTE, reads the same key](https://github.com/GNOME/vte/blob/master/src/widget.cc), and
+  neither terminal has its own option.
+- **Chrome and Chromium 144 and later,** which
+  [started respecting it](https://github.com/chromium/chromium/commit/362c5e879c30c4b833d5550a9956700058bbb3ed)
+  ([issue 399412221](https://issues.chromium.org/issues/399412221)). There is no separate
+  Chrome setting.
+
+What doesn't: **Firefox**, which has its own setting (next section). We haven't tested other
+apps, such as Electron or Qt apps, so check those yourself.
+
+## Firefox
+
+Firefox ignores the GNOME setting. Its own preference, `middlemouse.paste`, is
+[on by default on Linux](https://searchfox.org/firefox-main/source/modules/libpref/init/all.js),
+and a request to take it from the system was
+[closed as won't fix](https://bugzilla.mozilla.org/show_bug.cgi?id=1747207).
+
+1. Type `about:config` in the address bar and accept the warning.
+2. Search for `middlemouse.paste`.
+3. Set it to **false** to turn middle-click paste off, or **true** to turn it on.
+
+On Ubuntu 26.04 that means Firefox can still paste on a middle-click while GNOME apps
+don't. Set both if you want them to match.
+
+## KDE Plasma
+
+On a **Wayland** session, Plasma has a checkbox: **System Settings → General Behavior →
+Middle-click: Pastes selected text**. The page itself says
+["The system must be restarted before changes to the middle-click paste setting can take effect"](https://github.com/KDE/plasma-desktop/blob/master/kcms/workspaceoptions/ui/main.qml).
+It was added in [Plasma 5.26](https://bugs.kde.org/show_bug.cgi?id=441668).
+
+On an **X11** session the checkbox isn't shown, and in the same bug report a maintainer
+declined to add an X11 version.
+
+**Konsole** has its own choice in the profile's **Mouse** settings:
+[Middle-click pastes "From selection" or "From clipboard"](https://github.com/KDE/konsole/blob/master/src/widgets/EditProfileMousePage.ui).
+It has no "off" option.
+
+## Hyprland, Sway and other compositors
+
+- **Hyprland:** set the `misc` option `middle_click_paste` to false. Its FAQ says this
+  [disables the feature altogether](https://github.com/hyprwm/hyprland-wiki/blob/main/content/faq/_index.md),
+  except in browsers such as Firefox that have their own setting.
+- **Sway:** `primary_selection disabled` in your config. Sway's man page says it
+  [may only be configured at launch](https://github.com/swaywm/sway/blob/master/sway/sway.5.scd),
+  so restart Sway after changing it.
+- **Others:** look in the compositor's documentation for "primary selection". If there is no
+  option, the app-level settings above (Firefox, Konsole) still apply.
+
+## Why xinput and xmodmap tricks don't work on Wayland
+
+Older answers suggest remapping the middle button with `xinput` or `xmodmap`. Those are X11
+tools. Under Wayland, input is configured by the compositor, and libinput's maintainer has
+explained that [xinput only sees an Xwayland stand-in device](https://who-t.blogspot.com/2017/05/xinput-list-shows-xwayland-pointer.html),
+so at most they affect older X11 apps. Remapping also takes away the middle button
+completely, including opening links in new tabs. Use the settings above instead.
+
+## Clipboard managers and the selection
+
+Most clipboard managers keep the primary selection out of their history by default, so
+highlighting doesn't fill your history with fragments:
+
+- **Klipper** (KDE) ignores the selection unless you switch on
+  [Include in history: text selected with the pointer or keyboard](https://github.com/KDE/plasma-workspace/blob/v6.8.0/klipper/configdialog.cpp)
+  in Plasma 6.8, or set **Text selection** to "Always save in history" in
+  [Plasma 6.7](https://github.com/KDE/plasma-workspace/blob/v6.7.0/klipper/configdialog.cpp).
+- **CopyQ** has
+  [Store text selected using mouse](https://github.com/hluk/CopyQ/blob/master/src/ui/configtabgeneral.ui),
+  off by default.
+- **Clipmer**, which we make, records only the clipboard, never the primary selection. Turning
+  middle-click paste on or off makes no difference to it.
+
+If you've lost something you only highlighted, it is gone once you highlight something
+else. [Getting back an overwritten clipboard](/blog/get-back-overwritten-clipboard-linux)
+explains what can be recovered, and
+[copying several things at once](/blog/copy-multiple-items-linux) shows how to use the
+selection and the clipboard together on purpose.
+
+<Callout type="note" title="Update log">
+  7 December 2026: first published. Defaults and settings read from each project's source the
+  same day; the GNOME default checked on Ubuntu 26.04.1 LTS.
+</Callout>

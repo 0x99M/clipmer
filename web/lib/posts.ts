@@ -36,6 +36,74 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "free-vs-paid-clipboard-managers-linux",
+    title: "Free and paid clipboard managers on Linux: what the money buys",
+    seoTitle: "Free vs Paid Linux Clipboard Managers: What You Get",
+    metaDescription:
+      "What CopyQ, GPaste, Klipper and other free tools already do, what Clypy, Planck and Clipmer charge for, and a worksheet to decide if paying makes sense.",
+    description:
+      "Most clipboard managers on Linux are free, and a few charge. What the free ones already do, including encryption, notes and long histories, what the paid ones with a Linux version cost and add, and a worksheet for working out whether paying makes sense for you, with your own numbers.",
+    date: "2026-12-07",
+    tags: ["Clipboard",  "Linux"],
+    readingMinutes: 5,
+    related: ["copyq-alternatives",  "clipboard-history-ubuntu",  "ditto-for-linux"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "the-free-ones-and-where-they-ask-for-support", title: "The free ones, and where they ask for support" },
+      { id: "what-the-free-ones-already-do", title: "What the free ones already do" },
+      { id: "the-paid-ones-with-a-linux-version", title: "The paid ones with a Linux version" },
+      { id: "work-out-whether-paying-makes-sense-for-you", title: "Work out whether paying makes sense for you" },
+      { id: "where-clipmer-fits", title: "Where Clipmer fits" },
+    ],
+  },
+  {
+    slug: "middle-click-paste-linux",
+    title: "Middle-click paste on Linux: turn it off, or back on",
+    seoTitle: "Middle Click Paste on Linux: Turn It Off or On",
+    metaDescription:
+      "Middle-click paste is off by default since GNOME 50 (Ubuntu 26.04, Fedora 44). How to switch it on or off in GNOME, Firefox, Chrome, KDE, Hyprland and Sway.",
+    description:
+      "Highlighting text and middle-clicking pastes it on Linux, and since GNOME 50 that is off by default. How to turn it off or back on in GNOME and Ubuntu, Firefox, Chrome, KDE Plasma, Konsole, Hyprland and Sway, why the xinput tricks don't work on Wayland, and what clipboard managers do with the selection.",
+    date: "2026-12-07",
+    tags: ["Linux",  "Ubuntu",  "Clipboard"],
+    readingMinutes: 4,
+    related: ["copy-multiple-items-linux",  "copy-paste-linux-terminal",  "get-back-overwritten-clipboard-linux"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "why-middle-click-pastes-at-all", title: "Why middle-click pastes at all" },
+      { id: "gnome-and-ubuntu", title: "GNOME and Ubuntu" },
+      { id: "firefox", title: "Firefox" },
+      { id: "kde-plasma", title: "KDE Plasma" },
+      { id: "hyprland-sway-and-other-compositors", title: "Hyprland, Sway and other compositors" },
+      { id: "why-xinput-and-xmodmap-tricks-dont-work-on-wayland", title: "Why xinput and xmodmap tricks don't work on Wayland" },
+      { id: "clipboard-managers-and-the-selection", title: "Clipboard managers and the selection" },
+    ],
+  },
+  {
+    slug: "ditto-for-linux",
+    title: "Ditto for Linux: the clipboard managers closest to it",
+    seoTitle: "Ditto for Linux: The Closest Clipboard Managers",
+    metaDescription:
+      "Ditto doesn't run on Linux. The closest tool on GNOME, KDE and Hyprland, how its groups, pins and shortcut map across, and what has no equivalent.",
+    description:
+      "Ditto is Windows-only. Which Linux clipboard manager comes closest, desktop by desktop: how Ditto's groups, kept items, history size, shortcut and plain-text paste map to CopyQ, GPaste, Clipboard Indicator and Klipper, and what has no Linux equivalent, such as sending clips to another computer.",
+    date: "2026-12-07",
+    tags: ["Clipboard",  "Linux"],
+    readingMinutes: 5,
+    related: ["win-v-clipboard-history-linux",  "copyq-alternatives",  "best-clipboard-manager-wayland"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "what-each-ditto-feature-maps-to", title: "What each Ditto feature maps to" },
+      { id: "groups-and-items-that-stay", title: "Groups and items that stay" },
+      { id: "history-size-raise-the-default", title: "History size: raise the default" },
+      { id: "the-shortcut", title: "The shortcut" },
+      { id: "paste-as-plain-text", title: "Paste as plain text" },
+      { id: "sending-clips-to-another-computer", title: "Sending clips to another computer" },
+      { id: "if-you-also-use-windows", title: "If you also use Windows" },
+      { id: "where-clipmer-fits", title: "Where Clipmer fits" },
+    ],
+  },
+  {
     slug: "api-key-shown-on-screen-share",
     title: "API key shown on a screen share: what to do first",
     seoTitle: "API Key Shown on a Screen Share: What to Do First",
@@ -460,7 +528,7 @@ export const POSTS: Post[] = [
     description:
       "Pressing Super+V on Ubuntu opens GNOME's notification list, and Ubuntu has no clipboard history at all. One gsettings command frees the key without losing the notification shortcut, and a clipboard manager goes behind it. Plus an honest comparison with Windows' Win+V, including the things Linux doesn't match.",
     date: "2026-11-02",
-    updated: "2026-11-16",
+    updated: "2026-12-07",
     tags: ["Ubuntu", "GNOME", "Clipboard"],
     readingMinutes: 4,
     related: ["clipboard-history-ubuntu", "clipboard-shortcut-not-working-wayland", "clipboard-manager-auto-paste-wayland"],
@@ -886,6 +954,12 @@ export const POST_CONTENT: Record<
     import("@/content/blog/copy-paste-linux-terminal.mdx"),
   "paste-without-formatting-linux": () =>
     import("@/content/blog/paste-without-formatting-linux.mdx"),
+  "free-vs-paid-clipboard-managers-linux": () =>
+    import("@/content/blog/free-vs-paid-clipboard-managers-linux.mdx"),
+  "middle-click-paste-linux": () =>
+    import("@/content/blog/middle-click-paste-linux.mdx"),
+  "ditto-for-linux": () =>
+    import("@/content/blog/ditto-for-linux.mdx"),
   "api-key-shown-on-screen-share": () =>
     import("@/content/blog/api-key-shown-on-screen-share.mdx"),
   "copy-from-ssh-to-local-clipboard": () =>
