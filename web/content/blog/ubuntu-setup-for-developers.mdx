@@ -22,11 +22,11 @@ you just installed, or the handful of things `apt` cannot give you.
 
 ## What each of those is for
 
-**build-essential** — the compiler, `make`, and the headers that half of all `npm install`
-and `pip install` commands quietly need. Install it first and you will never see the class
+**build-essential**: the compiler, `make`, and the headers that many `npm install` and
+`pip install` commands need. Install it first and you will never see the class
 of error where a package fails to build for no visible reason.
 
-**git** — set your identity before your first commit, not after:
+**git**: set your identity before your first commit, not after:
 
 ```bash
 git config --global user.name "Your Name"
@@ -34,12 +34,12 @@ git config --global user.email "you@example.com"
 git config --global init.defaultBranch main
 ```
 
-**ripgrep, fd-find, bat** — faster, friendlier replacements for `grep`, `find` and `cat`.
+**ripgrep, fd-find, bat**: faster, friendlier replacements for `grep`, `find` and `cat`.
 Worth the muscle memory.
 
 <Callout type="note" title="Two of them install under a different name">
-  On Ubuntu, `fd-find` gives you a binary called `fdfind`, and `bat` gives you `batcat` —
-  both names were already taken by older packages. Add these to your `~/.bashrc`:
+  On Ubuntu, `fd-find` gives you a binary called `fdfind`, and `bat` gives you `batcat`.
+  Both names were already taken by older packages. Add these to your `~/.bashrc`:
 
   ```bash
   alias fd=fdfind
@@ -47,13 +47,13 @@ Worth the muscle memory.
   ```
 </Callout>
 
-**tmux** — so a long-running process survives your SSH session dropping. Learn two
+**tmux**: keeps a long-running process alive when your SSH session drops. Learn two
 shortcuts: `Ctrl-b d` to detach, `tmux attach` to come back. That is enough to be useful.
 
 ## The one thing not to install from apt
 
 Language runtimes. Ubuntu freezes package versions when a release is cut and holds them for
-years, which is correct for stability and wrong for the thing you build software with — the
+years, which is right for stability and wrong for the tools you build software with. The
 Node.js in Ubuntu 24.04 has been end-of-life since April 2025.
 
 Use a version manager instead. You will need more than one version eventually anyway:
@@ -73,12 +73,12 @@ project.
 
 ## Your editor
 
-Install VS Code however suits you — the Snap and the `.deb` from
+Install VS Code however suits you. The Snap and the `.deb` from
 [code.visualstudio.com](https://code.visualstudio.com/) are both fine.
 
 If someone tells you to avoid the Snap because it is sandboxed, that advice is wrong: the
 official VS Code snap uses **classic** confinement, which means no sandbox and the same
-access to your filesystem the `.deb` has. The only real difference is how it updates — Snap
+access to your filesystem the `.deb` has. The only real difference is how it updates: Snap
 on its own schedule, `.deb` through `apt` once you add Microsoft's repository.
 
 If you already have an editor you like, keep it. This is the least important decision on
@@ -91,26 +91,26 @@ sudo apt install -y docker.io
 sudo usermod -aG docker "$USER"
 ```
 
-Then **log out and back in** — group membership is only read at login, and this is the step
-everyone misses before concluding Docker is broken.
+Then **log out and back in**. Group membership is only read at login, and people often skip
+this step before deciding Docker is broken.
 
 ## Two things people set up too late
 
 Both of these get installed after the day they were needed. Do them now.
 
-**Backups.** Ubuntu ships Déjà Dup — open "Backups", point it at an external drive or a
-remote, turn on the schedule. Five minutes. If you prefer something scriptable, `restic` is
+**Backups.** Ubuntu ships Déjà Dup. Open "Backups", point it at an external drive or a
+remote, and turn on the schedule. Five minutes. If you prefer something scriptable, `restic` is
 the answer.
 
 **Clipboard history.** Ubuntu ships none at all, so everything you copy is destroyed by the
 next thing you copy. This bites hardest when you are moving connection strings and tokens
 between a terminal and a browser, which is most of the day. It is also the fix for retyping
-the same SSH command ten times a day —
-[stop retyping the same commands and replies on Linux](/blog/reuse-text-snippets-linux).
+the same SSH command ten times a day (see
+[stop retyping the same commands and replies on Linux](/blog/reuse-text-snippets-linux)).
 
 GNOME needs a Shell extension for this, because the Wayland protocol will not let a normal
-application read the clipboard in the background —
-[clipboard managers on Wayland](/blog/clipboard-managers-on-wayland) explains why, and
+application read the clipboard in the background.
+[Clipboard managers on Wayland](/blog/clipboard-managers-on-wayland) explains why, and
 [clipboard history on Ubuntu](/blog/clipboard-history-ubuntu) has the install commands for
 each option.
 
@@ -120,8 +120,8 @@ so it shows as dots when you are sharing your screen. It installs in one command
 <InstallCommand />
 
 If you are on Hyprland or Sway rather than stock Ubuntu, `cliphist` is free and does the
-history part well — our [compositor support matrix](/wayland-clipboard-support) will tell
-you which case you are in.
+history part well. Our [compositor support matrix](/wayland-clipboard-support) tells you
+which case you are in.
 
 ## What to skip
 
@@ -136,7 +136,6 @@ months if it still bothers you.
 
 ---
 
-That is the whole setup. If you want to know which of these Ubuntu packages are current and
-which are years behind upstream — including the one that is thirty releases old — the
-longer companion piece is
+That is the whole setup. Want to know which of these Ubuntu packages are current and which
+are years behind upstream (one is thirty releases old)? The longer companion piece is
 [Linux tools worth installing in 2026, and the versions Ubuntu gets wrong](/blog/linux-tools-worth-installing).

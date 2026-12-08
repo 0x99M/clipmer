@@ -7,8 +7,8 @@ few seconds later your clipboard manager is unresponsive. Sometimes the whole de
 stutters with it. Restarting it helps until the next copy, because the giant entry is
 still in its history, and now every copy has to drag it along.
 
-This isn't one bad app. It's a pattern with a single cause, and it shows up in the bug
-trackers of tools built in completely different ways:
+It has a single cause, and the same failure shows up in the bug trackers of tools built in
+very different ways:
 
 <SupportTable
   headers={["Report", "What was copied", "What happened"]}
@@ -21,9 +21,9 @@ trackers of tools built in completely different ways:
 
 The [clipse report](https://github.com/savedra1/clipse/issues/369) is the clearest
 diagnosis: the entire 18 MB payload went into `clipboard_history.json`, and clipse parsed,
-appended to and rewrote that whole file on every new copy. The Klipper reports —
-[399096](https://bugs.kde.org/show_bug.cgi?id=399096) and
-[237308](https://bugs.kde.org/show_bug.cgi?id=237308) — are older and differ in detail, but
+appended to and rewrote that whole file on every new copy. The Klipper reports
+([399096](https://bugs.kde.org/show_bug.cgi?id=399096) and
+[237308](https://bugs.kde.org/show_bug.cgi?id=237308)) are older and differ in detail, but
 the shape is the same.
 
 ## Why a big copy hurts long after you made it
@@ -39,7 +39,7 @@ of the biggest thing in the history, not the thing you just copied:
    20 MB one too.
 
 The copy that caused it happened once. The cost is paid on every copy until that entry
-leaves the history — which, for an entry you never use again, can be weeks.
+leaves the history. For an entry you never use again, that can take weeks.
 
 ## Getting out of it now
 
@@ -52,12 +52,12 @@ leaves the history — which, for an entry you never use again, can be weeks.
 ## How Clipmer keeps it from happening
 
 Clipmer is ours, so weigh this section accordingly. Its history is also a single JSON
-file, which is exactly the design that bit clipse — so it guards the size of what goes in,
-rather than hoping nobody copies anything big.
+file, the same design that bit clipse. So it limits the size of what goes in rather than
+hoping nobody copies anything big.
 
 <InstallCommand />
 
-- **Each entry is capped at 262,144 characters** — roughly 256 KB of text. That is far
+- **Each entry is capped at 262,144 characters** (roughly 256 KB of text). That is far
   beyond any real snippet, command or address, and small enough that rewriting the whole
   history stays cheap. Anything longer is stored up to the cap, and the full-content viewer
   labels it **truncated**, rather than presenting part of something as if it were the
@@ -78,7 +78,7 @@ rather than hoping nobody copies anything big.
 
 The clipse thread arrived at the same answer: its suggested fix is a cap of around 2 MB,
 with oversized entries truncated or ignored. A clipboard history exists to give you back
-the things you copy *again* — commands, URLs, addresses, replies. Nobody re-pastes a 20 MB
+the things you copy *again*: commands, URLs, addresses, replies. Nobody re-pastes a 20 MB
 SVG from their history; if you need it twice, it belongs in a file.
 
 So a cap gives up almost nothing and protects everything else. The thing to check in any
@@ -98,4 +98,4 @@ Two things can look like this without being it:
 - **Large images on GNOME.** Mutter keeps its own copy of the latest clipboard item so it
   survives closing the source app, up to 200 MB for an image. A
   [Mutter issue](https://gitlab.gnome.org/GNOME/mutter/-/issues/2818) describes a short
-  freeze when copying a large image — that's the compositor, not your clipboard manager.
+  freeze when copying a large image. That's the compositor, not your clipboard manager.

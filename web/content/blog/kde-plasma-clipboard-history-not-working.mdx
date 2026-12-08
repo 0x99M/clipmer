@@ -7,9 +7,9 @@ KDE Plasma is the one major Linux desktop that
 It is the **Clipboard** icon in the system tray, **Meta + V** opens it at the mouse pointer,
 and underneath it is Klipper, which has been part of KDE for over two decades.
 
-So when it misbehaves — only ever one entry, history gone after a reboot, a paste that
-suddenly produces nothing — the fix is nearly always a setting or an environment variable,
-not a replacement. This page goes through the causes in order of how often they come up,
+So when it misbehaves (only ever one entry, history gone after a reboot, a paste that
+suddenly produces nothing), the fix is nearly always a setting or an environment variable.
+It is rarely a replacement. This page goes through the causes in order of how often they come up,
 and only then gets to when a different clipboard manager makes sense. We make one of
 those, and we would still check these first.
 
@@ -29,8 +29,8 @@ Three checks cover most of the reports. Each has its own section below.
 Right-click the **Clipboard** icon in the system tray and choose **Configure Clipboard…**.
 If there is no icon, the widget has been removed: right-click the tray's arrow, choose
 **Configure System Tray…**, and set **Clipboard** under **Entries** back to shown. Without
-the widget, Plasma keeps no history at all — and nothing keeps your clipboard alive when
-you close the app you copied from either.
+the widget, Plasma keeps no history at all. Nothing keeps your clipboard alive when you
+close the app you copied from, either.
 
 The settings that matter, as Plasma 6's
 [Klipper handbook](https://docs.kde.org/trunk_kf6/en/plasma-workspace/klipper/preferences.html)
@@ -51,7 +51,7 @@ names them:
 
 This is the one that sends people looking for alternatives, and it has a specific cause.
 In [KDE bug 500927](https://bugs.kde.org/show_bug.cgi?id=500927), the history held exactly
-one item regardless of its configured size — and only when the `QT_QPA_PLATFORM`
+one item regardless of its configured size, but only when the `QT_QPA_PLATFORM`
 environment variable was set to `wayland-egl`. With `wayland`, or with it unset, the
 history worked normally.
 
@@ -63,9 +63,9 @@ its packaging recommendations. Check yours:
 echo $QT_QPA_PLATFORM
 ```
 
-If it prints `wayland-egl`, find where it's set — usually `/etc/environment`, a file in
-`~/.config/environment.d/`, or a script in `~/.config/plasma-workspace/env/` — and remove
-it, or change it to `wayland`. Log out and back in.
+If it prints `wayland-egl`, find where it's set and remove it, or change it to `wayland`.
+The usual places are `/etc/environment`, a file in `~/.config/environment.d/`, or a script
+in `~/.config/plasma-workspace/env/`. Log out and back in.
 
 ## History is gone after a reboot
 
@@ -86,15 +86,15 @@ A [report on KDE's forum](https://discuss.kde.org/t/plasma-6-3-4-meta-v-causes-c
 from Plasma 6.3.4 describes this: open the popup with Meta + V, dismiss it by clicking
 outside, and after a few rounds Ctrl+V pastes nothing in Qt or GTK apps until you choose a
 different entry. Nobody in that thread identified a cause, and no bug report is linked.
-If it happens to you, choosing any other entry — or copying something new — restores
-pasting, and an up-to-date Plasma is the first thing to try.
+If it happens to you, choose any other entry or copy something new, and pasting comes back.
+An up-to-date Plasma is the first thing to try.
 
 ## One thing Klipper does that most don't
 
 Password managers mark the passwords they copy with a hint, `x-kde-passwordManagerHint`,
 and Klipper [leaves those entries out of its history](https://phabricator.kde.org/R120:637cd0bf62e419b8038cb9b1565089fbd341ee7a).
 KeePassXC sets the hint, so a password copied from it never lands in Klipper's list. That
-is a genuinely good default, and one many clipboard managers — ours included — don't have
+is a good default, and many clipboard managers (ours included) don't have it
 yet; [clipboard managers that save passwords](/blog/clipboard-manager-saving-passwords-linux)
 goes through the others.
 

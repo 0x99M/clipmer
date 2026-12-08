@@ -4,8 +4,8 @@ import { InstallCommand } from "@/components/blog/install-command";
 import { Screenshot } from "@/components/screenshot";
 
 Ubuntu still ships no clipboard history. Copy something, copy something else, and the
-first thing is gone — there is [no built-in way to get it back](/blog/get-back-overwritten-clipboard-linux),
-and there has never been one in any Ubuntu release, 26.04 LTS included.
+first thing is gone. There is [no built-in way to get it back](/blog/get-back-overwritten-clipboard-linux),
+and no Ubuntu release has had one, 26.04 LTS included.
 
 If you pressed **Super + V** expecting the clipboard panel Windows opens with **Win + V**,
 that shortcut opens GNOME's notification list instead. The quickest way to get a real one is
@@ -20,7 +20,9 @@ This guide covers the four options that work on both current LTS releases, Ubunt
 and 26.04. It was first written against a real Ubuntu 24.04.4 LTS install, then
 re-checked for Ubuntu 26.04.1 LTS on 15 September 2026: every apt command against the
 26.04 archive, the GPaste and CopyQ commands against the packages' own contents, and every
-extension against the GNOME Shell versions its listing actually offers.
+extension against the GNOME Shell versions its listing actually offers. On 8 December 2026
+we checked the versions again: each extension's listing, the packages in both releases'
+archives, and the latest upstream releases.
 
 <Callout type="note" title="Made by us: Clipmer">
   [Option 4](#option-4-clipmer) is our own clipboard manager. If your clipboard often holds
@@ -46,15 +48,15 @@ echo $XDG_SESSION_TYPE
 
 <Callout type="note" title="24.04 versus 26.04">
   On Ubuntu 24.04 you can be in either `x11` or `wayland`, and you can switch at the
-  login screen with the gear icon. Ubuntu 26.04 LTS removed the X11 *session* entirely —
+  login screen with the gear icon. Ubuntu 26.04 LTS removed the X11 *session* entirely:
   the GNOME session is Wayland-only. XWayland still exists, so X11 applications continue
   to run, but "just log into Xorg instead" stopped being an available workaround.
 </Callout>
 
 Which session you are in decides what a clipboard manager can even do. Wayland forbids
 any client from reading a selection it does not own, which is why several of the options
-below are GNOME Shell extensions rather than ordinary applications —
-[clipboard managers on Wayland](/blog/clipboard-managers-on-wayland) explains the
+below are GNOME Shell extensions rather than ordinary applications.
+[Clipboard managers on Wayland](/blog/clipboard-managers-on-wayland) explains the
 security model and the protocols that work around it. On Kubuntu or another desktop
 rather than GNOME, [the best clipboard manager for Wayland](/blog/best-clipboard-manager-wayland)
 has the pick for yours.
@@ -64,10 +66,12 @@ has the pick for yours.
 There is no clipboard app to open, because Ubuntu does not have one. The clipboard is a
 single item, and it is held by the application you copied from rather than by the desktop:
 it stays there until you copy something else, or until that application closes.
+[Why your clipboard empties when you close an app](/blog/clipboard-empty-after-closing-app-linux)
+explains that second case.
 
 To print it in a terminal, use the command for the session you just checked. Neither tool
-is part of the default desktop on 24.04 or 26.04 — the `ubuntu-desktop` metapackage pulls
-in neither `wl-clipboard` nor `xclip` — so install it first:
+is in the default desktop on 24.04 or 26.04 (the `ubuntu-desktop` metapackage pulls in
+neither `wl-clipboard` nor `xclip`), so install it first:
 
 ```bash
 # Wayland
@@ -81,16 +85,18 @@ xclip -o -selection clipboard
 
 Both print whatever is on the clipboard at that moment and nothing else: there is no
 "previous item" to ask for. Copy again and it is replaced, which is why the rest of this
-guide is about installing a history rather than finding one.
+guide is about installing a history rather than finding one. If a script of yours uses
+`xclip` and stopped working on 26.04,
+[xclip not working on Wayland](/blog/xclip-not-working-wayland) has the replacements.
 
 ## Option 1: Clipboard History extension
 
 The simplest thing that works on GNOME, and the one to try first. It is a GNOME Shell
 extension, so it runs inside the compositor and works on Wayland without any protocol
-support. As of 16 November 2026 its listing offers version 54 for GNOME Shell 48 through 51
+support. As of 8 December 2026 its listing offers version 55 for GNOME Shell 48 through 51
 and version 51 for Shell 46 and 47, so the same extension covers 24.04 and 26.04; it has
-passed 650,000 downloads. Its [README](https://github.com/SUPERCILEX/gnome-clipboard-history)
-now says it is in maintenance mode, being replaced by its author's Ringboard, so expect
+passed 690,000 downloads. Its [README](https://github.com/SUPERCILEX/gnome-clipboard-history)
+says it is in maintenance mode, being replaced by its author's Ringboard, so expect
 fixes rather than new features.
 
 Install [Clipboard History](https://extensions.gnome.org/extension/4839/clipboard-history/)
@@ -109,26 +115,24 @@ lists the setting for each tool.
 ## Option 2: GPaste
 
 The most established option, and the one with a real daemon behind it rather than only a
-shell extension. Install both parts — the daemon and the GNOME integration:
+shell extension. Install both parts, the daemon and the GNOME integration:
 
 ```bash
 sudo apt install gpaste-2 gnome-shell-extension-gpaste
 ```
 
 Then log out and back in. Open **GPaste Preferences** from the applications menu, scroll
-to the GNOME Shell section, and enable both toggles — the extension does not always
-enable itself on install, which is the single most common reason people conclude GPaste
-"doesn't work."
+to the GNOME Shell section, and enable both toggles. The extension does not always enable
+itself on install, and that is a common reason people conclude GPaste "doesn't work."
 
 Ubuntu 26.04 packages GPaste 45.3, carried forward with distro patches while upstream has
-moved on to the 50 series. The patches are what matter here: the extension the 26.04
-package installs lists GNOME Shell 50, so it loads. Lag like this is normal for Ubuntu —
+moved on to the 51 series. The patches are what matter here: the extension the 26.04
+package installs lists GNOME Shell 50, so it loads. Lag like this is normal for Ubuntu.
 [Linux tools worth installing](/blog/linux-tools-worth-installing) measures it across the
 rest of apt.
 
-GPaste also gives you a CLI, which is genuinely useful in scripts. By default `history`
-labels each item with an ID and `get` expects that ID; `--use-index` switches both to
-plain numbers:
+GPaste also gives you a CLI, which is useful in scripts. By default `history` labels each
+item with an ID and `get` expects that ID; `--use-index` switches both to plain numbers:
 
 ```bash
 gpaste-client history --use-index
@@ -137,18 +141,23 @@ gpaste-client get --use-index 3
 
 ## Option 3: CopyQ
 
-The power-user option, and the only one here that is genuinely cross-platform. Tabs,
-scripting, an editor for stored items, and filters. Ubuntu 26.04 packages CopyQ 13.0.0:
+The power-user option, and the only one here that is cross-platform. Tabs, scripting, an
+editor for stored items, and filters:
 
 ```bash
 sudo apt install copyq
 ```
 
-CopyQ is an X11-first application. Under a Wayland session it runs through XWayland and
-its Wayland support has known rough edges, particularly around global shortcuts. If you
-are on Wayland and want CopyQ specifically, expect to spend time on configuration — and if
-CopyQ is what you are trying to leave, [CopyQ alternatives](/blog/copyq-alternatives)
-compares the options.
+Which CopyQ that gives you depends on the release: Ubuntu 24.04 packages 7.1.0, Ubuntu
+26.04 packages 13.0.0, and upstream is on 17.0.0. Most of CopyQ's Wayland work landed after
+7.1.0, so on 24.04 the apt version is the one most likely to disappoint.
+
+CopyQ started as an X11 application. On a GNOME Wayland session, versions from 10.0.0 on
+run its clipboard processes through XWayland automatically, and global shortcuts are still
+the usual rough edge. If you are on Wayland and want CopyQ specifically, expect to spend
+time on configuration. [CopyQ alternatives](/blog/copyq-alternatives#copyq-on-wayland-what-works-and-what-does-not)
+lists what each version fixed and how to get a newer one, and compares the other options if
+CopyQ is what you are trying to leave.
 
 ## Option 4: Clipmer
 
@@ -161,18 +170,17 @@ attach notes to entries, and file them into folders.
 
 Press **Ctrl + Shift + D** to open it. The free version shows 100 entries. Clipmer is
 tested on Ubuntu 24.04.4 and 26.04.1 LTS; on 26.04, auto-paste needs 3.2.1 or later.
-Auto-paste is off by default and is the one thing no clipboard manager can do on Wayland
-by itself — [why your clipboard manager won't paste on Wayland](/blog/clipboard-manager-auto-paste-wayland)
-explains what the helper does. There are `.rpm` and AppImage builds too — see the
-[install guide](/install) for those, and for verifying the download against the published
-checksums.
+Auto-paste is off by default, and no clipboard manager can do it on Wayland by itself.
+[Why your clipboard manager won't paste on Wayland](/blog/clipboard-manager-auto-paste-wayland)
+explains what the helper does. There are `.rpm` and AppImage builds too. The
+[install guide](/install) has them, and the checksums to verify the download against.
 
 <Screenshot shot="history" />
 
 The honest trade-off: Clipmer is source-available under PolyForm Strict, **not** open
 source, and the folders, notes, and minimal view are paid. Everything above is free
-software and most of it is GPL. If licensing matters to you — and on Linux it reasonably
-might — GPaste is the better choice and we would rather you were happy than converted.
+software and most of it is GPL. If licensing matters to you, and on Linux it reasonably
+might, GPaste is the better choice. We would rather you were happy than converted.
 
 ## Which one should you actually install
 
@@ -181,7 +189,7 @@ might — GPaste is the better choice and we would rather you were happy than co
   rows={[
     { name: "Something that just works", cells: ["Clipboard History", "One extension, no daemon, works on Wayland"] },
     { name: "The most mature option", cells: ["GPaste", "Real daemon, CLI, longest track record"] },
-    { name: "Scripting and power features", cells: ["CopyQ", "Tabs and scripting; X11-first"] },
+    { name: "Scripting and power features", cells: ["CopyQ", "Tabs and scripting; best on 26.04 or a newer build"] },
     { name: "To not leak secrets on a call", cells: ["Clipmer", "Per-entry masking, notes, folders"], highlight: true },
   ]}
 />
@@ -216,21 +224,20 @@ gpaste-client ui
 copyq toggle
 ```
 
-Extensions set their own shortcut in their preferences instead, since they run inside the
-shell — Clipboard History's default is **Super + Shift + V**. For the other keys you knew
-on Windows, [Windows shortcuts on Ubuntu](/blog/windows-shortcuts-ubuntu) has the full
-table.
+Extensions set their own shortcut in their preferences, since they run inside the shell.
+Clipboard History's default is **Super + Shift + V**. For the other keys you knew on
+Windows, [Windows shortcuts on Ubuntu](/blog/windows-shortcuts-ubuntu) has the full table.
 
 ## What happened to Pano
 
 Earlier versions of this guide recommended Pano. It is no longer an option on either LTS
 release: its listing on the GNOME Extensions site offers builds for GNOME Shell 42 through
 45 only, so there is nothing to install on 24.04's Shell 46 or 26.04's Shell 50. Its author
-has also stopped maintaining it — the details are in
+has also stopped maintaining it. The details are in
 [CopyQ alternatives](/blog/copyq-alternatives#pano).
 
 The author points people to [Copyous](https://extensions.gnome.org/extension/8834/copyous/)
-instead. It is GPL-3.0, and its listing covers GNOME Shell 48 through 50, which makes it an
+instead. It is GPL-3.0, and its listing covers GNOME Shell 48 through 51, which makes it an
 option on 26.04 but not on 24.04. We have not tested it, so it is a pointer here rather than
 a section.
 
@@ -251,7 +258,7 @@ gnome-extensions info clipboard-history@alexsaveau.dev
 `State: ACTIVE` means it loaded. `State: OUT OF DATE` means the build you have does not
 list your Shell version. For an extension from the GNOME Extensions site, update or
 reinstall it from Extension Manager, which fetches the build made for your Shell if one
-exists — Clipboard History has one; Pano does not. GPaste from apt needs nothing, because
+exists. Clipboard History has one; Pano does not. GPaste from apt needs nothing, because
 the 26.04 package already lists Shell 50.
 
 GNOME also has a `disable-extension-version-validation` setting that skips the check.
@@ -261,14 +268,39 @@ back.
 Why this happens every GNOME release, and the current state of each clipboard extension,
 is in [clipboard history stopped working after a GNOME upgrade](/blog/clipboard-extension-stopped-working-gnome-upgrade).
 
+The same upgrade changed one more clipboard default. GNOME 50 switched off pasting with the
+middle mouse button, so if highlighting text and middle-clicking stopped working on 26.04,
+[middle-click paste on Linux](/blog/middle-click-paste-linux) shows how to turn it back on.
+
+## Other clipboard problems on Ubuntu
+
+Once a history is installed, these are the guides for the next questions people tend to
+have:
+
+- **Copying in the terminal:** [how to copy and paste in the Linux terminal](/blog/copy-paste-linux-terminal),
+  and why Ctrl + V doesn't work there.
+- **Formatting coming along:** [paste without formatting](/blog/paste-without-formatting-linux)
+  lists the shortcut in each app.
+- **Several things at once:** [copying multiple items](/blog/copy-multiple-items-linux)
+  shows how to collect them before pasting.
+- **Text you type again and again:** [reusing snippets](/blog/reuse-text-snippets-linux) for
+  commands, and [canned responses](/blog/canned-responses-linux) for replies.
+- **Something sensitive in the history:** [clearing the clipboard](/blog/clear-clipboard-linux)
+  and the history your manager kept, and what to do when
+  [an API key shown once was copied over](/blog/lost-api-key-shown-once).
+- **Other desktops:** [Linux Mint](/blog/clipboard-history-linux-mint),
+  [Fedora](/blog/clipboard-history-fedora), and
+  [KDE Plasma when its history stops working](/blog/kde-plasma-clipboard-history-not-working).
+- **The rest of the desktop:** [Ubuntu productivity tips](/blog/ubuntu-productivity-tips),
+  nine keyboard habits with an estimate of the time each saves.
+
 ## One thing worth knowing before you install any of these
 
 Whichever you choose, you are about to create a plaintext file on disk that accumulates
-everything you copy. That will include passwords pasted from a password manager, API
-keys, database URLs, and session tokens — and it will keep them long after you have
-forgotten they were there.
+everything you copy. That will include passwords from a password manager, API keys,
+database URLs and session tokens. It will keep them long after you have forgotten they
+were there.
 
-That is not an argument against clipboard managers; the productivity gain is real and
-worth it. It is an argument for knowing where the file lives and what is in it. Clipmer
-stores its history at `~/.config/clipmer/`, GPaste under `~/.local/share/gpaste/`. Have a
-look at yours sometime — it is usually more revealing than people expect.
+This is no reason to skip a clipboard manager. It is a reason to know where the file lives
+and what is in it. Clipmer stores its history at `~/.config/clipmer/`, GPaste under
+`~/.local/share/gpaste/`. Have a look at yours. It usually holds more than people expect.

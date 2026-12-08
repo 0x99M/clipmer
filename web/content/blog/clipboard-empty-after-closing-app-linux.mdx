@@ -2,7 +2,7 @@ import { SupportTable } from "@/components/blog/support-table";
 import { Callout } from "@/components/blog/callout";
 import { InstallCommand } from "@/components/blog/install-command";
 
-You copy something, close the application you copied it from, go to paste — and nothing
+You copy something, close the application you copied it from, and go to paste. Nothing
 happens. The clipboard is empty, or it pastes whatever you copied before. It looks like a
 bug, and it has been reported as one for years: in
 [KDE's tracker](https://bugs.kde.org/show_bug.cgi?id=386232), on the
@@ -16,7 +16,7 @@ fix it for you and some of them don't.
 ## The clipboard is a promise, not a copy
 
 When you press Ctrl+C, your text doesn't go anywhere. The application announces that it
-*owns* the clipboard and lists the formats it can supply — plain text, HTML, an image. The
+*owns* the clipboard and lists the formats it can supply: plain text, HTML, an image. The
 data stays inside that application. Only when something asks to paste does the owner
 actually produce it and hand it over.
 
@@ -27,7 +27,7 @@ to answer the paste.** The promise dies with the process.
 
 The [wl-clipboard manual](https://man.archlinux.org/man/wl-clipboard.1.en) says it plainly:
 unless a clipboard manager designed to prevent it is running, the clipboard is cleared when
-its owner goes away. X11 has the same rule, and solved it the same way — the freedesktop
+its owner goes away. X11 has the same rule, and solved it the same way. The freedesktop
 clipboard manager specification lets an exiting application hand its data to a manager
 first, if one is running to accept it.
 
@@ -46,16 +46,16 @@ first, if one is running to accept it.
 **GNOME.** Mutter, GNOME's compositor, has had a built-in clipboard manager since GNOME
 3.34. Its [source](https://gitlab.gnome.org/GNOME/mutter/-/blob/main/src/core/meta-clipboard-manager.c)
 is short and specific: whenever another application takes the clipboard, Mutter copies the
-best format on offer into memory — plain text up to 4 MB, or an image up to 200 MB — and
-when the owner goes away it puts that copy back on the clipboard itself. So on GNOME, the
+best format on offer into memory (plain text up to 4 MB, or an image up to 200 MB). When
+the owner goes away, it puts that copy back on the clipboard itself. So on GNOME, the
 copy you just made survives closing the app. Only the latest one, though: Mutter keeps a
-single item, not a history, and a large image can briefly stall it —
-[why a huge copy can freeze your clipboard manager](/blog/clipboard-manager-freezes-large-copy)
+single item, not a history, and a large image can briefly stall it.
+[Why a huge copy can freeze your clipboard manager](/blog/clipboard-manager-freezes-large-copy)
 covers the compositor case too. Limits read from Mutter's `meta-clipboard-manager.c` on
 main, 2 November 2026.
 
 **KDE Plasma.** Klipper, the clipboard history behind the Clipboard icon in the system tray,
-does the job here. If you removed that widget — or a distribution ships without it — you
+does the job here. If you removed that widget, or your distribution ships without it, you
 lose the protection along with the history.
 
 **wlroots compositors.** Sway, Hyprland, niri and labwc keep nothing, by design. The
@@ -66,7 +66,7 @@ compositor relays clipboard offers between applications and stores none of them.
 A thirty-second test:
 
 1. Open a text editor, type a word, copy it.
-2. Close the editor completely. Not just the window — make sure the process is gone.
+2. Close the editor completely. Not just the window: make sure the process is gone.
 3. Paste into a terminal or a browser address bar.
 
 If the word arrives, your desktop is keeping the clipboard alive. If you get nothing or
@@ -75,7 +75,7 @@ something older, it isn't.
 ## The fix for each desktop
 
 **GNOME:** nothing to do for the latest copy. What GNOME won't give you is the copy before
-it — see below.
+it (see below).
 
 **KDE Plasma:** make sure the Clipboard widget is in your system tray (right-click the tray,
 **Configure System Tray → Entries → Clipboard**). Klipper is what keeps the clipboard alive,
@@ -83,7 +83,7 @@ so it has to be running.
 
 **Sway, Hyprland, niri and other wlroots compositors:** run a clipboard persistence tool.
 [wl-clip-persist](https://github.com/Linus789/wl-clip-persist) does exactly this job and
-nothing else. Start it from your compositor's config — in Hyprland:
+nothing else. Start it from your compositor's config. In Hyprland:
 
 ```bash
 exec-once = wl-clip-persist --clipboard regular
@@ -106,11 +106,10 @@ wl-clipboard is the usual choice on these compositors, and our
 
 Every fix above solves the same narrow problem: the *latest* copy outliving its
 application. None of them gets back the copy before that, and that is usually the one you
-actually wanted — you copied a hostname, closed the terminal, copied a password, and now
-need the hostname.
+wanted. Say you copied a hostname, closed the terminal, copied a password, and now need the
+hostname.
 
-That needs a history, and this is where Clipmer comes in. It's ours, so weigh this
-accordingly. Clipmer records each text copy within half a second of it happening, and
+That needs a history. Clipmer is one, and it's ours, so weigh this accordingly. Clipmer records each text copy within half a second of it happening, and
 keeps it on disk. The application you copied from can be long gone; the entry is still in
 the list.
 
@@ -138,7 +137,7 @@ Two honest limits:
 
 None of this is new; X11 had exactly the same ownership rule. What changed is that on X11
 almost every desktop ran something that claimed the clipboard-manager role, so people
-rarely saw it. Moving to a Wayland compositor that doesn't keep anything — which is most
-of them apart from GNOME and Plasma — removes that safety net without telling you.
+rarely saw it. Most Wayland compositors other than GNOME and Plasma keep nothing. Moving
+to one of them removes that safety net without telling you.
 [Clipboard managers on Wayland](/blog/clipboard-managers-on-wayland) explains why Wayland
 makes the job of a clipboard manager harder in the first place.

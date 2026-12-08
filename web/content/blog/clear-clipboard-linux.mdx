@@ -4,8 +4,8 @@ import { InstallCommand } from "@/components/blog/install-command";
 
 To clear the clipboard on Linux from the command line, run `xsel --clipboard --clear` in an
 X11 session or `wl-copy --clear` in a Wayland session. Either one empties what **Ctrl + V**
-would paste. Neither touches the history your clipboard manager has been keeping — that is
-a separate list, stored on disk, with its own clear command — and on KDE Plasma, Klipper
+would paste. Neither touches the history your clipboard manager has been keeping. That is
+a separate list, stored on disk, with its own clear command. And on KDE Plasma, Klipper
 will quietly put the last entry straight back unless you change one default.
 
 Those are the three things people searching for this actually need, so the rest of this
@@ -21,8 +21,8 @@ it means telling the display server that nobody holds that claim any more.
 goes into why that design exists.
 
 The second layer is your clipboard manager's history. Every manager keeps its own copy of
-each thing you copied — GPaste under `~/.local/share/gpaste/`, cliphist at
-`$XDG_CACHE_HOME/cliphist/db`, Clipmer in `~/.config/clipmer/clipmer-data.json` — and that
+each thing you copied: GPaste under `~/.local/share/gpaste/`, cliphist at
+`$XDG_CACHE_HOME/cliphist/db`, Clipmer in `~/.config/clipmer/clipmer-data.json`. That
 copy does not care what the display server thinks the clipboard holds. Clear the clipboard
 and the history keeps the entry. Clear the history and Ctrl + V still pastes the last
 thing you copied. If your reason for clearing is a password or a token, you need both.
@@ -75,9 +75,9 @@ Klipper doing exactly what it was configured to do. Its settings file,
 `~/.config/klipperrc`, has a `NoEmptyClipboard` key whose label in Klipper's source is
 "Prevent the clipboard from being cleared", described as "do not allow the clipboard to
 be cleared, for example when an application exits". It defaults to **true**. When the
-clipboard becomes empty, Klipper's history model re-sets it to the top history entry —
-the code comment reads "keep old clipboard after someone set it to null" — and leaves the
-history itself untouched. wl-clipboard's man page even has a line for this: `wl-copy
+clipboard becomes empty, Klipper's history model re-sets it to the top history entry and
+leaves the history itself untouched. The code comment reads "keep old clipboard after
+someone set it to null". wl-clipboard's man page even has a line for this: `wl-copy
 --clear` "doesn't always interact well with clipboard managers that are overeager to
 preserve clipboard contents".
 
@@ -90,8 +90,8 @@ lists it, so the way to switch it off is the file itself:
 NoEmptyClipboard=false
 ```
 
-Then tell Klipper to re-read its configuration — its `reloadConfig` method re-parses the
-file when it is called over D-Bus — or log out and back in:
+Then tell Klipper to re-read its configuration, or log out and back in. Its `reloadConfig`
+method re-parses the file when it is called over D-Bus:
 
 ```bash
 gdbus call --session --dest org.kde.klipper --object-path /klipper \
@@ -214,8 +214,8 @@ holding, so one command covers both layers.
 
 ## What Clear History keeps in Clipmer
 
-Clipmer is ours, so weigh this part accordingly. Its two clear actions — **Clear Unsaved
-History** in the tray and **Clear** in Settings — wipe the history except for entries you
+Clipmer is ours, so weigh this part accordingly. Its two clear actions, **Clear Unsaved
+History** in the tray and **Clear** in Settings, wipe the history except for entries you
 filed in a folder. Folders exist to keep things, so their members survive on purpose.
 The consequence is the one to know about: a password you once filed in a folder survives
 a clear too. Remove it from the folder, or delete it directly from its ⋯ menu, where
@@ -224,11 +224,11 @@ a clear too. Remove it from the folder, or delete it directly from its ⋯ menu,
 Two other details, both from the code. Clearing does not clear the system clipboard, so
 Ctrl + V still pastes your last copy until you run one of the commands above. And after a
 clear, the text still sitting on the clipboard is not recorded again until you copy
-something else — otherwise a just-hidden secret would reappear, unmasked, on the next
+something else. Otherwise a just-hidden secret would reappear, unmasked, on the next
 poll. **Hide**, also in the ⋯ menu, is the alternative to deleting: the entry renders as
 dots in the list, is left out of search, and opens masked in the viewer. It is not
-encryption — the file on disk is plain text — and
-[what clearing keeps](/blog/hide-clipboard-secrets-screen-sharing#what-clearing-keeps)
+encryption: the file on disk is plain text.
+[What clearing keeps](/blog/hide-clipboard-secrets-screen-sharing#what-clearing-keeps)
 spells out the rest of the limits.
 
 <InstallCommand />

@@ -174,7 +174,7 @@ export const COMPOSITORS: Compositor[] = [
       "Sway is the wlroots compositor the original wlr-data-control protocol was designed against, and it has since added the standardised successor as well. Everything in the usual Wayland clipboard stack works here.",
     tools: [
       { name: "cliphist", how: "wl-clipboard, via data-control", href: "https://github.com/sentriz/cliphist" },
-      { name: "clipman", how: "wl-clipboard, via data-control", href: "https://github.com/yory8/clipman" },
+      { name: "clipman", how: "wl-clipboard, via data-control", href: "https://github.com/chmouel/clipman" },
       { name: "Clipmer", how: "Electron under XWayland", href: "/install" },
     ],
   },
@@ -261,7 +261,7 @@ export const COMPOSITORS: Compositor[] = [
       "river implements wlr-data-control only. The common tools all still bind it, so in practice the usual stack works.",
     tools: [
       { name: "cliphist", how: "wl-clipboard, via wlr-data-control", href: "https://github.com/sentriz/cliphist" },
-      { name: "clipman", how: "wl-clipboard, via wlr-data-control", href: "https://github.com/yory8/clipman" },
+      { name: "clipman", how: "wl-clipboard, via wlr-data-control", href: "https://github.com/chmouel/clipman" },
     ],
   },
   {

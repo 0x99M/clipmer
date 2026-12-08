@@ -226,6 +226,7 @@ export const POSTS: Post[] = [
     description:
       "You created an API key, the page showed it once, and before you saved it you copied something else. The provider can't show it again, so the fix is a new key. But first check the few places it may still be, then replace it without breaking what uses it, and put the new one somewhere better than the clipboard.",
     date: "2026-11-16",
+    updated: "2026-12-08",
     tags: ["Security", "Clipboard", "Linux"],
     readingMinutes: 6,
     related: ["hide-clipboard-secrets-screen-sharing", "clipboard-manager-saving-passwords-linux", "get-back-overwritten-clipboard-linux"],
@@ -414,7 +415,7 @@ export const POSTS: Post[] = [
     metaDescription:
       "Linux Mint has no clipboard history, but Cinnamon runs on X11, so every clipboard manager works. Spices applets, CopyQ, Diodon and Clipmer on Mint 22.3.",
     description:
-      "Cinnamon ships no clipboard history, and Linux Mint 22.3 is no different. Because Mint logs you into X11 by default, every clipboard manager still works there — the opposite of the GNOME story. Both Spices applets compared honestly, CopyQ and Diodon from the repositories, where Clipmer stands untested on Cinnamon, and how to bind a Super+V-style shortcut in Cinnamon's Keyboard settings.",
+      "Cinnamon ships no clipboard history, and Linux Mint 22.3 is no different. Because Mint logs you into X11 by default, every clipboard manager still works there, the opposite of the GNOME story. Both Spices applets compared honestly, CopyQ and Diodon from the repositories, where Clipmer stands untested on Cinnamon, and how to bind a Super+V-style shortcut in Cinnamon's Keyboard settings.",
     date: "2026-11-02",
     updated: "2026-12-08",
     tags: ["Clipboard", "Linux", "Tools"],
@@ -489,7 +490,7 @@ export const POSTS: Post[] = [
     description:
       "Linux keeps one clipboard item, so a new copy replaces the old one for good. But the primary selection, the app you copied from, your shell history and KDE's built-in history can each still hold what you lost. Here is where to look, in the order that matters, and how to make it the last time.",
     date: "2026-11-02",
-    updated: "2026-11-20",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Linux", "GNOME"],
     readingMinutes: 5,
     related: ["clipboard-empty-after-closing-app-linux", "kde-plasma-clipboard-history-not-working", "clipboard-history-ubuntu"],
@@ -512,7 +513,7 @@ export const POSTS: Post[] = [
     description:
       "On Linux, copying doesn't move your text anywhere: the app you copied from serves it on paste, so closing that app can empty the clipboard. GNOME's compositor and KDE's Klipper quietly save it; Sway, Hyprland and the other wlroots compositors don't. How to tell which you have, the fix for each, and how to keep more than the last copy.",
     date: "2026-11-02",
-    updated: "2026-11-20",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Wayland", "Linux"],
     readingMinutes: 5,
     related: ["get-back-overwritten-clipboard-linux", "clipboard-managers-on-wayland", "best-clipboard-manager-wayland"],
@@ -534,7 +535,7 @@ export const POSTS: Post[] = [
     description:
       "Pressing Super+V on Ubuntu opens GNOME's notification list, and Ubuntu has no clipboard history at all. One gsettings command frees the key without losing the notification shortcut, and a clipboard manager goes behind it. Plus an honest comparison with Windows' Win+V, including the things Linux doesn't match.",
     date: "2026-11-02",
-    updated: "2026-12-07",
+    updated: "2026-12-08",
     tags: ["Ubuntu", "GNOME", "Clipboard"],
     readingMinutes: 4,
     related: ["clipboard-history-ubuntu", "clipboard-shortcut-not-working-wayland", "clipboard-manager-auto-paste-wayland"],
@@ -555,8 +556,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "On Wayland, picking a clipboard entry does not paste it. Why apps cannot press Ctrl+V for you, what ydotool and wtype cost, and how auto-paste works on GNOME.",
     description:
-      "On Wayland, choosing an entry in a clipboard manager puts it on the clipboard but doesn't paste it, because no ordinary app may type into another app's window. The ways around that — ydotool, wtype, the Remote Desktop portal, and a compositor-side helper — and what each costs, with how Clipmer's GNOME paste helper works and where it doesn't.",
+      "On Wayland, choosing an entry in a clipboard manager puts it on the clipboard but doesn't paste it, because no ordinary app may type into another app's window. The ways around that (ydotool, wtype, the Remote Desktop portal and a compositor-side helper) and what each costs, with how Clipmer's GNOME paste helper works and where it doesn't.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Wayland", "GNOME", "Clipboard"],
     readingMinutes: 5,
     related: ["clipboard-shortcut-not-working-wayland", "clipboard-managers-on-wayland", "clipboard-history-ubuntu"],
@@ -577,8 +579,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "A shortcut set inside a clipboard manager never fires on Wayland. Why, the GlobalShortcuts portal, and how to bind it on GNOME, KDE Plasma, Sway and Hyprland.",
     description:
-      "Wayland doesn't let an application hear keys pressed in other windows, so a shortcut set inside a clipboard manager often does nothing. Why that happens, where the GlobalShortcuts portal helps, the desktop-level binding that works everywhere — for GNOME, KDE Plasma, Sway and Hyprland — and how Clipmer registers its own shortcut on GNOME and Plasma.",
+      "Wayland doesn't let an application hear keys pressed in other windows, so a shortcut set inside a clipboard manager often does nothing. Why that happens, where the GlobalShortcuts portal helps, the desktop-level binding that works everywhere (GNOME, KDE Plasma, Sway and Hyprland), and how Clipmer registers its own shortcut on GNOME and Plasma.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Wayland", "KDE", "GNOME"],
     readingMinutes: 5,
     related: ["clipboard-manager-auto-paste-wayland", "win-v-clipboard-history-linux", "clipboard-managers-on-wayland"],
@@ -599,6 +602,7 @@ export const POSTS: Post[] = [
     description:
       "Plasma ships a working clipboard history, so when Klipper misbehaves the fix is usually a setting or an environment variable. Why it can hold only one entry (QT_QPA_PLATFORM=wayland-egl), how to keep history across reboots, a reported Meta+V paste problem, and the three situations where a different clipboard manager makes more sense.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["KDE", "Wayland", "Clipboard"],
     readingMinutes: 5,
     related: ["clipboard-history-after-reboot-linux", "get-back-overwritten-clipboard-linux", "best-clipboard-manager-wayland"],
@@ -619,9 +623,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "Opening clipboard history on a call shows everything you copied today. Habits that help with any tool, how hiding entries works, and what it cannot protect.",
     description:
-      "Open your clipboard history during a screen share and everyone sees every password, token and address you copied today. Habits that help with any tool, how hiding individual entries works in Clipmer — masked in the list, out of search, behind Reveal in the viewer — and, just as plainly, what hiding does not protect.",
+      "Open your clipboard history during a screen share and everyone sees every password, token and address you copied today. Habits that help with any tool, how hiding individual entries works in Clipmer (masked in the list, out of search, behind Reveal in the viewer) and, just as plainly, what hiding does not protect.",
     date: "2026-11-02",
-    updated: "2026-11-16",
+    updated: "2026-12-08",
     tags: ["Security", "Clipboard", "Linux"],
     readingMinutes: 5,
     related: ["auditing-our-own-clipboard-manager", "clipboard-manager-saving-passwords-linux", "clear-clipboard-linux"],
@@ -642,8 +646,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "Copied a big log or SVG and your clipboard manager hung? Why one large entry slows every later copy, how to get out of it, and why a size cap is the fix.",
     description:
-      "One large copy — a log, a minified bundle, an 18 MB SVG — can make a clipboard manager crawl long after you made it, because many store the whole history in one file and rewrite it on every copy. The bug reports, how to get out of it now, and how a per-entry size cap prevents it.",
+      "One large copy (a log, a minified bundle, an 18 MB SVG) can make a clipboard manager crawl long after you made it, because many store the whole history in one file and rewrite it on every copy. The bug reports, how to get out of it now, and how a per-entry size cap prevents it.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Linux", "Performance"],
     readingMinutes: 4,
     related: ["copyq-alternatives", "clipboard-history-after-reboot-linux", "clipboard-empty-after-closing-app-linux"],
@@ -662,8 +667,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "Clipboard history empty after a reboot? It is often a privacy setting. What to check in Klipper, GPaste and the GNOME extension, and moving it to a new PC.",
     description:
-      "An empty clipboard history after a reboot is often a privacy setting doing what it was designed to do — Windows does the same on purpose. Which setting to check in Klipper, GPaste and the GNOME Clipboard History extension, the autostart problem that looks like data loss, and how to move a history to a new machine.",
+      "An empty clipboard history after a reboot is often a privacy setting doing what it was designed to do. Windows does the same on purpose. Which setting to check in Klipper, GPaste and the GNOME Clipboard History extension, the autostart problem that looks like data loss, and how to move a history to a new machine.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Linux", "KDE"],
     readingMinutes: 4,
     related: ["kde-plasma-clipboard-history-not-working", "hide-clipboard-secrets-screen-sharing", "reuse-text-snippets-linux"],
@@ -684,7 +690,7 @@ export const POSTS: Post[] = [
     description:
       "Shell history, aliases, editor snippets, text expanders like espanso and a clipboard history each solve part of retyping the same commands, addresses and replies. Where each one stops, and how to use a clipboard history as a snippet library that keeps the things you reuse.",
     date: "2026-11-02",
-    updated: "2026-11-15",
+    updated: "2026-12-08",
     tags: ["Productivity", "Linux", "Clipboard"],
     readingMinutes: 4,
     related: ["hide-clipboard-secrets-screen-sharing", "get-back-overwritten-clipboard-linux", "clipboard-history-after-reboot-linux"],
@@ -704,6 +710,7 @@ export const POSTS: Post[] = [
     description:
       "A fresh Ubuntu install to a working development machine in about four minutes. One apt command for the whole base, the two packages that install under a different binary name, the one category you should never take from apt, and the things people set up the day after they needed them \u2014 backups and a clipboard history.",
     date: "2026-10-25",
+    updated: "2026-12-08",
     tags: ["Ubuntu", "Linux", "Tools"],
     readingMinutes: 4,
     related: ["linux-tools-worth-installing", "clipboard-history-ubuntu", "reuse-text-snippets-linux"],
@@ -732,6 +739,7 @@ export const POSTS: Post[] = [
     description:
       "Every \"must-have Linux tools\" list recommends the same tools and none of them tell you what apt actually installs. Ubuntu 24.04 ships fzf thirty releases behind upstream, a Flameshot that predates its own Wayland fix, and a Node.js that has been end-of-life since April 2025 \u2014 while the docker.io advice everyone still repeats is now wrong. Every version here was read from a real 24.04.4 system and compared against upstream on the same day.",
     date: "2026-08-21",
+    updated: "2026-12-08",
     tags: ["Linux", "Ubuntu", "Tools"],
     readingMinutes: 8,
     related: ["ubuntu-setup-for-developers", "clipboard-history-ubuntu", "copyq-alternatives"],
@@ -815,8 +823,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "We audited Clipmer's own secret-masking and found the fastest way past it was the menu item directly above the button that turns it on.",
     description:
-      "Clipmer's headline feature is masking secrets before a screen share. An audit found the fastest way past it was the menu item directly above the button that turns it on — plus a GNOME hotkey signed to a dead PID, a D-Bus check that authenticated nothing, and a three-line fix that was worse than the bug it closed.",
+      "Clipmer's headline feature is masking secrets before a screen share. An audit found the fastest way past it was the menu item directly above the button that turns it on. It also found a GNOME hotkey signed to a dead PID, a D-Bus check that authenticated nothing, and a three-line fix that was worse than the bug it closed.",
     date: "2026-08-05",
+    updated: "2026-12-08",
     tags: ["Security", "Electron", "Linux"],
     readingMinutes: 7,
     related: ["hide-clipboard-secrets-screen-sharing", "clipboard-manager-saving-passwords-linux", "clear-clipboard-linux"],
@@ -868,11 +877,11 @@ export const POSTS: Post[] = [
     metaDescription:
       "Ubuntu has no built-in clipboard history, and Super+V opens notifications instead. Four tested ways to add one on 24.04 and 26.04, with the shortcuts.",
     description:
-      "Ubuntu ships no clipboard history. Four options that work on both Ubuntu 24.04 and 26.04 LTS — Clipboard History, GPaste, CopyQ, and Clipmer — with install commands checked on each release, what happened to Pano, and what to do when an extension stops loading after the upgrade.",
+      "Ubuntu ships no clipboard history. Four options that work on both Ubuntu 24.04 and 26.04 LTS (Clipboard History, GPaste, CopyQ and Clipmer), with install commands checked on each release and versions re-checked in December 2026, what happened to Pano, and what to do when an extension stops loading after the upgrade.",
     date: "2026-08-01",
     updated: "2026-12-08",
     tags: ["Ubuntu", "GNOME", "Clipboard"],
-    readingMinutes: 8,
+    readingMinutes: 9,
     related: ["win-v-clipboard-history-linux", "clipboard-extension-stopped-working-gnome-upgrade", "clipboard-history-linux-mint"],
     featured: true,
     toc: [
@@ -886,6 +895,7 @@ export const POSTS: Post[] = [
       { id: "how-to-open-clipboard-history-on-ubuntu-the-shortcut", title: "How to open clipboard history on Ubuntu (the shortcut)" },
       { id: "what-happened-to-pano", title: "What happened to Pano" },
       { id: "upgraded-from-24-04-check-your-extensions-still-load", title: "Upgraded from 24.04? Check your extensions still load" },
+      { id: "other-clipboard-problems-on-ubuntu", title: "Other clipboard problems on Ubuntu" },
       { id: "one-thing-worth-knowing-before-you-install-any-of-these", title: "One thing worth knowing before you install any of these" },
     ],
   },

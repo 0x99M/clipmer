@@ -5,8 +5,8 @@ import { InstallCommand } from "@/components/blog/install-command";
 There are a hundred "must-have Linux tools" lists and they are largely the same list.
 htop, VLC, Timeshift, a screenshot tool, some Rust replacements for coreutils. The tools
 are fine. The problem is that not one of those lists tells you what you will actually get
-when you run `apt install`, which is frequently something years older than the thing being
-described — and occasionally something that has been end-of-life since last year.
+when you run `apt install`. Often it is years older than the version being described.
+Sometimes it has been end-of-life since last year.
 
 So this list is organised around that gap. Every version below was read from a real Ubuntu
 24.04.4 LTS system on 21 August 2026 and compared against the current upstream release on
@@ -29,8 +29,8 @@ upstream eighteen months ago.
   headers={["Tool", "Ubuntu 24.04", "Upstream", "Verdict"]}
   rows={[
     { name: "ripgrep", cells: ["14.1.0", "15.2.0", "apt is fine"] },
-    { name: "fd", cells: ["9.0.0", "10.4.2", "apt is fine — but see the name"] },
-    { name: "bat", cells: ["0.24.0", "0.26.1", "apt is fine — but see the name"] },
+    { name: "fd", cells: ["9.0.0", "10.4.2", "apt is fine, but see the name"] },
+    { name: "bat", cells: ["0.24.0", "0.26.1", "apt is fine, but see the name"] },
     { name: "fzf", cells: ["0.44.1", "0.74.3", "Get it elsewhere"] },
     { name: "eza", cells: ["0.18.2", "0.23.5", "apt is fine"] },
     { name: "zoxide", cells: ["0.9.3", "0.10.0", "apt is fine"] },
@@ -39,17 +39,17 @@ upstream eighteen months ago.
     { name: "Flameshot", cells: ["12.1.0", "14.0.0", "Get it elsewhere on Wayland"] },
     { name: "KeePassXC", cells: ["2.7.6", "2.7.12", "Get it elsewhere"] },
     { name: "Node.js", cells: ["18.19.1", "18.x is end-of-life", "Do not use apt"] },
-    { name: "Docker", cells: ["29.1.3", "current", "apt is fine — really"] },
+    { name: "Docker", cells: ["29.1.3", "current", "apt is fine, really"] },
     { name: "Clipboard history", cells: ["Not shipped", "—", "Nothing to install"], highlight: true },
   ]}
-  caption="Ubuntu column read with apt-cache policy on Ubuntu 24.04.4 LTS, 21 August 2026. Upstream column is the latest GitHub release on the same date. Both move — re-check rather than trusting this table in a year."
+  caption="Ubuntu column read with apt-cache policy on Ubuntu 24.04.4 LTS, 21 August 2026. Upstream column is the latest GitHub release on the same date. Both move: check again rather than trust this table in a year."
 />
 
 ## The terminal set
 
 ripgrep, fd, bat, eza and zoxide are the ones every list recommends, and every list is
-right to. They are genuinely better than what they replace, and four of the five are close
-enough to upstream in 24.04 that `apt` is the correct answer:
+right to. They are better than what they replace, and four of the five are close enough
+to upstream in 24.04 that `apt` is the right answer:
 
 ```bash
 sudo apt install ripgrep fd-find bat eza zoxide
@@ -59,10 +59,9 @@ ripgrep at 14.1.0 against 15.2.0 upstream is one major version behind and you wi
 notice. eza, zoxide and btop are all within a release or two. Install them and move on.
 
 The exception is `fzf`, and it is not a small one. Ubuntu 24.04 ships **0.44.1**. Upstream
-is on **0.74.3**, released four days ago. That is roughly thirty releases of divergence,
-across which fzf gained and changed a great deal of its interface — so a large share of the
-fzf configuration you will find in blog posts and dotfiles repos simply does not parse
-against the version `apt` gives you. This is the single widest gap in the whole table.
+is on **0.74.3**, released four days ago. That is roughly thirty releases, and fzf's
+interface changed a lot across them. So much of the fzf configuration you will find in blog
+posts and dotfiles repos does not parse with the version `apt` gives you. This is the single widest gap in the whole table.
 
 ```bash
 # fzf, current, without apt
@@ -71,7 +70,7 @@ git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf && ~/.fzf/install
 
 ### The two renamed binaries
 
-This wastes an afternoon for someone every single day, and no listicle mentions it. On
+This catches people out, and most lists don't mention it. On
 Debian and Ubuntu, two of those five tools do not install under the name you expect:
 
 - `fd-find` installs `/usr/bin/fdfind`, not `fd`
@@ -82,9 +81,9 @@ It is not arbitrary. Both names were already taken in the archive: `/usr/bin/fd`
 newcomers rather than break the incumbents.
 
 <Callout type="note" title="The fix, and why an alias is better than a symlink">
-  Add these to your shell config rather than symlinking into `/usr/local/bin` — a symlink
-  is a file the package manager does not know about, and it will quietly shadow the real
-  binary if you ever install upstream `fd` or `bat` properly.
+  Add these to your shell config rather than symlinking into `/usr/local/bin`. A symlink
+  is a file the package manager does not know about, and it will shadow the real binary if
+  you later install upstream `fd` or `bat`.
 
   ```bash
   alias fd=fdfind
@@ -94,8 +93,8 @@ newcomers rather than break the incumbents.
 
 ## Flameshot predates its own Wayland fix
 
-Flameshot is the screenshot tool worth having — region select, annotate, copy, done. The
-packaged version is where it gets interesting.
+Flameshot is the screenshot tool worth having: region select, annotate, copy. The packaged
+version is the problem.
 
 Ubuntu 24.04 ships **12.1.0**. Flameshot's Qt6 port, which brought a `grim`-based capture
 adapter and substantially better Wayland support, landed in **13.0.0**. Upstream is now on
@@ -108,8 +107,8 @@ conclude the tool is broken; it is documented at length in
 resolution is granting the app screenshot permission through the desktop portal, which is
 a thing you should not have to know.
 
-If you are on X11, `apt install flameshot` is fine. If you are on Wayland — which on Ubuntu
-24.04 and later you are, by default — install the Flatpak and get 14.0.0:
+If you are on X11, `apt install flameshot` is fine. Ubuntu 24.04 and later use Wayland by
+default. On Wayland, install the Flatpak and get 14.0.0:
 
 ```bash
 flatpak install flathub org.flameshot.Flameshot
@@ -121,9 +120,9 @@ flatpak install flathub org.flameshot.Flameshot
 looks small, and for most software it would be. For the application holding your entire
 password database, "six releases of fixes behind" is a different sentence.
 
-Ubuntu backports security fixes to packaged versions, so this is not an open vulnerability —
-but the upstream project ships its own PPA and Flatpak precisely so you do not have to
-rely on that for this category of software:
+Ubuntu backports security fixes to packaged versions, so this is not an open vulnerability.
+But the upstream project ships its own PPA and Flatpak so you do not have to rely on that
+for a password manager:
 
 ```bash
 flatpak install flathub org.keepassxc.KeePassXC
@@ -134,21 +133,21 @@ flatpak install flathub org.keepassxc.KeePassXC
 Every list recommends Timeshift. Almost none of them mention the thing that matters: by
 default, **Timeshift does not back up your home directory**.
 
-That is deliberate and correct — it is a system-restore tool, meant to roll back a bad
+That is deliberate and correct: it is a system-restore tool, meant to roll back a bad
 update or a broken driver, not a backup. But people install it, see "snapshot taken", and
 believe their documents are covered. They are not.
 
 <Callout type="warn" title="Timeshift is not your backup">
   Timeshift restores the operating system. If your disk dies, or you delete the wrong
-  directory, it will not help you. Pair it with something that actually copies your data
-  off the machine — Déjà Dup for a GUI, or `restic`/`borg` if you want deduplicated,
+  directory, it will not help you. Pair it with something that copies your data off
+  the machine: Déjà Dup for a GUI, or `restic`/`borg` if you want deduplicated,
   encrypted, scriptable backups. Two different jobs, two different tools.
 </Callout>
 
 ## Node 18 has been end-of-life since April 2025
 
 This is the one with real consequences. `apt install nodejs` on Ubuntu 24.04 gives you
-**Node 18.19.1**. Node 18 left maintenance on **30 April 2025** — over a year ago. It
+**Node 18.19.1**. Node 18 left maintenance on **30 April 2025**, over a year ago. It
 receives no upstream security fixes at all.
 
 It is worse than it looks, because Node 20 also reached end of maintenance on 30 April 2026.
@@ -172,8 +171,8 @@ repeated it.
 correct for years. It is not correct on 24.04 today. The archive currently carries
 **29.1.3**, which is current. Ubuntu has been keeping it updated.
 
-If you need Docker's own repo for a specific reason — Compose V2 plugin packaging, or a
-version pinned by your CI — add it. But if you just want Docker on your laptop:
+If you need Docker's own repo for a specific reason (Compose V2 plugin packaging, or a
+version pinned by your CI), add it. But if you just want Docker on your laptop:
 
 ```bash
 sudo apt install docker.io
@@ -185,9 +184,9 @@ That is a real difference between checking and copying the previous list.
 ## Clipboard history, which Ubuntu does not ship
 
 The one category on this list where `apt` has nothing to give you at all. GNOME ships no
-clipboard history, so everything you copy is gone the moment you copy the next thing —
-[what you can still get back](/blog/get-back-overwritten-clipboard-linux) is a short list —
-and on Wayland the situation is stricter than most people realise, because the core protocol
+clipboard history, so everything you copy is gone the moment you copy the next thing
+([what you can still get back](/blog/get-back-overwritten-clipboard-linux) is a short list).
+On Wayland the situation is stricter than most people realise, because the core protocol
 deliberately forbids an unfocused application from reading the selection.
 
 What works depends entirely on your compositor. On GNOME it has to be a Shell extension,
@@ -201,8 +200,7 @@ install commands for each option.
 reads the clipboard under XWayland, which is why it works on GNOME where the protocol-based
 tools cannot. It adds folders and searchable notes, which turn a history into a way to
 [reuse text snippets on Linux](/blog/reuse-text-snippets-linux), and the ability to mask an
-entry so it renders as dots before you share your screen — because the actual risk with
-clipboard
+entry so it shows as dots before you share your screen. The real risk with clipboard
 history is that it is a plaintext file containing every API key and connection string you
 have copied this week.
 
@@ -212,7 +210,7 @@ screen-share, [Clipmer is one command](/install):
 
 <InstallCommand />
 
-For the neighbours — GPaste, CopyQ, Klipper, Pano — we compared them in
+We compared the neighbours (GPaste, CopyQ, Klipper, Pano) in
 [CopyQ alternatives on Linux, compared honestly](/blog/copyq-alternatives).
 
 ## How to check any of this yourself
@@ -233,13 +231,13 @@ curl -s https://api.github.com/repos/junegunn/fzf/releases/latest | grep '"tag_n
 ```
 
 If the gap is a patch release, use `apt`. If it is thirty releases, or the packaged version
-predates a fix for your display server, or the runtime is end-of-life — go around it.
+predates a fix for your display server, or the runtime is end-of-life, get it elsewhere.
 
 ## What I left off, and why
 
 A list is also what it excludes.
 
-**System cleaners** — Stacer, BleachBit and the rest. On a modern Ubuntu there is very
+**System cleaners** (Stacer, BleachBit and the rest). On a modern Ubuntu there is very
 little to clean, and the categories these tools offer to empty include ones you will miss.
 `sudo apt autoremove` and `journalctl --vacuum-time=2weeks` cover the honest version.
 

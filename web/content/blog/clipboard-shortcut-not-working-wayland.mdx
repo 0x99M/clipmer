@@ -13,8 +13,8 @@ almost every clipboard manager, and it takes a minute once you know where it liv
 
 ## Why the shortcut never arrives
 
-On X11, any application can ask the X server for a key — "tell me whenever Ctrl+Shift+D is
-pressed, wherever the focus is" — and the server obliges. That is how every global
+On X11, any application can ask the X server for a key ("tell me whenever Ctrl+Shift+D is
+pressed, wherever the focus is"), and the server obliges. That is how every global
 shortcut used to work, and it is also how any application could watch every key you
 press.
 
@@ -25,8 +25,8 @@ shortcut is, by definition, a key pressed while some other window is focused. So
 goes to that window, and the clipboard manager never hears about it.
 
 Frameworks can't get round it either. Electron, which Clipmer is built on, has a
-`globalShortcut` API that works on X11 and fails quietly on Wayland — no error the app could
-show you, just a key that never arrives.
+`globalShortcut` API that works on X11 and fails quietly on Wayland. There is no error the app
+could show you, just a key that never arrives.
 
 ## Two ways it can work
 
@@ -36,7 +36,7 @@ it is what nearly every fix you will find online amounts to.
 
 **2. The Global Shortcuts portal.** `org.freedesktop.portal.GlobalShortcuts` lets an
 application ask the desktop for a shortcut, and the desktop shows you the request.
-KDE Plasma supports it, and GNOME's portal backend added it in version 48 — so Ubuntu
+KDE Plasma supports it, and GNOME's portal backend added it in version 48. So Ubuntu
 24.04 (GNOME 46) doesn't have it and 26.04 does. The application has to support it too:
 CopyQ has since 12.0.0. To check your own system:
 
@@ -56,7 +56,7 @@ command that opens your clipboard manager.
   rows={[
     { name: "CopyQ", cells: ["copyq toggle"] },
     { name: "GPaste", cells: ["gpaste-client ui"] },
-    { name: "Clipmer", cells: ["Nothing to do on GNOME or Plasma — see below"], highlight: true },
+    { name: "Clipmer", cells: ["Nothing to do on GNOME or Plasma (see below)"], highlight: true },
   ]}
 />
 
@@ -90,8 +90,8 @@ deaf on Wayland, Clipmer does the step above for you, on the two desktops it sup
 
 <InstallCommand />
 
-**On GNOME,** it adds a custom shortcut named **Clipmer Toggle** to GNOME's own list —
-the same list you would edit in Settings — and keeps it in step with whatever you choose in
+**On GNOME,** it adds a custom shortcut named **Clipmer Toggle** to GNOME's own list, the
+one you edit in Settings. It keeps that shortcut in step with whatever you choose in
 **Clipmer → Settings → Shortcuts → Toggle window**. The command reads Clipmer's process ID
 at the moment you press the key and sends it a signal, and it checks the process really is
 Clipmer first, so a stale ID after a crash can't signal something else. The shortcut is
@@ -116,7 +116,7 @@ gsettings get org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:$P 
 ```
 
 That prints the key GNOME will act on, for example `'<Ctrl><Shift>d'`. If it prints
-nothing useful, start Clipmer once — it writes the shortcut on launch.
+nothing useful, start Clipmer once. It writes the shortcut on launch.
 
 ### On Sway, Hyprland and other compositors
 

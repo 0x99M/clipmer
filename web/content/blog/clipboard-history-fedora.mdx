@@ -1,7 +1,7 @@
 import { SupportTable } from "@/components/blog/support-table";
 import { Callout } from "@/components/blog/callout";
 
-Fedora ships no clipboard history. Copy one thing, copy another, and the first is gone —
+Fedora ships no clipboard history. Copy one thing, copy another, and the first is gone.
 Fedora Workstation has never kept more than the current clipboard, and pressing
 **Super + V** opens GNOME's notification list, not a clipboard panel.
 
@@ -34,7 +34,7 @@ takes each new GNOME within weeks of its release, so it goes up twice a year:
 <SupportTable
   headers={["Fedora release", "GNOME Shell", "Released"]}
   rows={[
-    { name: "Fedora 43", cells: ["49 (gnome-shell 49.10)", "28 October 2025 — GNOME became Wayland-only"] },
+    { name: "Fedora 43", cells: ["49 (gnome-shell 49.10)", "28 October 2025; GNOME became Wayland-only"] },
     { name: "Fedora 44", cells: ["50 (gnome-shell 50.6)", "28 April 2026"] },
     { name: "Fedora 45", cells: ["51 (gnome-shell 51.1)", "Due 3 November 2026"] },
   ]}
@@ -45,11 +45,11 @@ in Fedora 43, and GNOME 50 removed X11 session support upstream, so on 44 and 45
 icon at the login screen has nothing else to offer and `echo $XDG_SESSION_TYPE` prints
 `wayland`. That rules out the older X11-only tools and is why most of this list is GNOME
 Shell extensions rather than ordinary applications. Which session you are in decides what
-a clipboard manager can even do —
-[the session check in the Ubuntu guide](/blog/clipboard-history-ubuntu#first-check-which-session-you-are-in)
+a clipboard manager can do.
+[The session check in the Ubuntu guide](/blog/clipboard-history-ubuntu#first-check-which-session-you-are-in)
 walks through why, and
 [the best clipboard manager for Wayland](/blog/best-clipboard-manager-wayland#gnome-a-shell-extension-because-there-is-no-protocol)
-explains why GNOME in particular leaves no other way in.
+explains why GNOME leaves no other way in.
 
 ## Which extensions declare GNOME 50 and 51
 
@@ -67,7 +67,7 @@ explains why GNOME in particular leaves no other way in.
 />
 
 Pano is not an option on either release: its newest build is for GNOME Shell 45 and its
-author has stopped maintaining it — [CopyQ alternatives](/blog/copyq-alternatives#pano)
+author has stopped maintaining it. [CopyQ alternatives](/blog/copyq-alternatives#pano)
 has the history. Copyous, which the Pano author points people to, lists 48 through 51; we
 have not tested it, so it is a pointer rather than a section.
 
@@ -92,7 +92,7 @@ is on Flathub as `com.mattjakeman.ExtensionManager`. Fedora's own Extensions app
 as `gnome-extensions-app`, switches extensions on and off; it does not install them.
 
 Press **Super + Shift + V** to open the panel. Searchable, keyboard-driven, and it made the
-GNOME 50 to 51 jump within days, which is more than most extensions can say.
+GNOME 50 to 51 jump within days.
 
 ## What the Fedora 45 beta showed: extensions break before their builds catch up
 
@@ -139,7 +139,7 @@ extension installed by the package manager when a session starts, then enable it
 gnome-extensions enable GPaste@gnome-shell-extensions.gnome.org
 ```
 
-The CLI is genuinely useful in scripts. `history` labels each item with an ID by default
+The CLI is useful in scripts. `history` labels each item with an ID by default
 and `get` expects that ID; `--use-index` switches both to plain positions:
 
 ```bash
@@ -155,9 +155,9 @@ Clipboard Indicator is the extension most people searching for it already have, 
 Fedora 44 it is fine: build 71 declares GNOME Shell 46 through 50.
 
 It does not declare 51. The GNOME 51 issues in its repository have been open since
-24 September 2026, and the pull requests that add support — the first opened on 17
-September, the day after GNOME 51 shipped, the newest on 25 October and tested by its
-author on Shell 51.1 under Wayland — are all still unmerged. Until a build that lists 51
+24 September 2026, and the pull requests that add support are all still unmerged. The
+first opened on 17 September, the day after GNOME 51 shipped. The newest opened on 25
+October, and its author tested it on Shell 51.1 under Wayland. Until a build that lists 51
 appears on extensions.gnome.org, upgrading to Fedora 45 leaves it installed, switched on,
 and doing nothing:
 
@@ -173,7 +173,7 @@ which does the same job and already loads.
 ## Option 4: CopyQ from the Fedora repository
 
 The power-user option: tabs, scripting, an editor for stored items. Fedora 44 and 45 both
-package CopyQ 17.0.0, which is the current upstream release — it came out on 6 October 2026
+package CopyQ 17.0.0, the current upstream release. It came out on 6 October 2026
 with GNOME 50 support and three fixes for global shortcuts on Wayland. That makes CopyQ a
 better proposition on Fedora than on Ubuntu, whose archive is several major versions behind.
 
@@ -199,12 +199,12 @@ The [install guide](/install) has the AppImage and the checksums. Press **Ctrl +
 to open it; on Wayland, Clipmer registers that as a GNOME custom shortcut itself.
 
 What makes it relevant to this page is how it reads the clipboard. Clipmer is an Electron
-application running under XWayland, polling the clipboard every 500 ms —
-[how Clipmer does it, specifically](/blog/clipboard-managers-on-wayland#how-clipmer-does-it-specifically)
+application running under XWayland and polling the clipboard every 500 ms.
+[How Clipmer does it, specifically](/blog/clipboard-managers-on-wayland#how-clipmer-does-it-specifically)
 covers the trade-off. Nothing in that path is a GNOME Shell extension, so a GNOME version
 bump does not stop capture. The exception is auto-paste: pasting on select needs a small
-Shell helper, which declares GNOME 46 through 51 and is subject to exactly the version gate
-above — [how Clipmer pastes on GNOME](/blog/clipboard-manager-auto-paste-wayland#how-clipmer-pastes-on-gnome)
+Shell helper, which declares GNOME 46 through 51 and is subject to the same version gate
+described above. [How Clipmer pastes on GNOME](/blog/clipboard-manager-auto-paste-wayland#how-clipmer-pastes-on-gnome)
 has the details. Log out and back in after switching it on.
 
 Now the limits, plainly. We build and test Clipmer on Ubuntu 24.04.4 and 26.04.1 LTS. We
@@ -212,8 +212,8 @@ have not tested it on Fedora 44 or 45. The `.rpm` is built from the same source 
 `.deb` and GNOME is GNOME, but an untested claim is an untested claim; if you try it on
 Fedora, [tell us](/contact) what happened. The free version shows 100 entries; Pro is $9,
 once, for folders, notes, encrypted backup and 200 entries. Masking is free. And Clipmer is
-source-available, not open source — everything else on this page is free software, and if
-that matters to you, GPaste is the better choice.
+source-available, not open source. Everything else on this page is free software; if that
+matters to you, GPaste is the better choice.
 
 ## Which one, by what you need
 
@@ -239,8 +239,8 @@ gnome-extensions info clipboard-history@alexsaveau.dev
 ```
 
 `State: ACTIVE` means it loaded. `State: OUT OF DATE` means your build does not list the
-new Shell, and the fix is a newer build from extensions.gnome.org, if one exists — not a
-setting. GPaste from dnf needs nothing, because the upgrade already replaced it. For the
+new Shell, and the fix is a newer build from extensions.gnome.org, if one exists. A setting
+won't fix it. GPaste from dnf needs nothing, because the upgrade already replaced it. For the
 full recovery procedure, including what to do when there is no newer build,
 [clipboard extension stopped working after a GNOME upgrade](/blog/clipboard-extension-stopped-working-gnome-upgrade)
 covers it.

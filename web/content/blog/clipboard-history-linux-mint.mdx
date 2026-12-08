@@ -4,13 +4,12 @@ import { InstallCommand } from "@/components/blog/install-command";
 Linux Mint has no clipboard history. Cinnamon keeps the one thing you copied last and
 nothing else: there is no panel to open, no setting to switch on, and **Super + V** does
 nothing like what it does on Windows. That is still true on Linux Mint 22.3 "Zena",
-released on 13 January 2026 with Cinnamon 6.6, and the only trace of the feature upstream
-is an [ideas thread](https://github.com/orgs/linuxmint/discussions/1612) opened in July
-2026 asking for one, alongside a native emoji picker, which nobody from the project has
-answered.
+released on 13 January 2026 with Cinnamon 6.6. The only trace of the feature upstream is
+an [ideas thread](https://github.com/orgs/linuxmint/discussions/1612) opened in July 2026
+asking for one, alongside a native emoji picker. Nobody from the project has answered it.
 
-To enable clipboard history on Linux Mint you install a clipboard manager, and the good
-news is that on Mint nearly all of them work. The Cinnamon edition runs on X11 by default,
+To enable clipboard history on Linux Mint you install a clipboard manager, and on Mint
+nearly all of them work. The Cinnamon edition runs on X11 by default,
 where any program may watch the clipboard and bind a global shortcut, so the Wayland rules
 that break clipboard managers on Ubuntu and Fedora do not apply. The quickest route is a
 Cinnamon applet from the Spices catalogue ([Option 1](#option-1-a-cinnamon-clipboard-applet-from-spices));
@@ -32,7 +31,7 @@ session entirely, which is why [clipboard history on Ubuntu](/blog/clipboard-his
 is a story about GNOME Shell extensions. Mint 22.3 still logs you into X11 unless you
 choose otherwise, and on X11 the old model holds: a clipboard manager is an ordinary
 program that polls the selection and registers a key combination, and the desktop lets it.
-Old GTK tools, a Qt tool like CopyQ, an Electron app like ours, a panel applet — all of
+Old GTK tools, a Qt tool like CopyQ, an Electron app like ours, a panel applet: all of
 them can see what you copy.
 
 ## First, check which session you are in
@@ -120,8 +119,9 @@ These are the clipboard managers Mint users have installed for a decade, and all
 still in the repositories Mint 22 uses. They are not equal.
 
 **Diodon** is the one still getting upstream releases. The repository has 1.13.0 from
-August 2022; upstream tagged 1.14.0 on 24 July 2026, its first release in four years, and its README describes the project as in low
-maintenance mode, taking packaging, translation and security fixes only. It is small,
+August 2022. Upstream tagged 1.14.0 on 24 July 2026, its first release in four years. Its
+README describes the project as in low maintenance mode, taking packaging, translation and
+security fixes only. It is small,
 GPL-2.0, and does one thing: a menu of recent entries, nothing more.
 
 **Parcellite** 1.2.1 and **ClipIt** (a 2021 Git snapshot) are also installable, but on
@@ -208,7 +208,7 @@ itself on X11 and changes it from **Settings → Shortcuts**.
 
 ## If you switch to the Wayland session later
 
-Cinnamon on Wayland is a different world. Muffin, Cinnamon's window manager, implements
+Cinnamon on Wayland works differently. Muffin, Cinnamon's window manager, implements
 neither of the Wayland data-control protocols that clipboard managers use on other
 compositors, as the [per-compositor comparison](/blog/best-clipboard-manager-wayland#cosmic-wayfire-river-and-the-rest)
 sets out, so a standalone clipboard manager cannot read the clipboard the way it can on

@@ -27,8 +27,8 @@ function openViewer(entry) {
 }
 ```
 
-No check for whether the entry was masked. So during a screen share — the exact scenario
-the feature exists for — opening the menu on a masked entry and clicking View printed the
+No check for whether the entry was masked. So during a screen share, the very case the
+feature exists for, opening the menu on a masked entry and clicking View printed the
 secret in a full-size modal.
 
 The comment on the *next button down* in the same function reads:
@@ -48,7 +48,7 @@ The worse variant took longer to see.
 Clipmer never closes its window; it hides it. The renderer is never reloaded, so
 everything on screen is still there when the window comes back. There is a
 `visibilitychange` handler that resets search, selection, scroll position and the settings
-pane on every reopen — and it did not touch the viewer.
+pane on every reopen. It did not touch the viewer.
 
 So the sequence was: open a masked entry, press your shortcut to hide the window, then
 reopen it mid-call. The plaintext was already on screen before you touched anything.
@@ -60,7 +60,7 @@ secret at some point earlier, then reopen your clipboard manager.
 
 Not a masking bug, but the most interesting thing we found.
 
-On Wayland, `globalShortcut.register()` does not work — the compositor owns the
+On Wayland, `globalShortcut.register()` does not work. The compositor owns the
 keyboard, for [the same reason it forbids reading the clipboard](/blog/clipboard-managers-on-wayland). The workaround is to register a GNOME custom keybinding that signals the running
 process. That was built like this:
 
@@ -77,9 +77,9 @@ actually landed in dconf was:
 bash -c "kill -USR1 189572 2>/dev/null"
 ```
 
-A hardcoded PID. The shortcut worked perfectly — until you restarted Clipmer, at which
-point it silently signalled a process that no longer existed. And if that PID were ever
-recycled, it sent `SIGUSR1` — default disposition: terminate — to whatever inherited it.
+A hardcoded PID. The shortcut worked until you restarted Clipmer. After that, it
+signalled a process that no longer existed. And if that PID were ever recycled, it sent
+`SIGUSR1` (default disposition: terminate) to whatever process inherited it.
 
 We only caught it by reading the live value out of dconf rather than reasoning about what
 the code was supposed to produce:
@@ -116,8 +116,7 @@ gdbus call --session --dest com.clipmer.PasteHelper \
 
 The attacker's command line contains the string `clipmer`, because the bus name does. The
 check passed exactly the caller it existed to reject. Worse, the test written alongside it
-used that same `gdbus` invocation — so the test would have gone green while proving
-nothing.
+used that same `gdbus` invocation. So the test would have passed while proving nothing.
 
 `argv` belongs to the caller. The fix reads `/proc/<pid>/exe`, which does not:
 
@@ -142,8 +141,8 @@ function clearHistory() {
 ```
 
 Clearing your history does not clear your system clipboard. Five hundred milliseconds
-later the poller wakes up, sees the secret still sitting there, finds no matching record —
-because it was just deleted — and creates a **new** entry. New id, no note, and no
+later the poller wakes up, sees the secret still sitting there, finds no matching record
+(it was just deleted), and creates a **new** entry. New id, no note, and no
 `hidden` flag.
 
 So: mask a password, hit Clear History before a screen share, and half a second later it
@@ -158,7 +157,7 @@ the clipboard". Between a small annoyance and unmasking a secret, the annoyance 
 
 <Callout type="note" title="The general shape">
   A low-severity bug tempted a fix in a security-relevant code path. The fix was three
-  lines and looked obviously correct. It was, in isolation — the poller and the clear path
+  lines and looked obviously correct. It was, in isolation. The poller and the clear path
   are just far enough apart that nothing connected them.
 </Callout>
 
@@ -167,25 +166,25 @@ the clipboard". Between a small annoyance and unmasking a secret, the annoyance 
 Two things, both cheap.
 
 **Run it, don't just read it.** One of the hardening changes added a permission handler
-on the wrong object — `setPermissionRequestHandler` lives on `session`, not on
+on the wrong object: `setPermissionRequestHandler` lives on `session`, not on
 `webContents`. It threw inside `app.whenReady()`, which skipped the rest of startup
 including the clipboard poller. The app came up with a window and a tray and captured
 nothing.
 
 That is the same failure mode as the bug that change was shipped alongside, and every
 syntax check passed. It was caught by launching the app for fifteen seconds and reading
-stderr — which had not been part of the routine before, and is now.
+stderr. That was not part of the routine before; now it is.
 
-**Check the live state, not the source.** The frozen PID, the extension code GNOME Shell
-still had loaded from a login 25 days earlier, the actual bytes in dconf — none of those
-were visible in the repository. Reading a system's real state finds a category of bug that
+**Check the live state, not the source.** None of these were visible in the repository:
+the frozen PID, the extension code GNOME Shell still had loaded from a login 25 days
+earlier, the actual bytes in dconf. Reading a system's real state finds a category of bug that
 reading its source cannot.
 
 ## The part that does not get fixed
 
 Masking is a display decision, not encryption. Marking an entry hidden sets a flag; the
 plaintext is still in the store and still in the renderer's memory. That is deliberate and
-documented — click-to-copy has to return the real content, or the feature is useless.
+documented. Click-to-copy has to return the real content, or the feature is useless.
 
 What 3.2.0 changes is that the display now honours the flag everywhere: in the list, in the
 viewer, across hide and reopen, and when an entry is copied back after being cleared. What

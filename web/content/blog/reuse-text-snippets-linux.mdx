@@ -26,21 +26,20 @@ worth knowing where each one stops before you pick one.
 
 **Shell history** is the best tool for commands and costs nothing. **Ctrl+R** and a few
 letters search everything you've run; pressing Ctrl+R again steps to older matches. It
-stops at the shell, though — it can't give you the reply you pasted into a ticket, or a
+stops at the shell, though. It can't give you the reply you pasted into a ticket, or a
 command you ran on a different host.
 
 **Aliases** turn a command you run every day into one word. They're the right answer for
 the handful of commands you use constantly, and overkill for the fifty you use monthly.
 
 **Text expanders** such as [espanso](https://espanso.org/docs/install/linux/) type out a
-snippet when you type its trigger, in any application. They're the most powerful option on
-this list, with placeholders and dates. On Wayland they need more setup: espanso has a
+snippet when you type its trigger, in any application. They do the most of anything on
+this list: placeholders, dates. On Wayland they need more setup: espanso has a
 separate Wayland build and needs an extra capability granted to its binary so it can read
 and type keys. And you have to decide what's a snippet before you need it.
 
-**A clipboard history** works the other way round. You don't define anything — every time
-you copy something, it's already saved, and the things you reuse are the things you've
-already copied.
+**A clipboard history** works the other way round. You don't define anything. Everything
+you copy is saved, so the things you reuse are already there.
 
 ## Using clipboard history as a snippet library
 
@@ -51,7 +50,7 @@ Clipmer is ours, so weigh this section accordingly.
 The daily loop is three keys:
 
 1. **Ctrl + Shift + D** opens the history over whatever you're doing.
-2. **Type a few letters** — `ssh`, `rebase`, `Dear` — and the list filters as you type. You
+2. **Type a few letters** (`ssh`, `rebase`, `Dear`) and the list filters as you type. You
    don't have to click into the search box first; any letter goes straight there.
 3. **Enter** puts it on the clipboard and closes the window.
 
@@ -75,7 +74,7 @@ later, it's gone. That is what Clipmer's folders are for, and they're part of Pr
   from the history limit and from **Clear history**, so they stay until you remove them.
 - **Folders appear as tabs** above the list, each with a count, and **Shift + Tab** cycles
   through them from the keyboard.
-- **Add a note** to an entry — *staging, not prod* or *the refund reply* — and press **Tab**
+- **Add a note** to an entry (*staging, not prod* or *the refund reply*), then press **Tab**
   in the search box to search your notes instead of the content. Useful when you remember
   what something is for but not a single word in it.
 
@@ -83,7 +82,7 @@ later, it's gone. That is what Clipmer's folders are for, and they're part of Pr
 
 <Callout type="note" title="Snippets that are secrets">
   Connection strings and tokens are exactly the kind of thing people keep as snippets. Hide
-  them from the ⋯ menu — free on every tier — and they render as dots and drop out of
+  them from the ⋯ menu (free on every tier) and they render as dots and drop out of
   search, so opening your library on a screen share doesn't show them.
   [More on what that protects](/blog/hide-clipboard-secrets-screen-sharing).
 </Callout>
@@ -95,8 +94,8 @@ So you can pick the right tool rather than the one you're reading about:
 - **No placeholders.** A text expander can fill in today's date or a name; a clipboard entry
   is fixed text. If your snippet changes every time, espanso suits it better.
 - **No sync.** Clipmer keeps everything on the machine it's on and never uploads it. Moving
-  your library to a new machine means a file — Pro's encrypted backup, or the data file
-  itself — not an account.
+  your library to a new machine means moving a file (Pro's encrypted backup, or the data
+  file itself), not signing in to an account.
 - **Text only.** Images aren't recorded.
 
 Most people end up using two of these together: shell history for commands, and a

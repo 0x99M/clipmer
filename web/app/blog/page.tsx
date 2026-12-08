@@ -63,7 +63,7 @@ export default function BlogIndex() {
                 href="/blog/clipboard-history-ubuntu"
                 className="text-orange underline decoration-orange/40 underline-offset-[3px] hover:decoration-orange"
               >
-                five clipboard managers for Ubuntu
+                four ways to add clipboard history on Ubuntu
               </Link>{" "}
               covers the real install commands for each. We also{" "}
               <Link
@@ -113,7 +113,10 @@ export default function BlogIndex() {
               , that has a fix too.
             </p>
             <p className="mt-4 leading-relaxed text-muted-foreground">
-              Clipmer is the clipboard manager we build.{" "}
+              <Link href="/" className="text-orange underline decoration-orange/40 underline-offset-[3px] hover:decoration-orange">
+                Clipmer
+              </Link>{" "}
+              is the Linux clipboard manager we build.{" "}
               <Link href="/install" className="text-orange underline decoration-orange/40 underline-offset-[3px] hover:decoration-orange">
                 Install it on Linux
               </Link>{" "}
