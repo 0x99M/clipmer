@@ -12,3 +12,11 @@ web/out/
 
 # Playwright MCP session artifacts
 .playwright-mcp/
+
+# KMP (Compose Desktop) spike
+apps/kmp-linux/build/
+apps/kmp-linux/.gradle/
+apps/kmp-linux/.kotlin/
+
+# Old release packages kept locally
+*.deb
