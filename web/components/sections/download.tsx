@@ -26,7 +26,7 @@ export function DownloadSection() {
             A clipboard manager for Ubuntu, Fedora and any distro running GNOME
             or KDE Plasma, on Wayland or X11. Auto-paste is GNOME-only. The free
             version has everything most people need; Pro unlocks the rest. Both
-            run entirely offline — your clipboard stays on your machine.
+            make no network requests — your clipboard stays on your machine.
           </p>
         </FadeUp>
 

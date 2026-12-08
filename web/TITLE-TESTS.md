@@ -144,6 +144,22 @@ by topic.
   - Its query `ubuntu clipboard history`: 1.22% at position 8.4, about 34% under.
   - The threshold is 40% under.
 
+- **Planned 8 December 2026: a second test on `/blog/copyq-alternatives`.** Not
+  started. Start it only after the Wayland guide is read in mid-December, and after
+  the 2 November CopyQ test above has its own read written down. Until then its
+  title, H1 and meta description stay as they are.
+  - **Before (Search Console, the 28 days to 6 December, passed on by Home):**
+    13 clicks, 557 impressions, CTR 2.3%, position 10.2. That is at the edge of the
+    3-10 range.
+  - **Compared with the 31 October baseline** (CTR 1.31% at position 11.4 over
+    three months): CTR is up, but the position moved by more than a point. So the
+    first test may come out as "no read" rather than a win.
+  - **Before writing titles:**
+    - Export this page's own queries (Page = exact URL, last 3 months).
+    - Search the top three signed out and note the title Google shows.
+    - Write at least three titles using the skill's steps 3-4, and log them here
+      before the deploy.
+
 ## Rules for new entries
 
 - Use `~/.claude/skills/seo-title-testing/templates/test-entry.md`.

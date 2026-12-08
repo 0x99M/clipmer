@@ -76,7 +76,7 @@ export default async function Image() {
             textAlign: "center",
           }}
         >
-          Clipboard manager for Linux &middot; Mask secrets before you present &middot; 100% offline
+          Clipboard manager for Linux &middot; Mask secrets before you present &middot; No telemetry
         </div>
 
         {/* URL */}

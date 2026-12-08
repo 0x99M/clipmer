@@ -357,7 +357,7 @@ export function Hero() {
               className="h-auto w-fit gap-1.5 border-orange/25 bg-orange/[0.08] px-3 py-1 text-xs font-normal text-orange"
             >
               <span aria-hidden className="size-1.5 rounded-full bg-orange" />
-              100% offline &middot; No telemetry
+              No account &middot; No telemetry
             </Badge>
           </div>
 

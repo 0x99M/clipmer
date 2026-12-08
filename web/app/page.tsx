@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     url: SITE,
     title: "Clipmer — Secrets-Aware Clipboard Manager for Linux",
     description:
-      "Your clipboard is full of production secrets. Mask entries before you present, annotate them with notes, and keep SSH commands, API keys, and connection strings in their own folders. 100% offline, no telemetry.",
+      "Your clipboard is full of production secrets. Mask entries before you present, annotate them with notes, and keep SSH commands, API keys, and connection strings in their own folders. No account, no telemetry.",
   },
 };
 
@@ -65,7 +65,7 @@ const homeSchema = {
       "@id": `${SITE}/#app`,
       name: "Clipmer",
       description:
-        "A secrets-aware clipboard manager for Linux. Mask entries before a screen share, annotate them with notes, and file SSH commands, API keys, and connection strings into folders. 100% offline, no telemetry.",
+        "A secrets-aware clipboard manager for Linux. Mask entries before a screen share, annotate them with notes, and file SSH commands, API keys, and connection strings into folders. No account, no telemetry.",
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Linux",
       url: SITE,

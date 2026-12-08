@@ -196,8 +196,7 @@ export function ArticleShell({
 
           <p className="mt-2.5 leading-relaxed text-muted-foreground">
             Clipmer masks entries before you screen-share, annotates them with notes,
-            and files SSH commands and connection strings into folders. Runs entirely
-            offline.
+            and files SSH commands and connection strings into folders.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -223,7 +222,7 @@ export function ArticleShell({
           </div>
 
           <p className="mt-5 text-xs text-muted-foreground">
-            Free forever &middot; 100 entries &middot; No account, no telemetry
+            Free forever &middot; No account, no telemetry
           </p>
         </div>
       </aside>

@@ -26,12 +26,12 @@ const features = [
   { name: "Keyboard navigation", free: true, pro: true },
   { name: "Start on login", free: true, pro: true },
   { name: "Hide entries (screen-share safe)", free: true, pro: true },
-  { name: "100% offline", free: true, pro: true },
+  { name: "No account, no telemetry", free: true, pro: true },
 ];
 
 const highlights = [
   { icon: Zap, label: "Pay once, yours forever" },
-  { icon: Shield, label: "100% offline, no telemetry" },
+  { icon: Shield, label: "No account, no telemetry" },
   { icon: Lock, label: "Works on every Linux machine you own" },
 ];
 
@@ -250,7 +250,7 @@ export default function ProPage() {
                 exports your history, notes and folders to one file, locked with a
                 password you choose &mdash; scrypt derives the key, AES-256-GCM
                 does the encryption, and without the password the file is noise.
-                It stays 100% offline: no account, no upload, no copy of your
+                It stays on your machine: no account, no upload, no copy of your
                 password anywhere. Restoring merges the file into your current
                 history, recognising the entries you already have instead of
                 duplicating them, or replaces it outright if that is what you
@@ -370,7 +370,7 @@ export default function ProPage() {
                 },
                 {
                   q: "Does Clipmer phone home or send my data anywhere?",
-                  a: "No. The app is 100% offline — no telemetry, no analytics, no license server ping. Your clipboard history never leaves your machine. License validation happens locally using a public key baked into the app.",
+                  a: "No. The app makes no network requests — no telemetry, no analytics, no license server ping. Your clipboard history never leaves your machine. License validation happens locally using a public key baked into the app.",
                 },
                 {
                   q: "What if I forget my backup password?",

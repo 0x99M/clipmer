@@ -51,13 +51,13 @@ export const metadata: Metadata = {
     ...OG_BASE,
     title: "Clipmer — Secrets-Aware Clipboard Manager for Linux",
     description:
-      "Your clipboard is full of production secrets. Mask entries before you present, annotate them with notes, and keep SSH commands, API keys, and connection strings in their own folders. 100% offline, no telemetry.",
+      "Your clipboard is full of production secrets. Mask entries before you present, annotate them with notes, and keep SSH commands, API keys, and connection strings in their own folders. No account, no telemetry.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Clipmer — Secrets-Aware Clipboard Manager for Linux",
     description:
-      "Your clipboard is full of production secrets. Mask entries before you present, annotate them with notes, and keep SSH commands, API keys, and connection strings in their own folders. 100% offline, no telemetry.",
+      "Your clipboard is full of production secrets. Mask entries before you present, annotate them with notes, and keep SSH commands, API keys, and connection strings in their own folders. No account, no telemetry.",
   },
   metadataBase: new URL(SITE),
 };

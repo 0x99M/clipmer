@@ -88,6 +88,7 @@ export const POSTS: Post[] = [
     description:
       "Ditto is Windows-only. Which Linux clipboard manager comes closest, desktop by desktop: how Ditto's groups, kept items, history size, shortcut and plain-text paste map to CopyQ, GPaste, Clipboard Indicator and Klipper, and what has no Linux equivalent, such as sending clips to another computer.",
     date: "2026-12-07",
+    updated: "2026-12-08",
     tags: ["Clipboard",  "Linux"],
     readingMinutes: 5,
     related: ["win-v-clipboard-history-linux",  "copyq-alternatives",  "best-clipboard-manager-wayland"],
@@ -269,7 +270,7 @@ export const POSTS: Post[] = [
     description:
       "Nine keyboard habits for Ubuntu 26.04 and GNOME 50, eight of them already on your machine, each with an honest estimate of the time it saves: launching by typing, Super + number for the dock, Alt + ` between windows of one app, tiling, workspaces, screenshots, Ctrl + L in Files, a custom shortcut, and a clipboard history. About 25 hours a year in total, with the arithmetic shown.",
     date: "2026-11-07",
-    updated: "2026-11-20",
+    updated: "2026-12-08",
     tags: ["Ubuntu", "Productivity", "GNOME", "Linux"],
     readingMinutes: 6,
     related: ["copy-multiple-items-linux", "canned-responses-linux", "clipboard-history-ubuntu"],
@@ -320,7 +321,7 @@ export const POSTS: Post[] = [
     description:
       "Helpdesk macros only work inside the helpdesk; the same answers also go into email, chat, GitHub and forums. How to keep saved replies one shortcut away in every app on Linux with a clipboard history, how to keep the rare ones for good, where fixed text falls short, and the estimate: about 20 hours a year at 30 conversations a day.",
     date: "2026-11-07",
-    updated: "2026-11-20",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Productivity", "Linux"],
     readingMinutes: 4,
     related: ["reuse-text-snippets-linux", "copy-multiple-items-linux", "ubuntu-productivity-tips"],
@@ -341,6 +342,7 @@ export const POSTS: Post[] = [
     description:
       "Clipboard history gone from the top bar after a GNOME upgrade? The extension was refused, not broken: its build does not list your Shell version. Why this happens every six months, the 30-second check, the two fixes and when the override is a bad idea, where each extension keeps its history file, and the GNOME 51 status of Clipboard Indicator, Clipboard History, Copyous, GPaste and Pano.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Clipboard", "GNOME", "Ubuntu", "Linux"],
     readingMinutes: 9,
     related: ["clipboard-history-fedora", "clipboard-history-ubuntu", "best-clipboard-manager-wayland"],
@@ -365,6 +367,7 @@ export const POSTS: Post[] = [
     description:
       "Fedora ships no clipboard history, and because it tracks upstream GNOME every release changes the Shell version your extensions must declare. Which clipboard extensions load on Fedora 44 (GNOME 50) and Fedora 45 (GNOME 51), GPaste and CopyQ from Fedora's own repository with the versions dnf installs, why Clipboard Indicator does not load on 45 yet, and the 30-second check to run after every upgrade.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Clipboard", "GNOME", "Linux"],
     readingMinutes: 9,
     related: ["clipboard-extension-stopped-working-gnome-upgrade", "clipboard-history-ubuntu", "best-clipboard-manager-wayland"],
@@ -390,7 +393,7 @@ export const POSTS: Post[] = [
     description:
       "A password copied from Bitwarden or KeePassXC on Linux is recorded by your clipboard manager before the password manager’s clear timer runs. The hint that keeps it out, x-kde-passwordManagerHint, is set by the KeePassXC and Bitwarden desktop apps but not by the Bitwarden browser extension, keepassxc-cli or GTK 4 apps, and honoured by Klipper, CopyQ, GPaste 51.1, Clipboard History and cliphist but not by Clipboard Indicator or Clipmer. What each gap means, what Clipmer does with the entry instead, and the habits that work with any tool.",
     date: "2026-11-02",
-    updated: "2026-11-16",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Security", "Linux"],
     readingMinutes: 8,
     related: ["hide-clipboard-secrets-screen-sharing", "clear-clipboard-linux", "auditing-our-own-clipboard-manager"],
@@ -413,6 +416,7 @@ export const POSTS: Post[] = [
     description:
       "Cinnamon ships no clipboard history, and Linux Mint 22.3 is no different. Because Mint logs you into X11 by default, every clipboard manager still works there — the opposite of the GNOME story. Both Spices applets compared honestly, CopyQ and Diodon from the repositories, where Clipmer stands untested on Cinnamon, and how to bind a Super+V-style shortcut in Cinnamon's Keyboard settings.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Linux", "Tools"],
     readingMinutes: 9,
     related: ["clipboard-history-ubuntu", "copyq-alternatives", "win-v-clipboard-history-linux"],
@@ -438,6 +442,7 @@ export const POSTS: Post[] = [
     description:
       "xclip still runs under Wayland through XWayland, but whether its copies reach Wayland apps depends on how each compositor bridges X11 selections: Mutter always, KWin in one direction, wlroots and Hyprland only while an X11 window has focus, all checked against current source. The fix is wl-clipboard. A flag-for-flag translation from xclip and xsel, a detector for scripts that run on both, and the settings that make Neovim and tmux use wl-copy.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Wayland", "Linux", "Tools"],
     readingMinutes: 9,
     related: ["clipboard-managers-on-wayland", "best-clipboard-manager-wayland", "clipboard-empty-after-closing-app-linux"],
@@ -461,6 +466,7 @@ export const POSTS: Post[] = [
     description:
       "Clearing the clipboard and clearing your clipboard manager’s history are two different jobs. Here are the X11 and Wayland commands for the first, the Klipper default that silently undoes it on Plasma, verified clear commands for Klipper, GPaste, Clipboard Indicator, Clipboard History, CopyQ, cliphist and Clipmer, what password managers’ timed clears do and do not remove, and a one-key panic clear for GNOME and Plasma.",
     date: "2026-11-02",
+    updated: "2026-12-08",
     tags: ["Clipboard", "Linux", "Security", "KDE"],
     readingMinutes: 8,
     related: ["hide-clipboard-secrets-screen-sharing", "clipboard-manager-saving-passwords-linux", "kde-plasma-clipboard-history-not-working"],
@@ -864,7 +870,7 @@ export const POSTS: Post[] = [
     description:
       "Ubuntu ships no clipboard history. Four options that work on both Ubuntu 24.04 and 26.04 LTS — Clipboard History, GPaste, CopyQ, and Clipmer — with install commands checked on each release, what happened to Pano, and what to do when an extension stops loading after the upgrade.",
     date: "2026-08-01",
-    updated: "2026-11-24",
+    updated: "2026-12-08",
     tags: ["Ubuntu", "GNOME", "Clipboard"],
     readingMinutes: 8,
     related: ["win-v-clipboard-history-linux", "clipboard-extension-stopped-working-gnome-upgrade", "clipboard-history-linux-mint"],
