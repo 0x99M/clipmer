@@ -3,6 +3,14 @@ import { VERSION } from "@/lib/release";
 import { Bug } from "lucide-react";
 import { GitHubIcon } from "@/components/icons";
 
+/** Our other products. Clipmer leaves itself out; every link opens a new tab. */
+const MORE_FROM = [
+  { name: "Shadowkit", href: "https://shadowkit.app", line: "habits, money and notes on Android" },
+  { name: "Dotpane", href: "https://dotpane.com", line: "dashboards from small panes" },
+  { name: "ShadowWidget", href: "https://shadowwidget.com", line: "your own Android widgets" },
+  { name: "0x99M", href: "https://www.0x99m.com/portfolio", line: "all apps, built solo" },
+] as const;
+
 export function Footer() {
   return (
     <footer className="border-t border-border py-8">
@@ -43,18 +51,27 @@ export function Footer() {
             <Link href="/contact" className="hover:text-foreground transition-colors">Contact</Link>
             <span>&copy; 0x99M</span>
           </div>
-          <p className="text-center text-xs text-muted-foreground">
-            Our other app:{" "}
-            <a
-              href="https://shadowkit.app/"
-              target="_blank"
-              rel="noopener"
-              className="underline underline-offset-2 hover:text-foreground transition-colors"
-            >
-              Shadowkit
-            </a>
-            : habits, money and notes on Android, and network use, reminders and focus on Linux, free. Offline, no account.
-          </p>
+          <nav aria-label="More from 0x99M" className="text-center text-xs text-muted-foreground">
+            <p aria-hidden="true" className="mb-2 font-semibold text-foreground">
+              More from 0x99M
+            </p>
+            <ul className="flex flex-col items-center gap-1.5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6">
+              {MORE_FROM.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="underline underline-offset-2 hover:text-foreground transition-colors"
+                  >
+                    {item.name}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  : {item.line}
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

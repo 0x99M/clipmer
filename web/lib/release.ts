@@ -56,12 +56,12 @@ export const RELEASE_COUNT = 22;
  */
 export const DOWNLOADS = {
   /** Bump whenever the counts below are refreshed. */
-  measuredOn: "2026-12-01",
-  total: 334,
+  measuredOn: "2026-12-08",
+  total: 423,
   /** Ordered by count, so the line reads as a ranking. */
   byFormat: [
-    { label: ".deb", count: 168 },
-    { label: "AppImage", count: 101 },
-    { label: ".rpm", count: 65 },
+    { label: ".deb", count: 202 },
+    { label: "AppImage", count: 128 },
+    { label: ".rpm", count: 93 },
   ],
 } as const;
