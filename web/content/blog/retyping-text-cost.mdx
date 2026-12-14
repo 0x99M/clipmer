@@ -1,0 +1,180 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { Screenshot } from "@/components/screenshot";
+
+Some text gets typed again and again: your email address, a postal address, the reply you
+send to every new enquiry, the command for the staging server, an order number you copy
+from one screen into another. Each time takes a few seconds, or a minute if you first have
+to find where you last used it.
+
+This page is a way to put your own number on that: a one-week tally, a stopwatch and one
+sum. You don't need any app for it. At the end are some ways to cut the time, including a
+clipboard manager we make, with its limits.
+
+## The short answer
+
+1. **For one week, tally** each piece of text you type more than once.
+2. **Time a few of them**, from needing the text to having it in place.
+3. **Do the sum:**
+
+```text
+times a day × seconds each ÷ 60                       = minutes a day
+minutes a day ÷ 60 × working days a year              = hours a year
+hours a year × your hourly rate                       = cost a year
+```
+
+**Estimate. Your numbers will differ.** The result is the most a tool could give back,
+not what it will. Every way of reusing text still takes a few seconds.
+
+## Step 1: tally what you retype for a week
+
+Keep a text file or a sheet of paper open for one normal week. Each time you type
+something you've typed before, add a mark next to it, or write it down the first time.
+Count anything longer than a few words, and anything you have to look up first.
+
+Things that usually turn up:
+
+- your email address, phone number or postal address in forms;
+- a sign-off, or a reply you send in nearly the same words each time;
+- commands you type in full instead of recalling them;
+- links you send often;
+- reference numbers you copy from one window into another by reading and typing them.
+
+Don't change how you work during the week. The point is to count what you do now.
+
+## Step 2: time a few of them
+
+For each item, time it three times and take the middle result. Start the stopwatch when
+you realise you need the text, and stop it when the text is in place and correct. That
+includes opening the old email to find it, scrolling back through a terminal, and fixing
+typos.
+
+If you'd rather not time the typing, here is a reference point. In a study of typing by
+168,000 volunteers, the average speed was 51.56 words a minute, where a word is any five
+characters, with a standard deviation of 20.2
+([Dhakal and others, CHI 2018, PDF](https://userinterfaces.aalto.fi/136Mkeystrokes/resources/chi-18-analysis.pdf),
+read on 14 December 2026). That is about 258 characters a minute, so typing a
+200-character reply at that speed takes about 47 seconds, before any looking up or
+correcting. Your own speed may be well above or below it, which is why your own timing is
+better.
+
+## Step 3: do the sum
+
+Turn each item's weekly count into a daily one (the week's total divided by the days you
+worked), then fill in the blanks:
+
+```text
+                          item 1    item 2    item 3    item 4
+times a day                ____      ____      ____      ____
+× seconds each             ____      ____      ____      ____
+= seconds a day            ____      ____      ____      ____
+
+total seconds a day                                      ____
+÷ 60  = minutes a day                                    ____
+÷ 60 × working days a year = hours a year                ____
+× your hourly rate = cost a year                         ____
+```
+
+**Estimate. Your numbers will differ.** For the hourly rate, use the rate you're paid by
+the hour, or any figure you'd put on an hour of your time. If you don't want to put one
+on it, stop at hours a year. That is the more useful number anyway.
+
+## A worked example, with made-up numbers
+
+**Made-up numbers,** not a measurement of anyone. Someone's tally shows:
+
+- a postal address, 4 times a day, 40 seconds each: 160 seconds;
+- a standard reply, 3 times a day, 60 seconds each: 180 seconds;
+- a command typed in full, 6 times a day, 15 seconds each: 90 seconds.
+
+That is 430 seconds a day, about 7 minutes. Over 220 working days:
+7.2 ÷ 60 × 220 ≈ 26 hours a year. At a made-up rate of 20 an hour, in whatever currency
+you use, that is 26 × 20 = about 520 a year.
+
+A different person, who retypes one short command twice a day, gets a few minutes a
+week, and no tool is worth setting up for that.
+
+## What the number is, and what it isn't
+
+- **It is a ceiling.** Picking a saved reply from a list still takes a few seconds. To
+  estimate what a tool might change, time the new way too and use the difference:
+  seconds before minus seconds after, in place of seconds each.
+- **It leaves out mistakes.** A wrong digit in a reference number, or a link with a typo,
+  can cost more than the typing did. Add that if you know it; otherwise the sum is low on
+  that side.
+- **It tells you how much setup is worth.** Made-up numbers again: if a tool takes an hour
+  to set up and the difference is 5 minutes a day, it covers its setup after about 12
+  working days.
+- **It is time, not money in your pocket.** The money line is a way to weigh time against
+  the cost of a tool. Whether the time turns into anything else depends on what you do
+  with it.
+
+## Ways to cut it
+
+Different kinds of text suit different tools. These are some of them, free ones first.
+
+<SupportTable
+  headers={["What you retype", "One way to cut it", "What it costs"]}
+  rows={[
+    { name: "Commands", cells: ["Shell history and aliases", "Free, built in"] },
+    { name: "Text with parts that change (names, dates)", cells: ["A text expander such as espanso", "Free; extra setup on Wayland"] },
+    { name: "Anything you have copied before", cells: ["A clipboard history", "Free tools on every desktop; ours has a paid tier"] },
+  ]}
+/>
+
+- **Commands:** in Bash, **Ctrl + R** searches backwards through the commands you've run, as
+  the [Bash manual](https://www.gnu.org/software/bash/manual/html_node/Commands-For-History.html)
+  describes, and an alias turns a long command you use daily into one word.
+- **Text with blanks:** [espanso](https://github.com/espanso/espanso) is a free text
+  expander under GPL-3.0. Its [Linux install page](https://espanso.org/docs/install/linux/)
+  has separate X11 and Wayland builds, and the Wayland one needs an extra capability
+  granted to its binary.
+- **Anything you've copied:** a clipboard history keeps what you copy so you can pick it
+  again. The free options depend on your desktop, and
+  [the per-desktop guide](/blog/best-clipboard-manager-wayland) lists them.
+
+[Reusing text snippets on Linux](/blog/reuse-text-snippets-linux) compares these tools in
+more depth, and [canned responses on Linux](/blog/canned-responses-linux) covers saved
+replies for support work.
+
+## Where Clipmer fits
+
+We make Clipmer, a clipboard manager for Linux, so weigh this section accordingly.
+
+The free version keeps a history of your text copies. **Ctrl + Shift + D** opens it, you
+type a few letters to filter it, then **↓** and **Enter** (or a click) put the entry back
+on the clipboard, ready for **Ctrl + V**. Copying
+the same text again moves its entry to the top instead of adding a second one, so what you
+reuse stays near the top. The free list shows your last 100 copies.
+
+<Screenshot shot="search" />
+
+[Clipmer Pro](/pro) is a one-time payment of $9, as shown on that page on 14 December
+2026. It adds folders, whose entries stay past the history limit until you remove them,
+notes on entries that search can find, and a 200-entry list.
+
+To see what it changes for you, time picking an item from it the same way you timed
+typing it, and put the difference into the sum.
+
+Its limits:
+
+- **No placeholders.** An entry is fixed text. For text that changes each time, a text
+  expander fits better.
+- **Text only.** It doesn't keep images.
+- **No sync.** It keeps everything on the computer it runs on.
+- **Hiding is on screen only.** You can hide an entry so it shows as dots, but the history
+  file on your disk isn't encrypted.
+- **Auto-paste works on GNOME only,** is off by default, and works by pressing Ctrl + V for
+  you, so it isn't for terminals. Elsewhere you press Ctrl + V yourself.
+- **Linux on x86_64 only,** built and tested on Ubuntu with GNOME.
+- **Source-available, not open source.** It is under PolyForm Strict 1.0.0. The free tools
+  above are free software.
+- **Our [terms](/terms) are written for personal devices you own.** If you'd use it on a
+  computer someone else owns, such as one from work, read them first.
+
+If you only retype commands, shell history already covers most of it, and costs nothing.
+
+<Callout type="note" title="Update log">
+  14 December 2026: first published. The typing study and the outside tools' pages were
+  read the same day, and the Pro price was read on clipmer.app/pro that day.
+</Callout>

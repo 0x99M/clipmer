@@ -36,6 +36,29 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "retyping-text-cost",
+    title: "What retyping the same text costs you: work it out",
+    seoTitle: "What Retyping the Same Text Costs You: Work It Out",
+    metaDescription:
+      "A one-week tally, a stopwatch and one sum to estimate the time, and if you like the money, you spend retyping the same text, plus ways to cut it.",
+    description:
+      "Addresses, replies, commands and reference numbers get typed again and again. A one-week tally, a way to time each one, a worksheet that turns it into hours a year and, if you want, money at your own hourly rate, a worked example with made-up numbers, and the tools that can cut it, with their limits.",
+    date: "2026-12-14",
+    tags: ["Clipboard", "Productivity", "Linux"],
+    readingMinutes: 6,
+    related: ["reuse-text-snippets-linux", "canned-responses-linux", "copy-multiple-items-linux"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "step-1-tally-what-you-retype-for-a-week", title: "Step 1: tally what you retype for a week" },
+      { id: "step-2-time-a-few-of-them", title: "Step 2: time a few of them" },
+      { id: "step-3-do-the-sum", title: "Step 3: do the sum" },
+      { id: "a-worked-example-with-made-up-numbers", title: "A worked example, with made-up numbers" },
+      { id: "what-the-number-is-and-what-it-isnt", title: "What the number is, and what it isn't" },
+      { id: "ways-to-cut-it", title: "Ways to cut it" },
+      { id: "where-clipmer-fits", title: "Where Clipmer fits" },
+    ],
+  },
+  {
     slug: "share-clipboard-android-linux",
     title: "Share the clipboard between Android and Linux: KDE Connect and GSConnect",
     seoTitle: "Share the Clipboard Between Android and Linux",
@@ -735,7 +758,7 @@ export const POSTS: Post[] = [
     description:
       "Shell history, aliases, editor snippets, text expanders like espanso and a clipboard history each solve part of retyping the same commands, addresses and replies. Where each one stops, and how to use a clipboard history as a snippet library that keeps the things you reuse.",
     date: "2026-11-02",
-    updated: "2026-12-08",
+    updated: "2026-12-14",
     tags: ["Productivity", "Linux", "Clipboard"],
     readingMinutes: 4,
     related: ["hide-clipboard-secrets-screen-sharing", "get-back-overwritten-clipboard-linux", "clipboard-history-after-reboot-linux"],
@@ -1015,6 +1038,8 @@ export const POST_CONTENT: Record<
     import("@/content/blog/copy-paste-linux-terminal.mdx"),
   "paste-without-formatting-linux": () =>
     import("@/content/blog/paste-without-formatting-linux.mdx"),
+  "retyping-text-cost": () =>
+    import("@/content/blog/retyping-text-cost.mdx"),
   "share-clipboard-android-linux": () =>
     import("@/content/blog/share-clipboard-android-linux.mdx"),
   "best-clipboard-manager-x11": () =>
