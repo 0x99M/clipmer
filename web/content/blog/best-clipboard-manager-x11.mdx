@@ -1,0 +1,219 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { InstallCommand } from "@/components/blog/install-command";
+
+Most clipboard manager advice written in the last two years is about Wayland, where the
+hard question is whether a tool can run at all. If you use i3, bspwm, Xfce or Openbox on
+X11, that question doesn't apply to you. Every tool on this page can read the clipboard on
+X11, so the choice is about fit: how the history opens, whether it suits a keyboard-driven
+setup, and what you're willing to install.
+
+This page is the X11 neighbour of our
+[Wayland clipboard manager guide](/blog/best-clipboard-manager-wayland). Every version,
+default and package below was read on 14 December 2026 from the project's own page, its
+source, or the distro's package index, linked next to each claim.
+
+## The short answer
+
+<SupportTable
+  headers={["If you use…", "Try", "Why"]}
+  rows={[
+    { name: "i3, bspwm, dwm and other tiling window managers", cells: ["clipmenu or greenclip", "The history opens in dmenu or rofi, which you probably already use"] },
+    { name: "Xfce", cells: ["Clipman (xfce4-clipman-plugin)", "Made for the Xfce panel and packaged in Debian and Ubuntu"] },
+    { name: "Openbox, Fluxbox, other X11 setups", cells: ["CopyQ", "Its own window, tray icon and global shortcut, with tabs and notes"] },
+    { name: "Cinnamon (Linux Mint)", cells: ["See our Mint guide", "Covered in its own post, linked below"] },
+    { name: "Any desktop on Wayland", cells: ["See the Wayland guide", "A different question: what your compositor allows"] },
+  ]}
+  caption="Read on 14 December 2026. Cinnamon is covered in the Linux Mint guide."
+/>
+
+On Linux Mint's Cinnamon edition, [clipboard history on Linux Mint](/blog/clipboard-history-linux-mint)
+goes through the applets and apps that fit it.
+
+## First, check that you are on X11
+
+Run this in a terminal:
+
+```bash
+echo $XDG_SESSION_TYPE
+```
+
+It prints `x11` or `wayland`; those are two of the session types systemd's
+[pam_systemd documentation](https://www.freedesktop.org/software/systemd/man/latest/pam_systemd.html)
+lists. If it says `wayland`, the [Wayland guide](/blog/best-clipboard-manager-wayland) is
+the page you want, because on Wayland what works depends on your compositor.
+
+## Why X11 makes this easy
+
+On X11 the clipboard is a "selection", and the X11 conventions document, the ICCCM, says
+selections ["are global to the server"](https://x.org/releases/current/doc/xorg-docs/icccm/icccm.html#Peer_to_Peer_Communication_by_Means_of_Selections).
+Any program can ask the program that owns the clipboard for its contents, whether or not it
+has focus. So a clipboard manager on X11 is an ordinary program. It needs no protocol
+extension from the compositor and no shell extension.
+
+The same fact cuts the other way: any other program in your X11 session can read your
+clipboard too. That is one of the things Wayland changed.
+
+X11 also has two clipboards. **CLIPBOARD** is what Ctrl + C fills. **PRIMARY** is filled
+by selecting text and pasted with a middle click, as
+[Clipman's documentation](https://docs.xfce.org/panel-plugins/xfce4-clipman-plugin/start#anatomy_of_a_clipboard)
+explains. Some tools can record both. If you don't want every word you highlight in your
+history, check that setting. [Middle-click paste on Linux](/blog/middle-click-paste-linux)
+covers the PRIMARY selection itself.
+
+## i3 and other tiling window managers: clipmenu or greenclip
+
+If your launcher is dmenu or rofi, these two show your history in it, so a clip is picked
+the same way you start a program.
+
+### clipmenu
+
+[clipmenu](https://github.com/cdown/clipmenu) is "a simple clipboard manager using dmenu,
+rofi or similar", by its own description. A daemon, `clipmenud`, records what you copy, and
+`clipmenu` opens the list. Picking an entry puts it on the clipboard. Its README says it:
+
+- keeps up to 1,000 clips by default, which you can change;
+- pauses with `clipctl disable` and resumes with `clipctl enable`;
+- can skip clipboard changes from some applications, such as password managers;
+- ships a systemd user service called `clipmenud`.
+
+It is MIT-licensed. Arch packages it as
+[clipmenu 6.2.0](https://archlinux.org/packages/extra/any/clipmenu/), and the README says
+Nix does too. Ubuntu doesn't: a
+[search of Ubuntu's packages](https://packages.ubuntu.com/search?keywords=clipmenu&searchon=names&suite=all&section=all)
+for it gives no results, so there you build it from the GitHub source.
+
+In i3, start the daemon and bind a key in `~/.config/i3/config`:
+
+```text
+exec --no-startup-id clipmenud
+bindsym $mod+c exec --no-startup-id clipmenu
+```
+
+Use the `exec` line or the systemd user service, not both. We picked `$mod+c` because
+i3's [default config](https://github.com/i3/i3/blob/next/etc/config) already uses `$mod+v`
+for splitting windows vertically and doesn't bind `$mod+c`.
+
+### greenclip
+
+[greenclip](https://github.com/erebe/greenclip) describes itself as a "simple clipboard
+manager to be integrated with rofi". It ships as one static binary on its releases page;
+the latest is [v4.3, from 21 March 2025](https://github.com/erebe/greenclip/releases).
+It is BSD-3-Clause, and Ubuntu doesn't package it either
+([search](https://packages.ubuntu.com/search?keywords=greenclip&searchon=names&suite=all&section=all)).
+
+Its config file, `~/.config/greenclip.toml`, has a few things clipmenu doesn't put up
+front: `static_history` for entries that always stay in the list, image support, and
+`blacklisted_applications` for programs whose copies it should ignore. The sample config in
+the README sets `max_history_length = 50`.
+
+In i3, the README's two commands become:
+
+```text
+exec --no-startup-id greenclip daemon
+bindsym $mod+c exec --no-startup-id rofi -modi "clipboard:greenclip print" -show clipboard -run-command '{cmd}'
+```
+
+Like clipmenu, it puts the chosen entry on the clipboard and doesn't paste it; the README's
+FAQ shows an `xdotool` workaround if you want that.
+
+**Which of the two:** clipmenu if you use dmenu and want something small that a distro
+packages; greenclip if you use rofi and want a few pinned entries in the list.
+
+## Xfce: Clipman
+
+[Clipman](https://docs.xfce.org/panel-plugins/xfce4-clipman-plugin/start) is Xfce's own
+clipboard manager, a panel plugin that, in its documentation's words, "is able to handle
+text and images" and can run actions on text that matches a pattern. Install it with:
+
+```bash
+sudo apt install xfce4-clipman-plugin
+```
+
+Ubuntu 24.04 packages version 1.6.5 and Ubuntu 26.04 packages 1.6.6
+([package index](https://packages.ubuntu.com/search?keywords=xfce4-clipman-plugin&searchon=names&suite=all&section=all));
+upstream's latest is 1.7.0, from 19 May 2025, per the same documentation page. Then
+right-click the panel and choose **Add New Items…** to put it there.
+
+Three things worth changing, all from
+[its documentation](https://docs.xfce.org/panel-plugins/xfce4-clipman-plugin/start#history_settings):
+
+- **The history is short by default:** 10 text entries, settable from 5 to 100 under
+  **Size of the history** in the History tab of its settings.
+- **Images are off by default** (0 kept, up to 5).
+- **A keyboard shortcut:** the docs suggest binding `xfce4-popup-clipman` under
+  **Settings → Keyboard → Application Shortcuts**. For the full list with type-ahead search,
+  use **Show full history…** in the menu, or the `xfce4-clipman-history` command.
+
+## Openbox and anything else on X11: CopyQ
+
+[CopyQ](https://github.com/hluk/CopyQ) is the most complete option on Linux. Its README
+lists text, HTML and image support, tabs, notes and tags, global shortcuts, and ignoring
+copies from windows you name. It is GPL-3.0 and its latest release is
+[17.0.0, from 6 October 2026](https://github.com/hluk/CopyQ/releases).
+
+```bash
+sudo apt install copyq
+```
+
+Ubuntu 24.04 packages 7.1.0 and Ubuntu 26.04 packages 13.0.0
+([Ubuntu's package list](https://packages.ubuntu.com/search?keywords=copyq&searchon=names&suite=all&section=all)).
+CopyQ's [known issues page](https://copyq.readthedocs.io/en/latest/known-issues.html) puts
+its Linux caveats under the heading "some features do not work under Wayland", covering
+global shortcuts, pasting and window positions, so on X11 those don't come up.
+[CopyQ alternatives](/blog/copyq-alternatives) compares it with the rest if it is more than
+you want.
+
+A lighter GTK option is [Diodon](https://github.com/diodon-dev/diodon): a menu of recent
+entries, packaged in Ubuntu. Its README says the project is in "Low Maintenance Mode",
+taking packaging, translation and security fixes only.
+
+## Where Clipmer fits
+
+We make Clipmer, a clipboard manager for Linux, so weigh this section accordingly.
+
+Clipmer keeps a searchable history of what you copy, opens with **Ctrl + Shift + D**, and
+lets you hide an entry so it shows as dots on a shared screen. In the paid version you can
+also file entries into folders and add notes to them.
+
+What we can and can't say about window managers and Xfce:
+
+- **We build and test it on Ubuntu with GNOME.** We haven't tested it on i3, bspwm,
+  Openbox or Xfce. Our [install page](/install) says other desktops "mostly work for
+  history and search", and that is as far as we can honestly go.
+- **The shortcut should work on X11.** Clipmer registers **Ctrl + Shift + D** (or
+  **Ctrl + Shift + B** if that is taken) through Electron's global shortcut API, which works
+  on X11 under any window manager. "Should" is the honest word, because we haven't run it
+  there.
+- **It opens its own window,** not dmenu or rofi. If your setup is built around rofi,
+  clipmenu or greenclip will feel more at home.
+- **No auto-paste off GNOME.** Auto-paste uses a GNOME Shell helper. Elsewhere you choose
+  an entry and press Ctrl + V yourself.
+- **Text only.** It doesn't record images.
+- **Hiding is on screen only.** The history file on your disk isn't encrypted.
+- **The free version shows 100 entries.** Folders, notes and a 200-entry list are
+  [Pro, $9 once](/pro). Builds are x86_64 only.
+- **Source-available, not open source.** It is under PolyForm Strict 1.0.0. Every other
+  tool on this page is free software, and if that matters to you, choose one of them.
+
+<InstallCommand />
+
+The case for it on X11 is narrow: you want a searchable window rather than a launcher
+menu, and you want to hide some entries before a screen share.
+[Screen sharing with a clipboard manager](/blog/hide-clipboard-secrets-screen-sharing)
+explains what hiding does and doesn't protect.
+
+## One thing all of them share
+
+Every tool here keeps a history of what you copy, which can include passwords and tokens.
+clipmenu, greenclip and CopyQ can ignore copies from programs you choose, such as a
+password manager, and it is worth setting that up. Clipman's documentation doesn't mention
+such an option, and Clipmer doesn't have one: it keeps a copied password until you delete
+or hide it.
+[Clipboard managers that save passwords](/blog/clipboard-manager-saving-passwords-linux)
+goes through what each tool does with them.
+
+<Callout type="note" title="Update log">
+  14 December 2026: first published. Versions, defaults and packages were read on each
+  project's own page, its source, or Ubuntu's package index the same day.
+</Callout>

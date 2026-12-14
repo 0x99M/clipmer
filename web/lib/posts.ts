@@ -36,6 +36,29 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "best-clipboard-manager-x11",
+    title: "The best clipboard manager on X11: i3, Xfce and other window managers",
+    seoTitle: "Best Clipboard Manager for i3, Xfce and X11",
+    metaDescription:
+      "On X11 any clipboard manager can read the clipboard, so pick by fit: clipmenu or greenclip for i3, Clipman for Xfce, CopyQ for Openbox and the rest.",
+    description:
+      "On X11 every clipboard manager can read the clipboard, so the choice is about fit. clipmenu and greenclip for i3 and other tiling window managers, Clipman for Xfce, CopyQ for Openbox and anything else, with i3 bindings, the defaults worth changing, and where our own Clipmer does and doesn't fit.",
+    date: "2026-12-14",
+    tags: ["Clipboard", "Linux"],
+    readingMinutes: 6,
+    related: ["best-clipboard-manager-wayland", "clipboard-history-linux-mint", "copyq-alternatives"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "first-check-that-you-are-on-x11", title: "First, check that you are on X11" },
+      { id: "why-x11-makes-this-easy", title: "Why X11 makes this easy" },
+      { id: "i3-and-other-tiling-window-managers-clipmenu-or-greenclip", title: "i3 and other tiling window managers: clipmenu or greenclip" },
+      { id: "xfce-clipman", title: "Xfce: Clipman" },
+      { id: "openbox-and-anything-else-on-x11-copyq", title: "Openbox and anything else on X11: CopyQ" },
+      { id: "where-clipmer-fits", title: "Where Clipmer fits" },
+      { id: "one-thing-all-of-them-share", title: "One thing all of them share" },
+    ],
+  },
+  {
     slug: "free-vs-paid-clipboard-managers-linux",
     title: "Free and paid clipboard managers on Linux: what the money buys",
     seoTitle: "Free vs Paid Linux Clipboard Managers: What You Get",
@@ -417,7 +440,7 @@ export const POSTS: Post[] = [
     description:
       "Cinnamon ships no clipboard history, and Linux Mint 22.3 is no different. Because Mint logs you into X11 by default, every clipboard manager still works there, the opposite of the GNOME story. Both Spices applets compared honestly, CopyQ and Diodon from the repositories, where Clipmer stands untested on Cinnamon, and how to bind a Super+V-style shortcut in Cinnamon's Keyboard settings.",
     date: "2026-11-02",
-    updated: "2026-12-08",
+    updated: "2026-12-14",
     tags: ["Clipboard", "Linux", "Tools"],
     readingMinutes: 9,
     related: ["clipboard-history-ubuntu", "copyq-alternatives", "win-v-clipboard-history-linux"],
@@ -970,6 +993,8 @@ export const POST_CONTENT: Record<
     import("@/content/blog/copy-paste-linux-terminal.mdx"),
   "paste-without-formatting-linux": () =>
     import("@/content/blog/paste-without-formatting-linux.mdx"),
+  "best-clipboard-manager-x11": () =>
+    import("@/content/blog/best-clipboard-manager-x11.mdx"),
   "free-vs-paid-clipboard-managers-linux": () =>
     import("@/content/blog/free-vs-paid-clipboard-managers-linux.mdx"),
   "middle-click-paste-linux": () =>
