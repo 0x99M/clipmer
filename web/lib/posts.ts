@@ -40,7 +40,7 @@ export const POSTS: Post[] = [
     title: "Share the clipboard between Android and Linux: KDE Connect and GSConnect",
     seoTitle: "Share the Clipboard Between Android and Linux",
     metaDescription:
-      "Copy on Linux, paste on Android, and back, with KDE Connect or GNOME's GSConnect. Why the phone side needs a tap since Android 10, and the firewall ports.",
+      "Copy on Linux, paste on Android, and back, with KDE Connect, or GSConnect on GNOME. Why the phone side needs a tap since Android 10, and the firewall ports.",
     description:
       "KDE Connect, or GSConnect on GNOME, shares the clipboard between an Android phone and a Linux computer. How to set up each, why copies from the phone need one tap since Android 10, why KDE Connect itself can miss copies on GNOME's Wayland session, the firewall ports, and what to keep off a shared clipboard.",
     date: "2026-12-14",
