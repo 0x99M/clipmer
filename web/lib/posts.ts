@@ -36,6 +36,28 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "share-clipboard-android-linux",
+    title: "Share the clipboard between Android and Linux: KDE Connect and GSConnect",
+    seoTitle: "Share the Clipboard Between Android and Linux",
+    metaDescription:
+      "Copy on Linux, paste on Android, and back, with KDE Connect or GNOME's GSConnect. Why the phone side needs a tap since Android 10, and the firewall ports.",
+    description:
+      "KDE Connect, or GSConnect on GNOME, shares the clipboard between an Android phone and a Linux computer. How to set up each, why copies from the phone need one tap since Android 10, why KDE Connect itself can miss copies on GNOME's Wayland session, the firewall ports, and what to keep off a shared clipboard.",
+    date: "2026-12-14",
+    tags: ["Clipboard", "Linux", "GNOME"],
+    readingMinutes: 5,
+    related: ["ditto-for-linux", "clipboard-manager-saving-passwords-linux", "best-clipboard-manager-wayland"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "why-the-phone-side-needs-a-tap", title: "Why the phone side needs a tap" },
+      { id: "on-gnome-gsconnect", title: "On GNOME: GSConnect" },
+      { id: "on-kde-plasma-and-other-desktops-kde-connect", title: "On KDE Plasma and other desktops: KDE Connect" },
+      { id: "if-the-phone-and-computer-cant-see-each-other", title: "If the phone and computer can't see each other" },
+      { id: "what-to-keep-off-a-shared-clipboard", title: "What to keep off a shared clipboard" },
+      { id: "where-a-clipboard-manager-fits", title: "Where a clipboard manager fits" },
+    ],
+  },
+  {
     slug: "best-clipboard-manager-x11",
     title: "The best clipboard manager on X11: i3, Xfce and other window managers",
     seoTitle: "Best Clipboard Manager for i3, Xfce and X11",
@@ -111,7 +133,7 @@ export const POSTS: Post[] = [
     description:
       "Ditto is Windows-only. Which Linux clipboard manager comes closest, desktop by desktop: how Ditto's groups, kept items, history size, shortcut and plain-text paste map to CopyQ, GPaste, Clipboard Indicator and Klipper, and what has no Linux equivalent, such as sending clips to another computer.",
     date: "2026-12-07",
-    updated: "2026-12-08",
+    updated: "2026-12-14",
     tags: ["Clipboard",  "Linux"],
     readingMinutes: 5,
     related: ["win-v-clipboard-history-linux",  "copyq-alternatives",  "best-clipboard-manager-wayland"],
@@ -993,6 +1015,8 @@ export const POST_CONTENT: Record<
     import("@/content/blog/copy-paste-linux-terminal.mdx"),
   "paste-without-formatting-linux": () =>
     import("@/content/blog/paste-without-formatting-linux.mdx"),
+  "share-clipboard-android-linux": () =>
+    import("@/content/blog/share-clipboard-android-linux.mdx"),
   "best-clipboard-manager-x11": () =>
     import("@/content/blog/best-clipboard-manager-x11.mdx"),
   "free-vs-paid-clipboard-managers-linux": () =>

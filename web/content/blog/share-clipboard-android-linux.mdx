@@ -1,0 +1,197 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+
+You copy a link on your laptop and want it on your phone, or copy a code from a message on
+your phone and want it in a browser on your laptop. On Linux the free way to do this is
+KDE Connect, or GSConnect if you use GNOME. Both pair with the same Android app, and both
+share the clipboard.
+
+One direction is automatic and the other isn't. What you copy on the computer reaches the
+phone by itself. What you copy on the phone needs one tap to send, because of a rule
+Android has had since version 10. This page sets both up and explains that tap.
+
+Everything below was checked on 14 December 2026 against KDE Connect's and GSConnect's own
+documentation and source, Android's developer documentation, and Ubuntu's package index,
+linked next to each claim.
+
+## The short answer
+
+<SupportTable
+  headers={["Your desktop", "Install on the computer", "On the phone"]}
+  rows={[
+    { name: "GNOME (Ubuntu, Fedora Workstation)", cells: ["GSConnect, a GNOME Shell extension", "The KDE Connect app"] },
+    { name: "KDE Plasma", cells: ["KDE Connect, often already installed", "The KDE Connect app"] },
+    { name: "Other desktops", cells: ["KDE Connect, with its tray indicator", "The KDE Connect app"] },
+  ]}
+/>
+
+- **Computer to phone:** automatic once the devices are paired and the clipboard plugin is
+  on.
+- **Phone to computer:** tap **Send Clipboard** in KDE Connect's notification on the
+  phone, or the **Send clipboard** tile in quick settings on Android 14 and later.
+- **Plan on text.** KDE Connect's own wiki says clipboard sharing
+  ["does not work with images"](https://userbase.kde.org/KDEConnect#Clipboard).
+
+## Why the phone side needs a tap
+
+Android 10 limited which apps can read the clipboard. Android's developer documentation
+says that
+["unless your app is the default input method editor (IME) or is the app that currently has focus, your app cannot access clipboard data on Android 10 or higher"](https://developer.android.com/about/versions/10/privacy/changes#clipboard-data).
+
+KDE Connect runs in the background, so it can't see what you copy on the phone. Its wiki
+gives the workaround: on Android 10 and later there is
+["an action button labeled "Send Clipboard" in the persistent indicator notification"](https://userbase.kde.org/KDEConnect#Auto-sync_on_Android_10+),
+and on Android 14 and later a **Send clipboard** tile in the pull-down menu, which you can
+move to a spot that's easy to reach. Copy on the phone, then tap one of them.
+
+The other direction needs nothing: the same wiki says text you copy on the computer
+["will be immediately available to paste on your phone"](https://userbase.kde.org/KDEConnect#Clipboard).
+
+## On GNOME: GSConnect
+
+GSConnect is a GNOME Shell extension that, in the KDE Connect wiki's words,
+["implements the KDE Connect protocol into GNOME and uses the same Android app"](https://userbase.kde.org/KDEConnect#GSConnect).
+
+1. **Install it.** On Ubuntu:
+
+   ```bash
+   sudo apt install gnome-shell-extension-gsconnect
+   ```
+
+   Ubuntu 24.04 packages version 57 and Ubuntu 26.04 packages version 71
+   ([package index](https://packages.ubuntu.com/search?keywords=gnome-shell-extension-gsconnect&searchon=names&suite=all&section=all)).
+   The upstream release is [v74, from 18 October 2026](https://github.com/GSConnect/gnome-shell-extension-gsconnect/releases),
+   and its [extensions.gnome.org page](https://extensions.gnome.org/extension/1319/gsconnect/)
+   lists GNOME 46 to 51.
+2. **Turn it on** in the Extensions app, or with the command below. If it isn't listed
+   yet, log out and back in first.
+
+   ```bash
+   gnome-extensions enable gsconnect@andyholmes.github.io
+   ```
+
+3. **Install KDE Connect on the phone.** The wiki lists it on
+   [Google Play and F-Droid](https://userbase.kde.org/KDEConnect#Installation).
+4. **Pair them** with both on the same network: open KDE Connect on both, request pairing
+   on one, and accept the prompt on the other, as the
+   [wiki's pairing steps](https://userbase.kde.org/KDEConnect#Pairing_two_devices_together)
+   describe.
+5. **Check the clipboard setting.** In GSConnect's settings, open your phone and find
+   **Clipboard Sync**. It has two switches,
+   [**To Device** and **From Device**](https://github.com/GSConnect/gnome-shell-extension-gsconnect/blob/main/data/ui/preferences-device-panel.ui),
+   one for each direction.
+
+### Why not KDE Connect itself on GNOME?
+
+You can install KDE Connect on GNOME, but on a Wayland session it may not notice what you
+copy. Its desktop side reads the clipboard through KDE's `KSystemClipboard`, which
+[uses a Wayland data-control protocol if the compositor offers one and otherwise falls back to Qt's ordinary clipboard](https://github.com/KDE/kguiaddons/blob/master/src/systemclipboard/ksystemclipboard.cpp).
+GNOME's compositor offers neither data-control protocol, as our
+[Wayland clipboard manager guide](/blog/best-clipboard-manager-wayland) sets out. An
+ordinary Wayland app is told about a new clipboard only
+["immediately before receiving keyboard focus and when a new selection is set while the client has keyboard focus"](https://gitlab.freedesktop.org/wayland/wayland/-/blob/main/protocol/wayland.xml),
+so copies you make in other windows can pass it by. GSConnect runs inside GNOME Shell and
+[reads the clipboard from there](https://github.com/GSConnect/gnome-shell-extension-gsconnect/blob/main/src/shell/clipboard.js),
+which avoids the problem.
+
+## On KDE Plasma and other desktops: KDE Connect
+
+If KDE Connect isn't installed yet:
+
+```bash
+sudo apt install kdeconnect
+```
+
+On other desktops the wiki says KDE Connect
+["comes with the kdeconnect-indicator binary"](https://userbase.kde.org/KDEConnect#Installation),
+a tray icon you can set to start with your session.
+
+Pair the phone the same way as above. Then, in the computer's settings for the phone, the
+clipboard plugin has two options. Both are
+[on unless you change them](https://github.com/KDE/kdeconnect-kde/blob/master/plugins/clipboard/kdeconnect_clipboard_config.qml):
+
+- **Automatically share the clipboard from this device**
+- **Including passwords (as marked by password managers)**
+
+On Plasma's Wayland session this works, because KWin implements `ext-data-control-v1`
+(see the [Wayland guide](/blog/best-clipboard-manager-wayland#why-the-answer-depends-on-your-compositor)).
+On an X11 session any program can read the clipboard, so it works there too.
+
+If you'd rather send by hand, switch off automatic sharing. The Plasma widget then shows a
+[**Send Clipboard** button](https://github.com/KDE/kdeconnect-kde/blob/master/plasmoid/package/contents/ui/DeviceDelegate.qml),
+the tray indicator has a **Send clipboard** item, and from a terminal:
+
+```bash
+kdeconnect-cli -a                              # list paired phones in reach
+kdeconnect-cli -n "Your phone" --send-clipboard
+```
+
+Both options are in
+[`kdeconnect-cli`'s source](https://github.com/KDE/kdeconnect-kde/blob/master/cli/kdeconnect-cli.cpp),
+including the 23.08 version Ubuntu 24.04 packages.
+
+## If the phone and computer can't see each other
+
+Both need to be on the same network, and a firewall can block them. The wiki says
+KDE Connect
+["uses dynamic ports in the range 1714-1764 for UDP and TCP"](https://userbase.kde.org/KDEConnect#Troubleshooting).
+GSConnect speaks the same protocol. If you use **ufw** (common on Ubuntu), the
+[wiki's commands](https://userbase.kde.org/KDEConnect#ufw) are:
+
+```bash
+sudo ufw allow 1714:1764/udp
+sudo ufw allow 1714:1764/tcp
+sudo ufw reload
+```
+
+With **firewalld** (Fedora), the [wiki](https://userbase.kde.org/KDEConnect#firewalld)
+uses its built-in service:
+
+```bash
+sudo firewall-cmd --permanent --zone=home --add-service=kdeconnect
+sudo firewall-cmd --reload
+```
+
+That opens the ports in the `home` zone only. The wiki advises against running KDE Connect
+in the `public` zone, so assign your home network to `home` rather than opening `public`.
+
+## What to keep off a shared clipboard
+
+With automatic sharing on, everything you copy on the computer goes to the phone, and that
+includes passwords and tokens.
+
+- **In KDE Connect,** switch off **Including passwords**. That holds back what your
+  password manager marks as a password. Text copied any other way isn't marked, so it is
+  still sent.
+- **In GSConnect,** there's one switch per direction. Turn **To Device** off and the
+  computer stops sending.
+- **If you copy a lot of secrets,** turn automatic sharing off and send by hand when you
+  need to.
+
+## Where a clipboard manager fits
+
+We make Clipmer, a clipboard manager for Linux, so weigh this section accordingly.
+
+Text that arrives from the phone lands on your computer's clipboard like any other copy,
+so a clipboard manager on the computer keeps it. Clipmer reads the clipboard's text every
+half second, so a code or link sent from the phone ends up in its history with everything
+else, and you can find it again later with a search.
+
+Two things to know:
+
+- **Clipmer doesn't sync anything.** It has no phone app and doesn't send what you copy
+  anywhere; KDE Connect or GSConnect does the moving.
+- **Hidden entries aren't marked as passwords.** When you choose an entry you've hidden in
+  Clipmer, it goes back on the clipboard as plain text. KDE Connect's **Including
+  passwords** switch won't hold it back, so with automatic sharing on, it reaches the
+  phone. Hiding is for the screen only; the history file on disk isn't encrypted either.
+
+If you want sync between computers rather than with a phone,
+[free and paid clipboard managers](/blog/free-vs-paid-clipboard-managers-linux#what-the-free-ones-already-do)
+lists the free tools that do it.
+
+<Callout type="note" title="Update log">
+  14 December 2026: first published. KDE Connect and GSConnect were checked against their
+  wiki, source and packages the same day; we read their documentation and code rather than
+  testing every phone and desktop combination.
+</Callout>
