@@ -969,9 +969,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "Ubuntu has no built-in clipboard history, and Super+V opens notifications instead. Four tested ways to add one on 24.04 and 26.04, with the shortcuts.",
     description:
-      "Ubuntu ships no clipboard history. Four options that work on both Ubuntu 24.04 and 26.04 LTS (Clipboard History, GPaste, CopyQ and Clipmer), with install commands checked on each release and versions re-checked in December 2026, what happened to Pano, and what to do when an extension stops loading after the upgrade.",
+      "Ubuntu ships no clipboard history. Four options that work on both Ubuntu 24.04 and 26.04 LTS (Clipboard History, GPaste, CopyQ and Clipmer), with install commands checked on each release, versions re-checked in December 2026, what changes on Ubuntu 26.10, what happened to Pano, and what to do when an extension stops loading after the upgrade.",
     date: "2026-08-01",
-    updated: "2026-12-08",
+    updated: "2026-12-21",
     tags: ["Ubuntu", "GNOME", "Clipboard"],
     readingMinutes: 9,
     related: ["win-v-clipboard-history-linux", "clipboard-extension-stopped-working-gnome-upgrade", "clipboard-history-linux-mint"],
@@ -986,6 +986,7 @@ export const POSTS: Post[] = [
       { id: "which-one-should-you-actually-install", title: "Which one should you actually install" },
       { id: "how-to-open-clipboard-history-on-ubuntu-the-shortcut", title: "How to open clipboard history on Ubuntu (the shortcut)" },
       { id: "what-happened-to-pano", title: "What happened to Pano" },
+      { id: "ubuntu-26-10-the-same-four-options-not-tested-by-us", title: "Ubuntu 26.10: the same four options, not tested by us" },
       { id: "upgraded-from-24-04-check-your-extensions-still-load", title: "Upgraded from 24.04? Check your extensions still load" },
       { id: "other-clipboard-problems-on-ubuntu", title: "Other clipboard problems on Ubuntu" },
       { id: "one-thing-worth-knowing-before-you-install-any-of-these", title: "One thing worth knowing before you install any of these" },
