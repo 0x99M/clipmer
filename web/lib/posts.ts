@@ -274,8 +274,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "Ctrl+Shift+C copies, Ctrl+Shift+V pastes in Ubuntu's terminal, Konsole, kitty and Alacritty. Why Ctrl+V doesn't, middle-click paste, copying output.",
     description:
-      "In the Linux terminal, Ctrl+Shift+C copies and Ctrl+Shift+V pastes: in Ptyxis and GNOME Terminal on Ubuntu, Konsole, kitty, Alacritty and the VS Code terminal. Plain Ctrl+C stops the running command and Ctrl+V types the next key literally, which is why they seem broken. The shortcuts for each terminal, highlight-and-middle-click, Shift+Insert, piping output to the clipboard, what bash does with a multi-line paste, and how to make Ctrl+V paste if you want it to.",
+      "In the Linux terminal, Ctrl+Shift+C copies and Ctrl+Shift+V pastes: in Ptyxis and GNOME Terminal on Ubuntu, Konsole, kitty, Alacritty and the VS Code terminal. Plain Ctrl+C stops the running command and Ctrl+V types the next key literally, which is why they seem broken. The shortcuts for each terminal, highlight-and-middle-click, Shift+Insert, copying a command's output to the clipboard with wl-copy or xclip, what bash does with a multi-line paste, and how to make Ctrl+V paste if you want it to.",
     date: "2026-11-23",
+    updated: "2026-12-21",
     tags: ["Linux", "Ubuntu", "Clipboard", "Productivity"],
     readingMinutes: 5,
     related: ["xclip-not-working-wayland", "windows-shortcuts-ubuntu", "copy-multiple-items-linux"],
@@ -283,7 +284,7 @@ export const POSTS: Post[] = [
       { id: "the-shortcuts-in-each-terminal", title: "The shortcuts in each terminal" },
       { id: "why-ctrl-c-and-ctrl-v-dont-work-in-a-terminal", title: "Why Ctrl+C and Ctrl+V don't work in a terminal" },
       { id: "highlight-and-middle-click-the-second-clipboard", title: "Highlight and middle-click: the second clipboard" },
-      { id: "copy-a-commands-output-without-the-mouse", title: "Copy a command's output without the mouse" },
+      { id: "how-to-copy-terminal-output-to-the-clipboard", title: "How to copy terminal output to the clipboard" },
       { id: "pasting-several-lines-at-once", title: "Pasting several lines at once" },
       { id: "make-ctrl-v-paste-in-the-terminal", title: "Make Ctrl+V paste in the terminal" },
       { id: "pasting-from-a-clipboard-history-into-the-terminal", title: "Pasting from a clipboard history into the terminal" },

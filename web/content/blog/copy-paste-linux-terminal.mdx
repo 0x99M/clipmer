@@ -2,23 +2,25 @@ import { SupportTable } from "@/components/blog/support-table";
 import { Callout } from "@/components/blog/callout";
 import { InstallCommand } from "@/components/blog/install-command";
 
-In the Linux terminal, **Ctrl + Shift + C** copies and **Ctrl + Shift + V** pastes. That is
-the default in Ubuntu's terminal, whether yours is Ptyxis (Ubuntu 26.04) or GNOME Terminal
-(24.04), and in Konsole, kitty, Alacritty and the VS Code terminal. Right-click → Copy and
-Paste work too. There is also a second, faster way that has nothing to do with the
-keyboard: highlight text and it is already copied; click the middle mouse button and it is
-pasted.
+In the Linux terminal and on the command line, **Ctrl + Shift + C** copies and
+**Ctrl + Shift + V** pastes. That is the default in Ubuntu's terminal, whether yours is
+Ptyxis (Ubuntu 26.04 and 26.10) or GNOME Terminal (24.04), and in Konsole, kitty, Alacritty
+and the VS Code terminal. Right-click → Copy and Paste work too. There is also a second,
+faster way that has nothing to do with the keyboard: highlight text and it is already
+copied; click the middle mouse button and it is pasted.
 
-The rest of this page explains why plain Ctrl+C and Ctrl+V do something else in a
-terminal, how to copy a command's output without touching the mouse, and what happens when
-you paste several lines at once.
+To copy a command's output to the clipboard instead, pipe it: `ip addr | wl-copy` on
+Wayland, Ubuntu's default session, or `ip addr | xclip -selection clipboard` on X11.
+[The output section](#how-to-copy-terminal-output-to-the-clipboard) has the details, and
+the rest of this page explains why plain Ctrl+C and Ctrl+V do something else in a terminal
+and what happens when you paste several lines at once.
 
 ## The shortcuts in each terminal
 
 <SupportTable
   headers={["Terminal", "Copy", "Paste", "Paste highlighted text"]}
   rows={[
-    { name: "Ptyxis (Ubuntu 25.10 and later)", cells: ["Ctrl+Shift+C", "Ctrl+Shift+V", "Shift+Insert"] },
+    { name: "Ptyxis (Ubuntu 26.04 and 26.10)", cells: ["Ctrl+Shift+C", "Ctrl+Shift+V", "Shift+Insert"] },
     { name: "GNOME Terminal (Ubuntu 24.04)", cells: ["Ctrl+Shift+C", "Ctrl+Shift+V", "Shift+Insert"] },
     { name: "Konsole (KDE)", cells: ["Ctrl+Shift+C", "Ctrl+Shift+V or Shift+Insert", "Ctrl+Shift+Insert"] },
     { name: "kitty", cells: ["Ctrl+Shift+C", "Ctrl+Shift+V", "Ctrl+Shift+S or Shift+Insert"] },
@@ -28,8 +30,9 @@ you paste several lines at once.
   caption="Default shortcuts, checked on 23 November 2026 against each project's source or documentation. Ptyxis and GNOME Terminal get Shift+Insert from VTE, the terminal widget both are built on. The last column is explained under “Highlight and middle-click” below."
 />
 
-GNOME Terminal's own help says it in one line: "The standard keyboard shortcuts, such as
-Ctrl C, cannot be used to copy and paste text."
+GNOME Terminal's [own help](https://help.gnome.org/gnome-terminal/txt-copy-paste.html) says
+it in one line: "The standard keyboard shortcuts, such as Ctrl C, cannot be used to copy
+and paste text."
 
 ## Why Ctrl+C and Ctrl+V don't work in a terminal
 
@@ -41,7 +44,8 @@ keys already had jobs long before graphical desktops existed.
   started in the foreground. If Ctrl+C copied instead, there would be no quick way to stop
   anything, so terminals leave it alone and put copy on Ctrl+Shift+C.
 - **Ctrl + V inserts the next key literally.** In bash, Ubuntu's default shell, Ctrl+V is
-  bound to `quoted-insert`: it waits for the next key and types it as a raw character. Press
+  bound to [`quoted-insert`](https://www.gnu.org/software/bash/manual/html_node/Commands-For-Text.html):
+  it waits for the next key and types it as a raw character. Press
   Ctrl+V, then Enter, and you get `^M` on the line instead of a paste. That is why Ctrl+V
   seems to do nothing at first and then does something odd. zsh binds Ctrl+V the same way.
   The exception is fish, which binds Ctrl+V to paste from the clipboard and Ctrl+X to copy
@@ -67,10 +71,10 @@ text. In VTE terminals (Ptyxis, GNOME Terminal), Ctrl+Insert also copies.
 Double-click selects a word and triple-click selects the whole line, which makes the
 primary selection quick for copying a file name or a full command out of the scrollback.
 
-## Copy a command's output without the mouse
+## How to copy terminal output to the clipboard
 
 Selecting thirty lines of output with the mouse is slow and easy to get wrong. Send the
-output to the clipboard instead:
+output to the clipboard instead, with a pipe:
 
 ```bash
 # Wayland (Ubuntu's default session)
@@ -82,9 +86,23 @@ ip addr | xclip -selection clipboard
 xclip -selection clipboard -o > notes.txt
 ```
 
-`wl-copy` and `wl-paste` come from the `wl-clipboard` package, which Ubuntu 26.04 doesn't
-install by default: `sudo apt install wl-clipboard`. To copy a file's contents, use
-`wl-copy < file.txt`. If you aren't sure which session you are in,
+`wl-copy` and `wl-paste` come from the `wl-clipboard` package, which neither Ubuntu 26.04
+nor [26.10](https://packages.ubuntu.com/stonking/ubuntu-desktop) installs by default:
+`sudo apt install wl-clipboard`. To copy a file's contents, use `wl-copy < file.txt`.
+
+Two more that come up often:
+
+- **Without the trailing newline.** Most commands end their output with a new line, which
+  then gets pasted too. `wl-copy -n` (`--trim-newline`, in the
+  [wl-clipboard man page](https://github.com/bugaevc/wl-clipboard/blob/v2.2.1/data/wl-clipboard.1))
+  and `xclip -r` leave it off.
+- **The output of the command you just ran.** The terminal doesn't keep it anywhere a
+  command can read, so run it again into the clipboard: `!! | wl-copy`. In bash,
+  [`!!` means the previous command](https://www.gnu.org/software/bash/manual/html_node/Event-Designators.html),
+  so this runs it a second time. Don't do it with a command that changes something, such
+  as a `rm` or a deploy. To copy the command itself rather than its output,
+  `wl-copy "!!"` does that, as the
+  [wl-clipboard README](https://github.com/bugaevc/wl-clipboard) shows. If you aren't sure which session you are in,
 `echo $XDG_SESSION_TYPE` prints `wayland` or `x11`, and if `xclip` seems to copy but nothing
 pastes, [xclip on Wayland](/blog/xclip-not-working-wayland) explains why and has the
 flag-by-flag translation.
@@ -93,7 +111,9 @@ flag-by-flag translation.
 
 Pasting a block of commands into the terminal used to run each line the moment it arrived,
 including the ones you hadn't read yet. Bash 5.1 changed that by turning on
-*bracketed paste* by default, and Ubuntu 24.04 ships bash 5.2, 26.04 bash 5.3. The terminal
+[*bracketed paste*](https://www.gnu.org/software/bash/manual/html_node/Readline-Init-File-Syntax.html)
+by default, and Ubuntu 24.04 ships bash 5.2, 26.04 and 26.10
+[bash 5.3](https://launchpad.net/ubuntu/+source/bash). The terminal
 marks where pasted text starts and ends, bash puts all of it on the command line, and nothing
 runs until you press Enter, even if the text ends in a new line.
 
@@ -107,7 +127,7 @@ highlighted, so read a pasted command before pressing Enter, especially one with
 If your fingers won't learn Ctrl+Shift+V, you can change the shortcut. Keep Ctrl+C as it
 is, because a terminal that copies on Ctrl+C can't stop a running program.
 
-- **Ptyxis** (Ubuntu 26.04): main menu → **Preferences** → **Shortcuts** → **Paste from
+- **Ptyxis** (Ubuntu 26.04 and 26.10): main menu → **Preferences** → **Shortcuts** → **Paste from
   Clipboard**, then press the new keys.
 - **GNOME Terminal** (Ubuntu 24.04): main menu → **Preferences** → **Shortcuts**, make sure
   **Enable shortcuts** is on, click **Paste** and press the new keys.
@@ -137,7 +157,8 @@ Clipmer is ours, so weigh this section accordingly.
 </Callout>
 
 Clipmer keeps text only, which suits a terminal: what comes back is exactly the characters
-you copied. The free version shows your last 100 entries, Pro your last 200. A token you
+you copied. It checks the clipboard every half second, so output you send there with
+`wl-copy` or `xclip` lands in its history like any other copy. The free version shows your last 100 entries, Pro your last 200. A token you
 copied once can be hidden from its **⋯** menu, which turns it into a row of dots and leaves
 it out of search but still pastes it (more in
 [keeping secrets off a shared screen](/blog/hide-clipboard-secrets-screen-sharing)).
