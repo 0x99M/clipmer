@@ -1,0 +1,196 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { Screenshot } from "@/components/screenshot";
+
+Some paid Linux apps sell a licence you pay for once instead of a subscription: Sublime
+Text, Beyond Compare, Typora, CrossOver, SoftMaker Office and Insync among them, and a
+clipboard manager we make. "Once" rarely means every future version, though. Most of these
+licences keep working forever but include updates only for a set time or a single major
+version. This page lists what each one's own page said on 21 December 2026, the questions
+to ask before you pay, and a short sum for comparing a one-time price with a subscription.
+
+You don't need any particular app to use it. Prices change, so check the linked page before
+you buy anything. We haven't installed or tested the apps on this page other than our own.
+
+## The short answer
+
+Before paying once for a Linux app, check three things on its own pricing or licence page:
+
+1. **How long updates last.** For life, for one major version, for a set number of years, or
+   bug fixes only.
+2. **How many computers and people** one licence covers.
+3. **The refund window,** and whether there is a free trial to test it on your
+   distribution first.
+
+Then divide the price by the years you expect to use it before you'd pay again, and set
+that against the subscription price, if there is one. The
+[worksheet below](#work-out-the-cost-per-year) does that with your own numbers.
+
+## Linux apps with a one-time price
+
+Each line was read on the app's own page on 21 December 2026. Prices are in US dollars as
+shown there, before any tax the page adds.
+
+- **[Sublime Text](https://www.sublimehq.com/store/text)**, a code and text editor. A
+  personal licence is $99, "a once off purchase" with 3 years of updates; after that, an
+  upgrade is needed for further updates. One key covers all your computers and operating
+  systems, and the editor can be evaluated for free first. Business licences are an annual
+  subscription instead. [Sublime Merge](https://www.sublimehq.com/store/merge), its Git
+  client, is sold on the same personal terms, also at $99. Both have
+  [Linux repositories](https://www.sublimetext.com/docs/linux_repositories.html).
+- **[Beyond Compare 5](https://www.scootersoftware.com/shop)**, a file and folder
+  comparison tool for Windows, macOS and Linux. $35 for Standard and $70 for Pro, per user.
+  The page calls the fee "a one time purchase" with no renewal fees: minor updates are free,
+  a version 5 key works with all 5.x releases, and major upgrades are "generally at half
+  price". One licence covers one person on any number of computers.
+- **[Typora](https://store.typora.io/)**, a Markdown editor. $14.99 before tax, "a one-time
+  purchase, no subscription or renewal fee", for up to 3 devices of one person, with a
+  15-day free trial and a refund within 30 days. The page doesn't say how long updates are
+  included.
+- **[CrossOver](https://www.codeweavers.com/store)**, which runs many Windows apps on Linux
+  and macOS. $34 includes 12 months of upgrades and support. According to its
+  [licensing page](https://www.codeweavers.com/store/licensing), you keep a perpetual
+  licence to use and re-download any version released during that time, on as many
+  machines as you like, for one person. Its "CrossOver Life" option, $494, includes
+  upgrades for life. Unactivated purchases can be refunded within 30 days.
+- **[SoftMaker Office Professional 2026](https://www.softmaker.com/en/products/softmaker-office-2026)**,
+  an office suite for Windows, macOS and Linux. $149.95, or $69.95 as an upgrade, "a
+  one-time purchase" with a perpetual licence for 5 computers in one household. It gets
+  free service packs with bug and security fixes, but no new features. The same suite is
+  also sold as a subscription, SoftMaker Office NX, at $49.90 a year with every new version.
+- **[Insync](https://www.insynchq.com/pricing)**, a Google Drive, OneDrive and Dropbox client
+  for Linux, Windows and macOS. $49.99 per cloud account as a one-time payment, with an
+  offer price shown on the day we read it. The page says you keep Insync forever, on
+  unlimited machines; 1 year of "Insync Care" support is included, and renewing it is
+  optional at $19.99 a year.
+- **[Clipmer Pro](/pro)**, the clipboard manager we make, is a one-time $9.
+  [Below](#where-clipmer-fits) is what that covers and what it doesn't.
+
+For clipboard managers specifically, [free vs paid clipboard managers on Linux](/blog/free-vs-paid-clipboard-managers-linux)
+compares the paid ones with the free tools that already do most of the job.
+
+## What "one-time" can mean
+
+The same words cover quite different deals. Sorted by what you get after paying:
+
+<SupportTable
+  headers={["Model", "What keeps coming", "Examples on this page"]}
+  rows={[
+    { name: "Updates for one major version", cells: ["All minor releases; the next major is a paid upgrade", "Beyond Compare 5"] },
+    { name: "Updates for a set time", cells: ["Every release until the time runs out; you keep what you had", "Sublime Text (3 years), CrossOver (12 months)"] },
+    { name: "Bug and security fixes only", cells: ["Service packs, no new features", "SoftMaker Office Professional 2026"] },
+    { name: "Updates not stated", cells: ["Ask before buying", "Typora"] },
+  ]}
+  caption="Read on each app's pricing or licence page on 21 December 2026."
+/>
+
+One more model sits between the two: a subscription that leaves you a licence when it ends.
+JetBrains IDEs work this way. After 12 consecutive months of a subscription you get a
+[perpetual fallback licence](https://sales.jetbrains.com/hc/en-gb/articles/207240845-What-is-a-perpetual-fallback-license-and-how-do-I-use-one)
+for the major version that was current when the subscription started, so you can stop
+paying and keep using that version.
+
+## Questions to ask before you pay
+
+- **What happens when the update period ends?** Every app above keeps working with the
+  version you have. What stops is new versions, and with them fixes for newer distributions.
+  On Linux that matters more than elsewhere: an app last updated two years ago may not
+  start on a new release.
+- **Is the licence for a person or for computers?** Beyond Compare and CrossOver count
+  people, Typora counts devices, SoftMaker counts computers in a household.
+- **Is there a trial on Linux?** Install the trial or free version on your own distribution
+  and desktop before paying. A licence can't fix a build that doesn't run there.
+- **What does the refund page say?** Some require that the licence hasn't been activated.
+- **Can you use it for work?** Several of these sell business licences on different terms,
+  often as a subscription. Read the licence agreement; this page isn't legal advice.
+
+## Work out the cost per year
+
+A one-time price and a subscription are easier to compare per year. Fill in the blanks:
+
+```text
+one-time price                                          ____
+÷ years you expect to use it before paying again        ____
+= cost a year, one-time licence                         ____
+
+subscription price a year (if the app has one)          ____
+
+if a paid upgrade is likely:
+upgrade price ÷ years between upgrades                  ____
++ cost a year, one-time licence                         ____
+= cost a year with upgrades                             ____
+```
+
+**Estimate. Your numbers will differ.** "Years before paying again" is the length of the
+update period, or longer if you're happy staying on the version you bought. Whether the
+yearly figure is worth it depends on how much you use the app, which only you can judge.
+If you want to weigh it against your time, [what retyping the same text costs](/blog/retyping-text-cost)
+has a worksheet for turning minutes into hours a year.
+
+**Worked example, made-up numbers.** Someone pays 60 for an app with 3 years of updates
+and expects to stay on the last version they get for another 2 years: 60 ÷ 5 = 12 a year.
+The same app's made-up subscription costs 20 a year. If they'd rather keep upgrading every 3
+years at a made-up upgrade price of 30, that adds 30 ÷ 3 = 10 a year, so about 22 a year
+in total, close to the subscription. A different person who uses the app twice a month may
+find that neither option is worth it next to a free tool.
+
+## Free tools that cover the same jobs
+
+Every app above has a free alternative on Linux, and for many people the free one is
+enough. Try it first, then pay only for what it lacks.
+
+<SupportTable
+  headers={["Paid, one-time", "A free alternative"]}
+  rows={[
+    { name: "Sublime Text", cells: ["Kate (LGPL-2.1-or-later)"] },
+    { name: "Beyond Compare", cells: ["Meld"] },
+    { name: "Typora", cells: ["ghostwriter (GPL-3.0-or-later)"] },
+    { name: "CrossOver", cells: ["Wine, the project CodeWeavers works on"] },
+    { name: "SoftMaker Office", cells: ["LibreOffice"] },
+    { name: "Insync", cells: ["rclone (MIT), a command-line tool"] },
+  ]}
+  caption="Licences as shown on each project's page on 21 December 2026."
+/>
+
+Sources: [Kate](https://apps.kde.org/kate/), [Meld](https://meldmerge.org/),
+[ghostwriter](https://apps.kde.org/ghostwriter/), [Wine](https://www.winehq.org/) and
+CrossOver's [licensing page](https://www.codeweavers.com/store/licensing), which describes
+its work on Wine, [LibreOffice](https://www.libreoffice.org/) and
+[rclone's licence](https://rclone.org/licence/). They differ from the paid apps in features
+and polish, so compare them for the job you actually do. All six are also in
+[Debian 13's archive](https://packages.debian.org/trixie/), and [Linux tools worth installing](/blog/linux-tools-worth-installing)
+explains why the version there can lag behind upstream.
+
+## Where Clipmer fits
+
+We make Clipmer, a clipboard manager for Linux, so weigh this section accordingly.
+
+The free version keeps a history of your text copies, opens with **Ctrl + Shift + D**,
+filters as you type, and can hide an entry so it shows as dots on a shared screen. The free
+list shows 100 entries. [Clipmer Pro](/pro) is a one-time payment of $9, as shown on that
+page on 21 December 2026. The page says it has no recurring charges, that one key works on
+every Linux machine you personally own, and that you can ask for a refund within 14 days.
+Pro adds folders, notes that search can find, encrypted backup and restore, a minimal view
+and a 200-entry list.
+
+<Screenshot shot="folders" />
+
+Its limits, which paying doesn't change:
+
+- **Text only.** No images.
+- **No sync.** Nothing goes to your phone or another computer.
+- **Hiding is on screen only.** The history file on your disk isn't encrypted; only the
+  backup file is.
+- **Auto-paste works on GNOME only,** is off by default, and works by pressing Ctrl + V for
+  you, so it isn't for terminals.
+- **Linux on x86_64 only,** built and tested on Ubuntu with GNOME.
+- **Source-available, not open source.** It is under PolyForm Strict 1.0.0. Most of the free
+  clipboard tools are free software.
+
+If a free clipboard manager already does what you need, it costs nothing, and
+[the comparison](/blog/free-vs-paid-clipboard-managers-linux) lists them by desktop.
+
+<Callout type="note" title="Update log">
+  21 December 2026: first published. Every price and licence term was read on the app's
+  own page the same day, and the Pro price on clipmer.app/pro.
+</Callout>

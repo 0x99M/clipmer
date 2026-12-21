@@ -36,6 +36,28 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "linux-apps-pay-once",
+    title: "Linux apps you pay for once: what the one-time price covers",
+    seoTitle: "Linux Apps You Pay For Once: What One-Time Covers",
+    metaDescription:
+      "Sublime Text, Beyond Compare, Typora, CrossOver and more sell one-time Linux licences: what each covers, what to check, and a sum to weigh it up.",
+    description:
+      "Some Linux apps sell a licence you pay for once instead of a subscription. What Sublime Text, Beyond Compare, Typora, CrossOver, SoftMaker Office and Insync charge and include, read from their own pages, what \"one-time\" can mean for updates, the questions to ask before paying, a worksheet for the cost per year with your own numbers, and free alternatives.",
+    date: "2026-12-21",
+    tags: ["Linux", "Productivity"],
+    readingMinutes: 6,
+    related: ["free-vs-paid-clipboard-managers-linux", "retyping-text-cost", "linux-tools-worth-installing"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "linux-apps-with-a-one-time-price", title: "Linux apps with a one-time price" },
+      { id: "what-one-time-can-mean", title: "What \"one-time\" can mean" },
+      { id: "questions-to-ask-before-you-pay", title: "Questions to ask before you pay" },
+      { id: "work-out-the-cost-per-year", title: "Work out the cost per year" },
+      { id: "free-tools-that-cover-the-same-jobs", title: "Free tools that cover the same jobs" },
+      { id: "where-clipmer-fits", title: "Where Clipmer fits" },
+    ],
+  },
+  {
     slug: "clipboard-history-debian",
     title: "Clipboard history on Debian 13: which tools load on GNOME 48",
     seoTitle: "Clipboard History on Debian 13 (GNOME 48)",
@@ -1004,6 +1026,8 @@ export const POST_CONTENT: Record<
   string,
   () => Promise<{ default: ComponentType }>
 > = {
+  "linux-apps-pay-once": () =>
+    import("@/content/blog/linux-apps-pay-once.mdx"),
   "clipboard-history-debian": () =>
     import("@/content/blog/clipboard-history-debian.mdx"),
   "clipboard-extension-stopped-working-gnome-upgrade": () =>
