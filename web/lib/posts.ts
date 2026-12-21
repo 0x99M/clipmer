@@ -36,6 +36,30 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "clipboard-history-debian",
+    title: "Clipboard history on Debian 13: which tools load on GNOME 48",
+    seoTitle: "Clipboard History on Debian 13 (GNOME 48)",
+    metaDescription:
+      "Debian 13 ships no clipboard history. Which extensions load on its GNOME 48, GPaste and CopyQ from apt, a Super+V shortcut, and what changes in Debian 14.",
+    description:
+      "Debian 13 \"trixie\" ships no clipboard history, and Super+V opens notifications. The Clipboard History extension, GPaste 45.3 and CopyQ 10.0.0 from Debian's own archive, which of them load on GNOME 48 and Wayland, how to put clipboard history on Super+V, what changes when Debian 14 moves to GNOME 51, and what we checked of our own Clipmer, which is not tested on Debian.",
+    date: "2026-12-21",
+    tags: ["Clipboard", "GNOME", "Linux"],
+    readingMinutes: 7,
+    related: ["clipboard-history-ubuntu", "clipboard-history-fedora", "clipboard-history-linux-mint"],
+    toc: [
+      { id: "check-your-session-and-gnome-version-first", title: "Check your session and GNOME version first" },
+      { id: "option-1-clipboard-history-extension-declares-gnome-48-to-51", title: "Option 1: Clipboard History extension (declares GNOME 48 to 51)" },
+      { id: "option-2-gpaste-from-debians-own-archive", title: "Option 2: GPaste from Debian's own archive" },
+      { id: "option-3-copyq-10-0-0-from-debians-archive", title: "Option 3: CopyQ 10.0.0 from Debian's archive" },
+      { id: "option-4-clipmer-not-tested-on-debian", title: "Option 4: Clipmer (not tested on Debian)" },
+      { id: "which-one-to-pick", title: "Which one to pick" },
+      { id: "set-a-super-v-style-shortcut", title: "Set a Super+V-style shortcut" },
+      { id: "when-you-move-to-debian-14", title: "When you move to Debian 14" },
+      { id: "other-clipboard-problems-on-debian", title: "Other clipboard problems on Debian" },
+    ],
+  },
+  {
     slug: "retyping-text-cost",
     title: "What retyping the same text costs you: work it out",
     seoTitle: "What Retyping the Same Text Costs You: Work It Out",
@@ -978,6 +1002,8 @@ export const POST_CONTENT: Record<
   string,
   () => Promise<{ default: ComponentType }>
 > = {
+  "clipboard-history-debian": () =>
+    import("@/content/blog/clipboard-history-debian.mdx"),
   "clipboard-extension-stopped-working-gnome-upgrade": () =>
     import("@/content/blog/clipboard-extension-stopped-working-gnome-upgrade.mdx"),
   "clipboard-history-fedora": () =>

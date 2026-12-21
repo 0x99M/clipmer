@@ -1,0 +1,229 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { InstallCommand } from "@/components/blog/install-command";
+
+Debian 13 ships no clipboard history. Its GNOME desktop keeps only the item you copied last,
+and **Super + V** opens the notification list, not a clipboard panel. The quickest fix is the
+[Clipboard History extension](#option-1-clipboard-history-extension-declares-gnome-48-to-51),
+whose current build declares GNOME Shell 48, the version Debian 13 runs; it then opens with
+**Super + Shift + V**. If you'd rather stay inside Debian's own archive,
+`sudo apt install gpaste-2 gnome-shell-extension-gpaste` gives you GPaste 45.3, whose
+extension lists Shell 48 too.
+
+Debian 13 "trixie" was released on 9 August 2025, and its current point release, 13.8, came
+out on 21 November 2026 ([Debian's trixie page](https://www.debian.org/releases/trixie/)).
+Its [release notes](https://www.debian.org/releases/trixie/release-notes/whats-new.en.html)
+list GNOME 48, and the archive has
+[gnome-shell 48.7](https://sources.debian.org/src/gnome-shell/). Debian keeps that GNOME
+for the release's whole life, which makes this a calmer story than
+[Fedora](/blog/clipboard-history-fedora), where the Shell version changes twice a year.
+Every package version below was read from Debian's archive, and every extension's
+supported versions from its listing on extensions.gnome.org, on 21 December 2026.
+
+<Callout type="note" title="Made by us: Clipmer">
+  [Option 4](#option-4-clipmer-not-tested-on-debian) is our own clipboard manager. We build
+  and test it on Ubuntu, not Debian, so on Debian it is untested. The section says exactly
+  what we checked.
+</Callout>
+
+## Check your session and GNOME version first
+
+```bash
+cat /etc/debian_version
+gnome-shell --version
+echo $XDG_SESSION_TYPE
+```
+
+On Debian 13 the first prints a 13.x number, the second `GNOME Shell 48.7`, and the third
+`wayland` or `x11`. GNOME only loads an extension whose `metadata.json` lists the running
+Shell version, so 48 is the number to check each option against.
+
+Debian's login screen picks Wayland unless told otherwise: in GDM's settings,
+[`PreferredDisplayServer` defaults to `wayland`](https://sources.debian.org/src/gdm3/48.0-2/data/gdm.schemas.in/).
+Unlike Ubuntu 26.04, Debian 13 still has an X11 session: its `gnome-session` package
+[recommends `gnome-session-xsession`](https://sources.debian.org/src/gnome-session/48.0-1+deb13u1/debian/control/),
+the "GNOME on Xorg" session, which you can pick from the gear icon at the login screen.
+
+That choice matters, because Wayland stops ordinary apps from reading the clipboard while
+another app has focus. On Wayland, the options that work are the ones that run inside GNOME
+Shell, or that work around it, which is why two of the four below are Shell extensions. On
+the Xorg session, X11 clipboard tools work as they always did.
+
+## Option 1: Clipboard History extension (declares GNOME 48 to 51)
+
+The simplest option that works on GNOME's Wayland session. It runs inside GNOME Shell, so
+Wayland's rule doesn't stop it. On 21 December 2026 its
+[listing](https://extensions.gnome.org/extension/4839/clipboard-history/) offered version
+56 for GNOME Shell 48 through 51, so it loads on Debian 13 and on the Shell 51 that
+Debian's next release is heading for. Its
+[README](https://github.com/SUPERCILEX/gnome-clipboard-history) says it is in maintenance
+mode, being replaced by its author's Ringboard, so expect fixes rather than new features.
+
+Install Extension Manager from Debian's archive
+([0.6.3 in trixie](https://sources.debian.org/src/gnome-shell-extension-manager/)), then
+search for "Clipboard History" in it and install:
+
+```bash
+sudo apt install gnome-shell-extension-manager
+```
+
+Press **Super + Shift + V** to open the panel. It is searchable and keyboard-driven, and
+there is no daemon to configure.
+
+## Option 2: GPaste from Debian's own archive
+
+If you prefer packages from Debian over extensions from a website, GPaste is the one with a
+real daemon behind it and a command-line client. Install the daemon and the GNOME Shell
+part:
+
+```bash
+sudo apt install gpaste-2 gnome-shell-extension-gpaste
+```
+
+Debian 13 packages [GPaste 45.3](https://sources.debian.org/src/gpaste/), and the
+extension in that package
+[lists GNOME Shell 45 to 48](https://sources.debian.org/src/gpaste/45.3-1/src/gnome-shell/metadata.json.in/),
+so it loads on Debian 13's Shell 48. Upstream has moved on to the
+[51 series](https://github.com/Keruspe/GPaste/tags), but the version in Debian is the one
+built for this Shell. Log out and back in after installing, then check that the extension
+is on:
+
+```bash
+gnome-extensions info GPaste@gnome-shell-extensions.gnome.org
+```
+
+`State: ACTIVE` means it loaded. If it says `INACTIVE`, turn it on in Extension Manager or
+with `gnome-extensions enable GPaste@gnome-shell-extensions.gnome.org`.
+
+For scripts, GPaste's client lists the history and prints an item by its position;
+`--use-index` makes both use plain numbers instead of item IDs:
+
+```bash
+gpaste-client history --use-index
+gpaste-client get --use-index 3
+```
+
+## Option 3: CopyQ 10.0.0 from Debian's archive
+
+The power-user option: tabs, scripting, an editor for stored items, and filters.
+
+```bash
+sudo apt install copyq
+```
+
+Debian 13 packages [CopyQ 10.0.0](https://sources.debian.org/src/copyq/); upstream is on
+[17.0.0](https://github.com/hluk/CopyQ/releases). 10.0.0 is the release that made CopyQ
+usable on GNOME's Wayland session: from that version,
+[its changelog says](https://github.com/hluk/CopyQ/blob/master/CHANGES.md), the clipboard
+monitor and provider processes run in XWayland mode on GNOME, because GNOME doesn't support
+Wayland's data-control protocol. Global shortcuts are still the rough edge on Wayland, so
+plan to bind one in GNOME's own keyboard settings (the
+[shortcut section below](#set-a-super-v-style-shortcut) has the steps). On the Xorg
+session it works as a plain X11 app.
+
+## Option 4: Clipmer (not tested on Debian)
+
+Ours, so weigh this section accordingly. Clipmer keeps a searchable history of your text
+copies, can hide an entry so it shows as dots on a shared screen, and in its paid version
+files entries into folders with notes.
+
+**We have not tested Clipmer on Debian.** We build and test it on Ubuntu 24.04.4 and 26.04.1
+with GNOME. The `.deb` from the [install page](/install) is the one to try:
+
+<InstallCommand />
+
+What we checked, and what we didn't:
+
+- **The package.** The `.deb` declares one dependency, `at-spi2-core`, which Debian 13 has
+  ([2.56.2](https://sources.debian.org/src/at-spi2-core/)). It also recommends
+  `libappindicator3-1`, which Debian 13 doesn't carry; apt installs a package without a
+  recommended one it can't find. We haven't run that install on Debian ourselves.
+- **The shortcut.** On GNOME, Clipmer adds a custom shortcut for **Ctrl + Shift + D** through
+  GNOME's own settings, the same way it does on Ubuntu, and on the Xorg session it also
+  registers the key directly. Both should behave the same on Debian's GNOME 48, but that is
+  untested.
+- **The tray icon.** Clipmer's **Quit** and **Clear Unsaved History** are in its tray menu.
+  GNOME Shell shows tray icons only through an extension, and Debian's
+  [GNOME packages](https://sources.debian.org/src/meta-gnome3/1:48+2/debian/control/) don't
+  include one, unlike Ubuntu. To see the icon, install
+  [`gnome-shell-extension-appindicator`](https://sources.debian.org/src/gnome-shell-extension-appindicator/),
+  turn it on in Extension Manager, then log out and back in.
+- **Auto-paste.** Off by default, GNOME only, and not for terminals. Its helper declares
+  GNOME Shell 46 to 51, which includes Debian 13's 48. Untested on Debian.
+
+The free version shows 100 entries and can hide entries. [Clipmer Pro](/pro) is a one-time
+$9 and adds folders, notes that search can find, encrypted backup and restore, a minimal
+view, and 200 entries. Clipmer is source-available under PolyForm Strict, not open source,
+while all three options above are free software. If that matters to you, pick one of them.
+
+If you do try it on Debian, the two things we'd most like to hear about are whether the
+shortcut opens the window and whether the tray icon shows with the AppIndicator extension.
+
+## Which one to pick
+
+<SupportTable
+  headers={["If you want…", "Install", "Why"]}
+  rows={[
+    { name: "Something that just works on Wayland", cells: ["Clipboard History", "One extension, declares Shell 48 to 51"] },
+    { name: "Only packages from Debian", cells: ["GPaste", "In trixie's archive, daemon and CLI"] },
+    { name: "Tabs and scripting", cells: ["CopyQ", "10.0.0 runs on GNOME's Wayland session"] },
+    { name: "To hide secrets on a call", cells: ["Clipmer", "Per-entry hiding; untested on Debian"], highlight: true },
+  ]}
+/>
+
+## Set a Super+V-style shortcut
+
+GNOME binds **Super + V** to the notification list: in Debian 13's GNOME Shell, the
+`toggle-message-tray` key
+[defaults to Super + V and Super + M](https://sources.debian.org/src/gnome-shell/48.7-0+deb13u2/data/org.gnome.shell.gschema.xml.in/).
+That is why the tools above default to other keys. To give **Super + V** to your clipboard
+history, take it off the notification list first, keeping Super + M:
+
+```bash
+gsettings set org.gnome.shell.keybindings toggle-message-tray "['<Super>m']"
+```
+
+Then set **Super + V** in the extension's own preferences (Clipboard History) or, for GPaste
+and CopyQ, in **Settings → Keyboard → View and Customize Shortcuts → Custom Shortcuts**, with
+`gpaste-client ui` or `copyq toggle` as the command.
+[Windows-style clipboard history on Super + V](/blog/win-v-clipboard-history-linux) covers
+this in more detail, including how to undo it.
+
+## When you move to Debian 14
+
+Debian's next release, "forky", isn't out yet. Its testing branch already carries
+[GNOME Shell 51](https://sources.debian.org/src/gnome-shell/),
+[GPaste 50.8](https://sources.debian.org/src/gpaste/) and
+[CopyQ 17.0.0](https://sources.debian.org/src/copyq/), and versions can still change before
+the release. The upgrade will move GNOME from 48 to 51, so the extension check above
+applies:
+
+```bash
+gnome-extensions list
+gnome-extensions info clipboard-history@alexsaveau.dev
+```
+
+`State: OUT OF DATE` means the build you have doesn't list the new Shell. Update it from
+Extension Manager, which fetches the build made for your Shell if there is one. GPaste
+from apt comes with the matching version, so it needs nothing.
+
+## Other clipboard problems on Debian
+
+- **Ubuntu or an Ubuntu-based desktop:** [clipboard history on Ubuntu](/blog/clipboard-history-ubuntu)
+  has the same options for 24.04, 26.04 and 26.10.
+- **Scripts that use xclip:** on GNOME's Wayland session `xclip` keeps working, because
+  GNOME passes the clipboard between X11 and Wayland apps; on other Wayland desktops it may
+  not. Debian 13 has [wl-clipboard 2.2.1](https://sources.debian.org/src/wl-clipboard/) for
+  the Wayland-native commands, and [xclip not working on Wayland](/blog/xclip-not-working-wayland)
+  has the command-by-command replacements and which desktops pass the clipboard across.
+- **Copying in the terminal:** [copy and paste in the Linux terminal](/blog/copy-paste-linux-terminal)
+  covers the shortcuts and piping output to the clipboard.
+- **Passwords in the history:** whichever tool you choose writes what you copy to a file in
+  your home folder. [Stopping a clipboard manager from saving passwords](/blog/clipboard-manager-saving-passwords-linux)
+  covers Bitwarden, KeePassXC and the hint that tells a clipboard manager to skip a copy.
+
+<Callout type="note" title="Update log">
+  21 December 2026: first published. Package versions were read from Debian's archive and
+  extension builds from extensions.gnome.org the same day. Nothing on this page was tested
+  on a Debian install.
+</Callout>
