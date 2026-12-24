@@ -36,6 +36,34 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "best-clipboard-manager-linux",
+    title: "The best clipboard managers for Linux in 2026, checked for Wayland",
+    seoTitle: "Best Clipboard Managers for Linux (2026, Wayland)",
+    metaDescription:
+      "CopyQ, Klipper, GPaste, Clipboard Indicator, Clipboard History, cliphist, Diodon and Clipmer compared on Wayland shortcuts, paste, images and secrets.",
+    description:
+      "Eight Linux clipboard managers compared on what breaks on Wayland: the shortcut on GNOME and KDE, pasting for you, images, password-manager secrets, open issue counts and last release dates. Read from each project's docs, settings files and issue tracker on 24 December 2026, with pros, cons and a best-for line for each, including our own Clipmer and its limits.",
+    date: "2026-12-24",
+    tags: ["Clipboard", "Linux", "Wayland"],
+    readingMinutes: 12,
+    related: ["best-clipboard-manager-wayland", "copyq-alternatives", "clipboard-manager-saving-passwords-linux"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "the-comparison-table", title: "The comparison table" },
+      { id: "how-we-checked", title: "How we checked" },
+      { id: "copyq", title: "CopyQ" },
+      { id: "klipper", title: "Klipper" },
+      { id: "gpaste", title: "GPaste" },
+      { id: "clipboard-indicator", title: "Clipboard Indicator" },
+      { id: "clipboard-history", title: "Clipboard History" },
+      { id: "cliphist", title: "cliphist" },
+      { id: "diodon", title: "Diodon" },
+      { id: "clipmer", title: "Clipmer" },
+      { id: "names-youll-see-on-older-lists", title: "Names you'll see on older lists" },
+      { id: "one-thing-all-of-them-share", title: "One thing all of them share" },
+    ],
+  },
+  {
     slug: "linux-apps-pay-once",
     title: "Linux apps you pay for once: what the one-time price covers",
     seoTitle: "Linux Apps You Pay For Once: What One-Time Covers",
@@ -1108,6 +1136,8 @@ export const POST_CONTENT: Record<
     import("@/content/blog/copy-from-ssh-to-local-clipboard.mdx"),
   "copy-paste-not-working-vm-linux": () =>
     import("@/content/blog/copy-paste-not-working-vm-linux.mdx"),
+  "best-clipboard-manager-linux": () =>
+    import("@/content/blog/best-clipboard-manager-linux.mdx"),
 };
 
 /** Newest first. */

@@ -1,0 +1,356 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { InstallCommand } from "@/components/blog/install-command";
+import { Screenshot } from "@/components/screenshot";
+
+There is no single best clipboard manager for Linux. Your desktop decides most of it. On KDE
+Plasma, use Klipper, which is already installed. On GNOME, Clipboard Indicator and Clipboard
+History are the usual picks, and CopyQ if you want the most features. On Hyprland, Sway or
+niri, use cliphist.
+
+Most "best" lists for this search date from 2021 to 2024 and say little or nothing about
+Wayland. Wayland is where most of the problems are now. So this page compares eight
+managers on the things that break there: the shortcut, pasting for you, images and
+password-manager secrets. Every fact below was read on 24 December 2026, and the
+[How we checked](#how-we-checked) section says where each one came from.
+
+## The short answer
+
+<SupportTable
+  headers={["If you use…", "Try", "Why"]}
+  rows={[
+    { name: "KDE Plasma", cells: ["Klipper", "Already installed, opens with Meta+V and skips passwords your password manager marks as secret"] },
+    { name: "GNOME, and you copy images", cells: ["Clipboard Indicator", "Images, pinned items and tags, from the top bar"] },
+    { name: "GNOME, text only", cells: ["Clipboard History", "Keeps 1,000 items by default and pastes the one you pick"] },
+    { name: "Hyprland, Sway, niri", cells: ["cliphist", "Small, keeps images, and you pick from rofi or a similar menu"] },
+    { name: "Any desktop, and you want scripting or encryption", cells: ["CopyQ", "Tabs, notes, commands and an encrypted history option"] },
+    { name: "GNOME, and you want a separate app with images", cells: ["GPaste", "A GNOME app and Shell extension with an optional encrypted history"] },
+    { name: "GNOME or KDE, and you hide text before a screen share", cells: ["Clipmer (ours)", "Hidden entries show as dots. Text only"], highlight: true },
+    { name: "i3, Xfce, Openbox on X11", cells: ["See the X11 guide", "On X11 every tool can read the clipboard, so the choice is different"] },
+  ]}
+  caption="Read on 24 December 2026. Clipmer is ours."
+/>
+
+If you use a window manager on X11, the
+[X11 clipboard manager guide](/blog/best-clipboard-manager-x11) covers clipmenu, greenclip
+and Clipman. If you use Wayland and want the answer for your exact compositor, the
+[Wayland clipboard manager guide](/blog/best-clipboard-manager-wayland) goes one by one.
+
+## The comparison table
+
+<SupportTable
+  headers={["Manager", "GNOME Wayland shortcut", "KDE Wayland", "Pastes for you", "Images", "Password-manager secrets", "Open issues", "Last release"]}
+  rows={[
+    { name: "CopyQ", cells: ["Through the desktop portal. Recording needs its own Shell extension (14.0.0 and later, system package only)", "Through the portal. Open bugs #3792 and #3488", "Yes on X11. On Wayland its docs point to an add-on command. Open bugs #2136 and #3806", "Yes", "Skipped by default. Optional encrypted tabs", "405", "17.0.0, 6 Oct 2026"] },
+    { name: "Klipper", cells: ["KDE only", "Built in, Meta+V", "No setting for it in its config", "Off by default", "Skipped", "40 (25 are wishes)", "Ships with Plasma. 6.8.4, 1 Dec 2026"] },
+    { name: "GPaste", cells: ["Ctrl+Alt+H", "Made for GNOME", "No setting for it in its settings file", "Yes, on by default", "Skipped since 51.1. Optional encrypted history", "12", "51.3, 2 Nov 2026"] },
+    { name: "Clipboard Indicator", cells: ["Ctrl+F9", "GNOME extension", "Optional, off by default. Open bugs #516, #543 and #559", "Yes", "Not skipped (asked for in #684). You can exclude apps", "137", "Version 74, 14 Nov 2026"] },
+    { name: "Clipboard History", cells: ["Super+Shift+V", "GNOME extension", "Yes, on by default", "No, text only", "Skipped, on by default", "35", "Version 56, 20 Dec 2026"] },
+    { name: "cliphist", cells: ["Doesn't run on GNOME", "Needs wl-clipboard 2.3.0 or later", "No. You pick, then paste", "Yes", "Skipped with wl-clipboard 2.3.0 or later", "5", "0.7.0, 11 Oct 2025"] },
+    { name: "Diodon", cells: ["Open High bug: its menu can't be used by keyboard on Wayland", "Same open Wayland bug", "On by default", "Off by default", "No code for it found", "34", "1.14.0 tag, 24 Jul 2026"] },
+    { name: "Clipmer", cells: ["Ctrl+Shift+D, set up for you", "Yes, after your next login", "GNOME only, off by default", "No, text only", "Not skipped. You hide entries by hand", "1", "3.6.4, 1 Dec 2026"], highlight: true },
+  ]}
+  caption="Read on 24 December 2026 from each project's docs, settings files, source and issue tracker. Open issues: GitHub issues without pull requests, KDE Bugzilla for Klipper, Launchpad for Diodon. Bug numbers are GitHub issues in that project's own repository. We did not install the other managers for this page."
+/>
+
+"Password-manager secrets" means the mark that KeePassXC, the Bitwarden desktop app and
+others put on a copied password so that clipboard managers leave it out. A manager that
+skips it never writes that password to its history.
+[Clipboard managers that save passwords](/blog/clipboard-manager-saving-passwords-linux)
+explains the mark and which password managers set it.
+
+## How we checked
+
+We make Clipmer, so we tried to make every row checkable. Here is what we did on 24 December
+2026:
+
+- **Features and defaults** come from each project's own README or docs, and from its
+  settings file where it has one: Klipper's `klipper.kcfg` in Plasma's source, GPaste's,
+  Clipboard Indicator's, Clipboard History's and Diodon's GSettings schemas, and cliphist's
+  `cliphist.go`. A default in a settings file can differ in your distro's build.
+- **Open issues** were counted on the day. On GitHub we counted open issues and left out
+  pull requests. For Klipper we counted open bugs in KDE Bugzilla under plasmashell,
+  "Clipboard widget & pop-up". For Diodon we counted open bugs on Launchpad, because its
+  GitHub issues are turned off. A bigger project gets more reports, so read the count as a
+  rough signal.
+- **Bug numbers** in the table are open issues we read on the day. We left out one we had
+  noted on 21 December (CopyQ #3841, a shortcut bug), because it is closed now.
+- **Last release** is the newest GitHub release or tag, the newest upload on
+  extensions.gnome.org for the two GNOME extensions, and KDE's announcement for Plasma.
+- **Ubuntu versions** come from packages.ubuntu.com.
+- **Clipmer's row** comes from its source code at version 3.6.4 on our own machine, and
+  from its notes on how it works.
+- **What we did not do:** we did not install the other seven managers for this page.
+  Their rows say what their own docs, settings and trackers say. They are not our test
+  results.
+
+## CopyQ
+
+[CopyQ](https://github.com/hluk/CopyQ) is the most capable clipboard manager on Linux. Its
+README lists text, HTML and images, tabs, notes and tags, global shortcuts and a full
+scripting interface. It runs on Linux, Windows and macOS and is GPL-3.0.
+
+On Wayland it has more parts to get right than the others. Its
+[known issues page](https://copyq.readthedocs.io/en/latest/known-issues.html) says global
+shortcuts go through the desktop portal, which GNOME and KDE provide. On GNOME, recording
+new copies needs the CopyQ Clipboard Monitor Shell extension. That extension ships with
+CopyQ 14.0.0 and later and only works when CopyQ is installed as a system package, not as a
+Flatpak or AppImage. Ubuntu 26.04 packages CopyQ 13.0.0 and Ubuntu 24.04 packages 7.1.0,
+both older than 14.0.0. Pasting into other windows on Wayland needs an add-on command and
+extra tools, per the same page.
+
+**Pros:**
+
+- More features than any other tool here: tabs, notes, tags, scripting, ignore rules.
+- Skips copies marked secret by default, per its
+  [security page](https://copyq.readthedocs.io/en/latest/security.html).
+- Can encrypt everything it stores with a password (Encrypt Tabs, since 14.0.0).
+
+**Cons:**
+
+- On GNOME Wayland, recording needs a recent system package and its extension.
+- Open Wayland bugs: the shortcut toggling twice at login on KDE
+  ([#3792](https://github.com/hluk/CopyQ/issues/3792)), shortcuts failing on Plasma with
+  Fedora 43 ([#3488](https://github.com/hluk/CopyQ/issues/3488)), pasting into the wrong
+  window ([#2136](https://github.com/hluk/CopyQ/issues/2136)) and a 25-second freeze after
+  picking an item on GNOME ([#3806](https://github.com/hluk/CopyQ/issues/3806)).
+- The interface is dense, and most of its power is in scripting.
+
+**Best for:** people who want scripting, tabs or an encrypted history, on any desktop.
+[CopyQ alternatives](/blog/copyq-alternatives) compares it with the rest in more depth.
+
+## Klipper
+
+Klipper is KDE Plasma's own clipboard history. It ships with Plasma, so there is nothing to
+install. Its source registers **Meta+V** for the history, and its settings file sets a
+history of 20 items by default, up to 2,048. Saving images is off by default. When a
+password manager marks a copy as secret, Klipper keeps it out of the history.
+
+**Pros:**
+
+- Already installed and already running on Plasma, Wayland or X11.
+- Skips passwords marked secret, with nothing to set up.
+- Updated with every Plasma release. The newest is 6.8.4, from 1 December 2026.
+
+**Cons:**
+
+- KDE only.
+- The 20-item default is short. Raise it in its settings.
+- We found no setting that pastes for you. You pick an item, then press Ctrl+V.
+
+**Best for:** anyone on KDE Plasma. If its history looks empty,
+[KDE Plasma clipboard history not working](/blog/kde-plasma-clipboard-history-not-working)
+goes through the usual causes.
+
+## GPaste
+
+[GPaste](https://github.com/Keruspe/GPaste) is a clipboard manager made for GNOME: a
+background service, a GTK 4 window, a GNOME Shell extension and a command-line tool. Its
+README lists text, HTML, images, URIs and colours, several named histories, pinned
+favourites and an optional encrypted history. Its settings file opens the history with
+**Ctrl+Alt+H**, keeps images by default and stores up to 300 items.
+
+**Pros:**
+
+- Keeps images and rich text.
+- Optional encryption at rest, with the passphrase kept in your keyring.
+- Takes in a copy marked secret as a password since 51.1, per its
+  [NEWS file](https://github.com/Keruspe/GPaste/blob/master/NEWS).
+- Few open issues (12).
+
+**Cons:**
+
+- GNOME only.
+- Distro versions lag. Ubuntu 26.04 packages 45.3, which is older than 51.1 and has none of
+  the 51.x changes.
+- We found no setting that pastes for you.
+
+**Best for:** GNOME users who want a full app with images and an encrypted history, on a
+distro with a recent build.
+
+## Clipboard Indicator
+
+[Clipboard Indicator](https://extensions.gnome.org/extension/779/clipboard-indicator/) is a
+GNOME Shell extension that sits in the top bar. Its
+[README](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator) lists images,
+pinned items, search, editing, tags, scheduled clearing, a private mode and a list of apps
+to ignore, such as a password manager. Its settings file opens it with **Ctrl+F9**, keeps
+15 items by default and leaves "paste on select" off.
+
+**Pros:**
+
+- Images, pins and tags in one menu.
+- Private mode and an excluded-apps list for sensitive work.
+- Supports GNOME 47 to 51. Version 74 went up on 14 November 2026.
+
+**Cons:**
+
+- It does not read the secret mark. Asking for it is open as
+  [#684](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/684).
+- 137 open issues. Among them: it stops working
+  ([#479](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/479),
+  21 reactions), it stops after a bad cache file
+  ([#502](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/502)),
+  and paste on select misbehaves
+  ([#516](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/516),
+  [#543](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/543),
+  [#559](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/559)).
+- As an extension, it can stop loading after a GNOME upgrade until a new version comes out.
+  [Clipboard extension stopped working after a GNOME upgrade](/blog/clipboard-extension-stopped-working-gnome-upgrade)
+  covers what to do then.
+
+**Best for:** GNOME users who copy images and want history in the top bar.
+
+## Clipboard History
+
+[Clipboard History](https://extensions.gnome.org/extension/4839/clipboard-history/) is
+another GNOME Shell extension, written as a faster rewrite of Clipboard Indicator. Its
+settings file opens it with **Super+Shift+V**, keeps up to 1,000 items, pastes the item you
+pick into the window you were in, and skips copies marked secret. All three are on by
+default. Its source reads text only.
+
+**Pros:**
+
+- Large history by default, with regex search.
+- Skips passwords marked secret, on by default.
+- Pastes for you, on by default.
+- Supports GNOME 48 to 51. Version 56 went up on 20 December 2026.
+
+**Cons:**
+
+- Text only. No images.
+- Its README says it is in maintenance mode, replaced by its author's newer
+  [Ringboard](https://github.com/SUPERCILEX/clipboard-history). It still takes small fixes,
+  such as support for new GNOME versions.
+- Like any extension, it can break after a GNOME upgrade.
+
+**Best for:** GNOME users who copy text and want it pasted for them.
+
+## cliphist
+
+[cliphist](https://github.com/sentriz/cliphist) is a small command-line history for
+Wayland. `wl-paste --watch cliphist store` records copies, and you pick an old one through
+dmenu, rofi, wofi or any picker you like. Its README says it keeps text and images
+byte for byte. Its source keeps 750 items by default.
+
+**Pros:**
+
+- Keeps images and exact whitespace.
+- Skips copies marked secret, when `wl-paste` reports them. That needs wl-clipboard 2.3.0,
+  from 22 March 2026.
+- Can delete entries older than a set age, from a timer.
+- Few open issues (5).
+
+**Cons:**
+
+- Does not run on GNOME, which lacks the protocol it needs.
+  [Clipboard managers on Wayland](/blog/clipboard-managers-on-wayland) explains why.
+- On KDE it needs wl-clipboard 2.3.0 or later. Ubuntu 24.04 and 26.04 package 2.2.1.
+- No window and no paste. You bind the picker yourself and press Ctrl+V.
+- The last release, 0.7.0, is from 11 October 2025.
+
+**Best for:** Hyprland, Sway, niri and other wlroots-style compositors.
+
+## Diodon
+
+[Diodon](https://github.com/diodon-dev/diodon) is a GTK clipboard manager that is still in
+Ubuntu's archive (1.13.0 on 24.04 and 26.04). Its settings file keeps 25 recent items,
+pastes the one you pick by default, and leaves images off. Its README says the project is
+in "Low Maintenance Mode", with packaging, translation and security fixes only.
+
+**Pros:**
+
+- In Ubuntu's archive, so `sudo apt install diodon` works.
+- Simple menu of recent items.
+
+**Cons:**
+
+- Its Launchpad tracker has an open bug of High importance:
+  ["Diodon hotkey menu not useable by keyboard within Wayland"](https://bugs.launchpad.net/diodon/+bug/2029305),
+  open since August 2023.
+- We found no code that reads the secret mark.
+- Low maintenance, so no new features.
+
+**Best for:** an X11 session where you want a plain menu from your distro's archive.
+
+## Clipmer
+
+We make Clipmer, so weigh this section accordingly.
+
+Clipmer is a text clipboard history in its own window. It opens with **Ctrl + Shift + D**
+and filters as you type. You can hide an entry, so it stays copyable but shows as dots on a
+shared screen. On GNOME it sets up the shortcut for you through GNOME's own custom
+shortcuts. On KDE Plasma it sets up a Plasma shortcut, which works after your next login.
+Settings can import a text export from CopyQ.
+
+<Screenshot shot="history" />
+
+**Pros:**
+
+- Hidden entries, for screen shares.
+- Records copies without a GNOME Shell extension, so a GNOME upgrade doesn't stop the
+  history. The optional auto-paste helper is an extension, though.
+- Saves the history to disk on every change, so it survives a restart.
+- One open issue on GitHub.
+
+**Cons:**
+
+- **Text only.** It ignores images. The one open issue asks for image support.
+- **It does not read the secret mark.** A copied password stays until you delete or hide
+  it.
+- **Hiding is on screen only.** The history file on your disk isn't encrypted. Only the
+  backup file, a Pro feature, is encrypted.
+- **The free version shows and searches the newest 100 entries and saves up to 200.** Pro
+  shows all 200. Entries filed in folders, a Pro feature, are kept beyond that.
+- **No time-based clearing and no sync** to another computer.
+- **Auto-paste works on GNOME only** and is off by default. It presses Ctrl+V for you, so
+  it isn't for terminals. There is no auto-paste on KDE.
+- **It opens in the middle of a screen,** or where you last moved it. It does not open at
+  the mouse or text cursor.
+- **We build and test it on Ubuntu 24.04 and 26.04 with GNOME,** on x86_64 only.
+- **Source-available, not open source.** It is under PolyForm Strict 1.0.0. Every other
+  tool on this page is free software. If that matters to you, pick one of them.
+
+Folders, notes on entries, encrypted backup and the 200-entry list are
+[Clipmer Pro, $9 once](/pro). [Free vs paid clipboard managers](/blog/free-vs-paid-clipboard-managers-linux)
+compares that with what the free tools do.
+
+<InstallCommand />
+
+**Best for:** GNOME or KDE users who copy text and want to hide some entries before a
+screen share. [Screen sharing with a clipboard manager](/blog/hide-clipboard-secrets-screen-sharing)
+explains what hiding protects and what it doesn't.
+
+## Names you'll see on older lists
+
+Older "best" lists often include tools that have gone quiet. What their own pages showed on
+24 December 2026:
+
+- **Pano**, a GNOME extension: its newest version on extensions.gnome.org, 22, is from
+  15 November 2023 and lists GNOME 45 only. Its GitHub has 104 open issues.
+- **ClipIt**: its last GitHub release, 1.4.5, is from 11 June 2020, with 91 open issues.
+- **Parcellite**: its newest tag, 1.2.5, points to a commit from 11 July 2024, with 46 open
+  issues.
+- **Ringboard**, which is new: by Clipboard History's author, it keeps images and runs on
+  any desktop with an X11 or Wayland watcher. Its last release, 0.17.0, is from 22 June
+  2026, with 16 open issues. It installs with Rust's cargo. We didn't check which Wayland
+  desktops its watcher works on.
+
+Coming from Windows? [Ditto for Linux](/blog/ditto-for-linux) maps Ditto's features to
+these tools.
+
+## One thing all of them share
+
+Most managers here keep what you copy in a file on your disk. CopyQ and GPaste have an
+option to encrypt it. We found no such option in the others' docs. Before you copy API keys
+or passwords with any of them, check whether it skips secrets, and clear what you don't
+want kept.
+[Clear the clipboard on Linux](/blog/clear-clipboard-linux) shows how.
+
+<Callout type="note" title="Update log">
+  24 December 2026: first published. Features, defaults, open issue counts, bug numbers,
+  release dates and Ubuntu versions were read the same day from each project's docs,
+  settings files, source, issue tracker, extensions.gnome.org, kde.org and
+  packages.ubuntu.com. Clipmer's row was checked against its 3.6.4 source. We did not
+  install the other managers.
+</Callout>
