@@ -80,7 +80,7 @@ export default function CopyPasteFixerPage() {
           steps and the command.
         </p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Every fix links to its source and says if we tested it. Last checked on{" "}
+          Every fix links to its source and says what we checked ourselves. Last checked on{" "}
           <time dateTime={FIXES_CHECKED_ON}>{formatChecked(FIXES_CHECKED_ON)}</time>.
         </p>
 

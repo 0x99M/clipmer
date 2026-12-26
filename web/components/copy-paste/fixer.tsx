@@ -118,9 +118,9 @@ function FixCard({ fix, answers, open }: { fix: Fix; answers: Answers; open: boo
         <div className="mt-5 space-y-2 border-t border-border/60 pt-4 text-sm leading-relaxed text-muted-foreground">
           <p>
             <span className="font-medium text-foreground">
-              {fix.tested ? "Tested by us." : "Not tested by us."}
+              {fix.tested ? "What we checked:" : "Not tested by us."}
             </span>{" "}
-            {fix.tested ?? "We read it in the source below."}
+            {fix.tested ?? "The main fix comes from the source below."}
           </p>
           <p>
             <span className="font-medium text-foreground">
