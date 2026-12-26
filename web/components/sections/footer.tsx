@@ -44,6 +44,7 @@ export function Footer() {
             <Link href="/blog" className="hover:text-foreground transition-colors">Blog</Link>
             <Link href="/changelog" className="hover:text-foreground transition-colors">Changelog</Link>
             <Link href="/wayland-clipboard-support" className="hover:text-foreground transition-colors">Wayland Support</Link>
+            <Link href="/copy-paste-not-working-linux" className="hover:text-foreground transition-colors">Copy and Paste Fixes</Link>
             <Link href="/pro" className="hover:text-foreground transition-colors">Pro</Link>
             <Link href="/privacy" className="hover:text-foreground transition-colors">Privacy</Link>
             <Link href="/terms" className="hover:text-foreground transition-colors">Terms</Link>

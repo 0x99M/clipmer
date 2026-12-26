@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SORTED_POSTS } from "@/lib/posts";
 import { CHANGELOG } from "@/lib/changelog";
 import { MATRIX_LASTMOD } from "@/lib/wayland-support";
+import { FIXES_CHECKED_ON } from "@/lib/copy-paste-fixes";
 import { SITE } from "@/lib/seo";
 
 /**
@@ -29,6 +30,7 @@ const STATIC_PAGES = [
   // its content last changed (cells re-verified or prose edited) is genuinely
   // its lastmod.
   { path: "/wayland-clipboard-support", lastModified: MATRIX_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/copy-paste-not-working-linux", lastModified: FIXES_CHECKED_ON, changeFrequency: "monthly", priority: 0.8 },
   { path: "/changelog", lastModified: LATEST_RELEASE, changeFrequency: "monthly", priority: 0.6 },
   { path: "/privacy", lastModified: "2026-04-25", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", lastModified: "2026-08-01", changeFrequency: "yearly", priority: 0.3 },

@@ -63,7 +63,9 @@ prints `hi`, because both commands are X11 clients talking to each other inside 
 The test passes, and Firefox still pastes whatever it had before. Run the same thing from
 xterm with xterm focused and it works, because now an XWayland window has focus. The
 [clipboard managers on Wayland](/blog/clipboard-managers-on-wayland#the-escape-hatches)
-explainer covers why the compositor sits between the two worlds at all.
+explainer covers why the compositor sits between the two worlds at all. If the trouble is
+Ctrl+C and Ctrl+V in ordinary apps rather than a script, use the
+[copy and paste fixer](/copy-paste-not-working-linux).
 
 ## Install wl-clipboard on Ubuntu, Fedora and Arch
 
