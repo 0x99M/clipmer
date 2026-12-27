@@ -36,6 +36,30 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "clipboard-indicator-alternative",
+    title: "Clipboard Indicator alternatives, and what to try before you switch",
+    seoTitle: "Clipboard Indicator Alternative: Fix It or Switch",
+    metaDescription:
+      "Clipboard Indicator not working? Try these four fixes first, then compare Clipboard History, GPaste, CopyQ and Clipmer, with the limits of each one.",
+    description:
+      "What people report with the Clipboard Indicator GNOME extension, which problems version 74 changed, and four things to try before you replace it. Then Clipboard History, GPaste, CopyQ and our own Clipmer compared on images, pasting, passwords and GNOME versions, with pros, cons and who each one suits. Read from each project's docs, code and issues on 27 December 2026.",
+    date: "2026-12-27",
+    tags: ["Clipboard", "GNOME", "Linux"],
+    readingMinutes: 9,
+    related: ["clipboard-extension-stopped-working-gnome-upgrade", "best-clipboard-manager-linux", "clipboard-manager-saving-passwords-linux"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "what-people-report-with-clipboard-indicator", title: "What people report with Clipboard Indicator" },
+      { id: "what-to-try-first-if-you-want-to-keep-it", title: "What to try first if you want to keep it" },
+      { id: "the-alternatives-compared", title: "The alternatives compared" },
+      { id: "clipboard-history", title: "Clipboard History" },
+      { id: "gpaste", title: "GPaste" },
+      { id: "copyq", title: "CopyQ" },
+      { id: "clipmer", title: "Clipmer" },
+      { id: "how-we-checked", title: "How we checked" },
+    ],
+  },
+  {
     slug: "best-clipboard-manager-linux",
     title: "The best clipboard managers for Linux in 2026, checked for Wayland",
     seoTitle: "Best Clipboard Managers for Linux (2026, Wayland)",
@@ -1138,6 +1162,8 @@ export const POST_CONTENT: Record<
     import("@/content/blog/copy-paste-not-working-vm-linux.mdx"),
   "best-clipboard-manager-linux": () =>
     import("@/content/blog/best-clipboard-manager-linux.mdx"),
+  "clipboard-indicator-alternative": () =>
+    import("@/content/blog/clipboard-indicator-alternative.mdx"),
 };
 
 /** Newest first. */

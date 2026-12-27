@@ -1,0 +1,284 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { InstallCommand } from "@/components/blog/install-command";
+import { Screenshot } from "@/components/screenshot";
+
+If Clipboard Indicator stopped working, update it before you replace it. Version 74, from
+14 November 2026, supports GNOME 47 to 51 and changes how the history file is saved, which was
+behind its most reported bug. If you still want to switch, the closest alternative is Clipboard History for text, or GPaste if you
+need images. CopyQ has the most features. Clipmer, which we make, suits people who want a
+separate app for text.
+
+There is one big exception. **On Ubuntu 24.04 you can't get version 74.** Ubuntu 24.04 has
+GNOME 46, and the last Clipboard Indicator build for GNOME 46 is version 71, from May 2026.
+The November fixes are not in it.
+
+Every number on this page was read on 27 December 2026. We read each project's docs, code and
+issues. We did not install or test the other tools.
+
+## The short answer
+
+<SupportTable
+  headers={["Your situation", "What we'd do"]}
+  rows={[
+    { name: "It works for you", cells: ["Keep it. It is free, it keeps images, and it was updated on 14 November 2026"] },
+    { name: "GNOME 47 to 51, and it broke", cells: ["Update to version 74 first, then try the steps below"] },
+    { name: "GNOME 46 (Ubuntu 24.04), and it broke", cells: ["Reset its history file. If it breaks again, switch"] },
+    { name: "You copy text and want the same kind of menu", cells: ["Clipboard History"] },
+    { name: "You need images and an encrypted history", cells: ["GPaste, if your distro has a recent version"] },
+    { name: "You want tabs, scripting and rules", cells: ["CopyQ"] },
+    { name: "You copy text and want an app outside GNOME Shell", cells: ["Clipmer (ours)"], highlight: true },
+  ]}
+  caption="Our reading on 27 December 2026. Clipmer is ours."
+/>
+
+## What people report with Clipboard Indicator
+
+[Clipboard Indicator](https://extensions.gnome.org/extension/779/clipboard-indicator/) has
+about 2.7 million downloads on extensions.gnome.org, so it gets a lot of reports. Its
+[tracker](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues) has 137
+open issues and 278 closed ones. Of the open ones, 53 are from before 2024, and an open issue
+doesn't always mean the bug is still there. These are the ones that come up most.
+
+**It stops saving anything.** The two open issues with the most reactions are both about this.
+In [#479](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/479)
+(21 reactions) the menu only says "Text will be here". In
+[#502](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/502)
+(16 reactions) the cause is a broken history file. The developer changed how that file is
+written and read on 6 November, and version 74 includes the change. Both issues are still open.
+
+**It stops recording partway through a session.**
+[#647](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/647)
+describes this after a Flameshot screenshot on Wayland. People have confirmed it on version 74,
+most recently on 25 December with GNOME 51.2. A fix is waiting in
+[#668](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/pull/668), which
+isn't merged yet.
+
+**Old items paste nothing.** You pick an older entry, press Ctrl+V, and nothing appears. This is
+[#433](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/433)
+(10 reactions),
+[#425](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/425) (9) and
+[#417](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/417) (7). It
+depends on the app you paste into. A comment from 26 December on #417 still sees it on version 74.
+A separate bug on GNOME 50, where every pick pasted the newest entry, was
+[fixed on 6 November](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/pull/622)
+and is in version 74.
+
+**Copying feels slow.**
+[#428](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/428) has 21
+comments, and the developer linked the lag to large items such as images. A fix for memory use
+with images was merged on 8 November. The project's README still lists a short freeze on large
+images as a known issue.
+
+**It saves passwords.** It doesn't check the mark that password managers put on a copied
+password. [#684](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/684)
+asks for that. You can already exclude apps by name or turn on private mode.
+
+Two older complaints no longer hold. It does support GNOME 51, since version 72 on 5 November.
+It can also open at the cursor now, with a setting called "Open menu at cursor".
+
+## What to try first if you want to keep it
+
+Go in this order, and stop when it works.
+
+### 1. Check which version you have
+
+```bash
+gnome-shell --version
+gnome-extensions info clipboard-indicator@tudmotu.com
+```
+
+On GNOME 47 to 51 the version should be 74. If it's lower, update it in the Extensions app or
+Extension Manager, then log out and back in. On GNOME 46 the newest you can get is 71.
+
+If the state says `OUT OF DATE` or `ERROR`, the problem started with a GNOME upgrade. Our page
+on [clipboard extensions that stop after a GNOME upgrade](/blog/clipboard-extension-stopped-working-gnome-upgrade)
+explains both states. Its Clipboard Indicator section is from early November, before the
+GNOME 51 version came out.
+
+### 2. Turn it off and on again
+
+```bash
+gnome-extensions disable clipboard-indicator@tudmotu.com
+gnome-extensions enable clipboard-indicator@tudmotu.com
+```
+
+This is what gets recording going again for people in #647. It can come back after the next
+screenshot.
+
+### 3. Move the broken history file away
+
+People in #479 and #502 fixed an empty menu by removing the history file. Move it instead of
+deleting it, because your pinned items are in there too.
+
+```bash
+gnome-extensions disable clipboard-indicator@tudmotu.com
+mv ~/.cache/clipboard-indicator@tudmotu.com/registry.txt ~/clipboard-indicator-old.txt
+gnome-extensions enable clipboard-indicator@tudmotu.com
+```
+
+The menu starts empty. The old file is plain text, so you can open it and copy back what you
+need. Version 74 does this step for you when it can't read the file, and keeps the old one as
+`registry.txt~` in the same folder.
+
+### 4. Change the setting that matches your problem
+
+- **Slow when you copy images:** turn off "Cache images". It then stops saving images. You can
+  also lower "History Size".
+- **"Paste on select" pastes nothing:** update to version 74, which changed this. If it still
+  happens, turn off "Move item to the top after selection".
+- **An old item pastes nothing:** the 26 December comment on #417 says Shift+click on the entry,
+  then Ctrl+V, works. That is one person's report.
+- **History is gone after the screen locks:** turn off "Clear clipboard history on system
+  reboot". That is the workaround in
+  [#473](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/473).
+
+## The alternatives compared
+
+<SupportTable
+  headers={["Tool", "Works on", "Images", "Pastes for you", "Marked passwords", "Open issues", "Last release"]}
+  rows={[
+    { name: "Clipboard Indicator", cells: ["GNOME 47 to 51. Version 71 for GNOME 46", "Yes", "Optional, off by default", "Saved. You can exclude apps", "137", "Version 74, 14 Nov 2026"] },
+    { name: "Clipboard History", cells: ["GNOME 48 to 51. Version 51 for GNOME 46 and 47", "No", "Yes, on by default", "Skipped by default", "35", "Version 56, 20 Dec 2026"] },
+    { name: "GPaste", cells: ["GNOME, version depends on your distro", "Yes", "No setting for it found", "Hidden behind a name since 51.1", "12", "51.3, 2 Nov 2026"] },
+    { name: "CopyQ", cells: ["Most desktops. On GNOME Wayland it needs its own extension", "Yes", "On Wayland it needs an add-on command", "Skipped by default", "406", "17.0.0, 6 Oct 2026"] },
+    { name: "Clipmer", cells: ["GNOME and KDE Plasma. Tested on Ubuntu 24.04 and 26.04 with GNOME", "No", "GNOME only, off by default", "Saved. You can hide them by hand", "1", "3.6.4, 1 Dec 2026"], highlight: true },
+  ]}
+  caption="Read on 27 December 2026. Open issues are GitHub issues without pull requests. A project with more users gets more reports, so don't read the count as a score."
+/>
+
+"Marked passwords" are copies that a password manager flags as secret.
+[Clipboard managers that save passwords](/blog/clipboard-manager-saving-passwords-linux) lists
+which password managers do that. For KDE, Hyprland and other desktops, see
+[the best clipboard managers for Linux](/blog/best-clipboard-manager-linux).
+
+## Clipboard History
+
+**Best for:** people who only copy text and want to stay with a menu in the top bar.
+
+[Clipboard History](https://extensions.gnome.org/extension/4839/clipboard-history/) began as a
+rewrite of Clipboard Indicator, so it will feel familiar. It opens with Super+Shift+V.
+
+**Pros**
+
+- It keeps 1,000 items by default. Clipboard Indicator keeps 15 until you raise it.
+- It skips passwords marked as secret, without any setup.
+- It pastes the item you pick.
+- There is a build for Ubuntu 24.04, version 51 from October 2026.
+
+**Cons**
+
+- No images. That is its most requested feature
+  ([#6](https://github.com/SUPERCILEX/gnome-clipboard-history/issues/6), 19 reactions).
+- No list of apps to ignore.
+- Its README says it is in maintenance mode. It gets fixes and new GNOME versions, and no new
+  features.
+- It is a GNOME extension too, so a GNOME upgrade can stop it until an update comes out.
+
+## GPaste
+
+**Best for:** people who want images and an encrypted history, on a distro with a recent version.
+
+[GPaste](https://github.com/Keruspe/GPaste) runs as a background service with its own window, a
+GNOME extension and a command-line tool. Its history opens with Ctrl+Alt+H.
+
+**Pros**
+
+- It keeps images, rich text and files.
+- It can encrypt the history on your disk.
+- It has several named histories, and pinned items are never dropped.
+- It has few open issues (12).
+
+**Cons**
+
+- The version you get can be old. Ubuntu 24.04 has version 45 and Ubuntu 26.04 has 45.3. The
+  newest is 51.3.
+- Password marks only work since 51.1, so neither of those Ubuntu versions has that.
+- We found no setting that pastes for you.
+
+## CopyQ
+
+**Best for:** people who want to control everything and don't mind some setup.
+
+[CopyQ](https://github.com/hluk/CopyQ) is a full application with tabs, notes, tags and its own
+scripting language. It also runs on Windows and macOS.
+
+**Pros**
+
+- It has more features than anything else here.
+- It skips passwords marked as secret by default, and it can encrypt its tabs.
+- It isn't tied to GNOME, so it can follow you to another desktop.
+
+**Cons**
+
+- On GNOME Wayland, its docs say new copies are only stored with CopyQ's own GNOME extension.
+  That extension comes with version 14.0.0 or later installed as a system package. Ubuntu 26.04
+  has 13.0.0. The Flatpak and AppImage go through XWayland instead.
+- Pasting into other windows on Wayland needs an extra command and extra tools.
+- One open report describes a 25-second freeze after picking an item on GNOME
+  ([#3806](https://github.com/hluk/CopyQ/issues/3806)).
+
+[CopyQ alternatives](/blog/copyq-alternatives) goes deeper into how it behaves on Wayland.
+
+## Clipmer
+
+**Best for:** people on GNOME who copy text, and want a window they can search and hide things in.
+
+This one is ours, so read it with that in mind. Clipmer is a normal app with its own window. You
+open it with Ctrl+Shift+D and type to search. You can hide an entry so it shows as dots on a
+shared screen, and still copy it.
+
+<Screenshot shot="search" />
+
+**Pros**
+
+- Recording doesn't use a GNOME extension, so GNOME's version check can't turn it off.
+- History is saved to disk and comes back after a restart.
+- Hiding entries is free.
+
+**Cons**
+
+- **Text only.** If you use Clipboard Indicator for images, Clipmer won't replace it.
+- **It saves passwords too.** It doesn't check the password mark, and it has no list of apps to
+  ignore. You delete or hide the entry yourself.
+- **The history file isn't encrypted,** even for hidden entries.
+- **The free version shows and searches the newest 100 entries.** It saves up to 200, and
+  [Clipmer Pro](/pro) ($9 once) shows them all and adds folders and notes.
+- **No timed clearing.** Clipboard Indicator can clear itself on a schedule. Clipmer can't.
+- **Pasting for you works on GNOME only, and it's off by default.** That part does use a small
+  GNOME extension. It presses Ctrl+V, which most terminals don't treat as paste.
+- **It checks the clipboard twice a second.** If you copy two things faster than that, the first
+  one can be missed.
+- **It opens where you last left it,** or in the middle of the screen your pointer is on. It
+  can't open at the text cursor.
+- **It only records while it's running.** Turn on "Start on login" in its settings.
+- **No sync between computers,** and only x86_64 builds.
+- **The source is public, but it isn't free software.** Clipboard Indicator and the other three
+  are.
+
+It has no importer for Clipboard Indicator's history, so you start with an empty list. To try the free
+version on Ubuntu:
+
+<InstallCommand />
+
+The [install page](/install) has the `.rpm` and AppImage.
+
+## How we checked
+
+We make Clipmer, so here is where each fact comes from. All of it was read on 27 December 2026.
+
+- **Issues:** the number, state, reactions and comments come from GitHub. We counted open issues
+  and left out pull requests.
+- **Versions and GNOME support:** extensions.gnome.org for the two extensions, GitHub for GPaste
+  and CopyQ, and packages.ubuntu.com for what Ubuntu ships.
+- **Fixes in version 74:** the commits on GitHub up to 14 November, the day version 74 was
+  uploaded. We read the changes and did not run them.
+- **Features and defaults:** each project's README or docs, and its settings file.
+- **Clipmer:** the source code of version 3.6.4 and our own [Pro page](/pro).
+- **Not tested:** we did not install Clipboard Indicator, Clipboard History, GPaste or CopyQ for
+  this page. The steps to fix Clipboard Indicator come from its code and from people in its
+  issues.
+
+<Callout type="note" title="Update log">
+  27 December 2026: first published.
+</Callout>
