@@ -2,16 +2,14 @@ import { SupportTable } from "@/components/blog/support-table";
 import { InstallCommand } from "@/components/blog/install-command";
 
 If your clipboard history disappeared from the top bar after a GNOME upgrade, the extension
-almost certainly did not break. GNOME refused to load it, because the build you have does not
-list the GNOME Shell version you are now running. The extension is still installed, still
-switched on, and its history file is still on disk.
+probably did not break. GNOME refused to load it, because the build you have does not list
+the GNOME Shell version you are now running. Update it in the Extensions app or Extension
+Manager, then log out and back in.
 
-The short version: run `gnome-extensions info` with the extension's UUID. `State: OUT OF DATE`
-confirms the diagnosis, and the fix is to update the extension from the Extensions app or
-Extension Manager, which installs the build made for your Shell if one exists. If the
-extension is Clipboard Indicator and you are on GNOME 51 (Ubuntu 26.10, Fedora 45, Arch),
-there is no such build as of 2 November 2026. The rest of this page is about what to do
-instead. It is the long form of the
+On GNOME 51 (Ubuntu 26.10, Fedora 45, Arch) that now works for Clipboard Indicator too.
+Version 74 on extensions.gnome.org lists GNOME 47 to 51, and GNOME 46 stays on version 71. To
+confirm the cause first, run `gnome-extensions info` with the extension's UUID and look for
+`State: OUT OF DATE`. Your old history file is still on disk. This page is the long form of the
 [upgrade section](/blog/clipboard-history-ubuntu#upgraded-from-24-04-check-your-extensions-still-load)
 in our Ubuntu guide.
 
@@ -23,42 +21,39 @@ clipboard itself belongs to the compositor, not the extension. Only the recordin
 
 Open the **Extensions** app and the extension's switch is off, with this message under it:
 "The installed version of this extension (71) is incompatible with the current version of
-GNOME (51). The extension has been disabled." Yours shows your own two version numbers.
+GNOME (51). The extension has been disabled." Yours shows your own two version numbers. That
+example is Clipboard Indicator before its update.
 Extension Manager is terser: a clock icon appears next to the row, and hovering it reads "This
 extension is incompatible with your current version of GNOME".
 
-## Right now: Clipboard Indicator has no GNOME 51 build
+## Which clipboard extensions work on GNOME 51
 
 GNOME 51 was [released on 16 September 2026](https://discourse.gnome.org/t/gnome-51-released/38820).
-Ubuntu 26.10 shipped with it in October, Fedora 45 ships with it on 3 November (our
-[Fedora guide](/blog/clipboard-history-fedora) covers that side), and Arch has had 51.1
-since mid-October.
+Ubuntu 26.10 shipped with it in October and Fedora 45 on 3 November (our
+[Fedora guide](/blog/clipboard-history-fedora) covers that side).
 
-[Clipboard Indicator](https://extensions.gnome.org/extension/779/clipboard-indicator/) is the
-most-installed clipboard extension on extensions.gnome.org, at just over 2.5 million
-downloads, and its newest build there, version 71, covers GNOME Shell 46 through 50. There
-is no entry for 51. The repository is no further along: its `metadata.json` lists the same
-46 through 50, and the last commit on its default branch was on 1 April 2026.
+[Clipboard Indicator](https://extensions.gnome.org/extension/779/clipboard-indicator/),
+[Clipboard History](https://extensions.gnome.org/extension/4839/clipboard-history/) and Copyous
+all have a build for it. Pano does not. The table further down has the versions.
 
-The issue tracker has the story.
+Clipboard Indicator was the slow one, and it shows how the gap feels. It has over 2.7 million
+downloads. When GNOME 51 came out, its newest build stopped at GNOME 50. People opened
 [#642](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/642) and
-[#643](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/643) were
-both opened on 24 September, a week after the release; #643 quotes the error you get when the
-current code does run on 51, `TypeError: (intermediate value).get_default_backend is not a
-function`. [#646](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/646)
-followed on 12 October. Three pull requests fix it: #641 from 17 September, #658 from 21
-October and #660 from 25 October. None has been merged.
+[#643](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/643) on 24
+September. #643 quotes the error the old code gave on 51, `TypeError: (intermediate
+value).get_default_backend is not a function`. The fix,
+[pull request #641](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/pull/641),
+was merged on 5 November, seven weeks after the GNOME release, and both issues were closed that
+day. Version 74 followed on 14 November.
 
-This is the second time in a row. On 12 April, in the GNOME 50 cycle,
+The GNOME 50 cycle went the same way. On 12 April
 [#605](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/605) was
-asking for a GNOME 50 build; on 10 May
+asking for a GNOME 50 build, and on 10 May
 [#615](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/issues/615) reported
-it still "marked as unsupported" on Fedora 44. The 50 build did arrive, which is why version 71
-lists it. The 51 build may too. If you would rather not wait, two extensions already list 51:
-[Clipboard History](/blog/clipboard-history-ubuntu#option-1-clipboard-history-extension) and
-Copyous. The table further down has the details, and
-[Clipboard Indicator alternatives](/blog/clipboard-indicator-alternative) compares what you could
-switch to.
+it still "marked as unsupported" on Fedora 44. Both times the build came. If you would rather not
+wait next time, or Clipboard Indicator has a different problem,
+[Clipboard Indicator alternatives](/blog/clipboard-indicator-alternative) covers other fixes and
+what you could switch to.
 
 ## Why this happens every six months
 
@@ -92,7 +87,7 @@ gnome-extensions info clipboard-indicator@tudmotu.com
 ```
 
 The other UUIDs you are likely to need are `clipboard-history@alexsaveau.dev`,
-`copyous@boerdereinar.dev` and `pano@elhan.io`; a plain `gnome-extensions list` prints every
+`copyous@boerdereinar.dev` and `pano@elhan.io`. A plain `gnome-extensions list` prints every
 installed one. The line that matters is `State:`.
 
 - `State: OUT OF DATE`: the version gate. The build you have does not list your Shell. Go to
@@ -112,15 +107,16 @@ journalctl --user -b 0 /usr/bin/gnome-shell | grep -i clipboard
 
 ## Fix 1: update the extension, then look at GitHub
 
-The **Extensions** app shows a banner when an update is waiting; Extension Manager lists
+The **Extensions** app shows a banner when an update is waiting. Extension Manager lists
 yours under **User-Installed Extensions**. Both fetch from extensions.gnome.org, and if the
-site has a build that lists your Shell, that is the fix: a minute, and nothing lost. GPaste from apt updates with the rest of the system instead, and Ubuntu 26.10's
+site has a build that lists your Shell, that is the fix. Log out and back in afterwards. If you
+have Clipboard Indicator on GNOME 51, you want version 74. GPaste from apt updates with the rest of the system instead, and Ubuntu 26.10's
 package lists Shell 51. Debian added that in August 2026.
 
 If the site has nothing for your Shell, look at the project's repository. The upload to
 extensions.gnome.org is a separate step from the code change, so the bump sometimes lands
-on GitHub first (#605 was about exactly that step). Today the opposite is true: the repository's `metadata.json` still
-ends at 50, and the 51 work exists only in the three unmerged pull requests.
+on GitHub first (#605 was about exactly that step). In the weeks before a fix is merged, the
+work may exist only as an open pull request, as it did for Clipboard Indicator in October.
 
 You can install a pull request's branch by hand. Be clear about what that means: code the
 maintainer has not reviewed, running inside your compositor. If you go that way, read the
@@ -137,7 +133,7 @@ gsettings set org.gnome.shell disable-extension-version-validation true
 Its own description is exact: "GNOME Shell will only load extensions that claim to support
 the current running version. Enabling this option will disable this check and try to load
 all extensions regardless of the versions they claim to support." Log out and back in for
-it to take effect; `gsettings reset org.gnome.shell disable-extension-version-validation`
+it to take effect. `gsettings reset org.gnome.shell disable-extension-version-validation`
 puts it back.
 
 It is worth trying for one kind of extension: one whose only problem is the missing number.
@@ -146,7 +142,8 @@ re-listed will load and work. It is a bad idea for two reasons. First, it
 applies to every extension you have installed, including the ones that stopped being
 maintained years ago, and any of them can now crash your session. Second, it does nothing
 for an extension that calls an API the new Shell removed: it loads, throws, and lands in
-`State: ERROR`. Clipboard Indicator on 51 is that second kind, which is what #643 shows.
+`State: ERROR`. Clipboard Indicator 71 on GNOME 51 is that second kind, which is what #643
+shows. Update it instead.
 
 ## Your history file is probably still there
 
@@ -157,9 +154,13 @@ touches, and a disabled extension leaves the file where it is:
   is JSON, so it opens in any editor if you need to find one entry while the extension is
   down.
 - **Clipboard History** writes `~/.cache/clipboard-history@alexsaveau.dev/database.log`.
-- **GPaste** keeps its histories under `~/.local/share/gpaste/`, as `.xml` files. GPaste is a
-  daemon with an extension for the panel, so a stale extension costs you the panel, not the
-  recording.
+- **GPaste** keeps its histories under `~/.local/share/gpaste/`, as `.xml` files by default. Its
+  recording runs in a separate daemon, and the extension is only the panel, so with the default
+  settings a stale extension costs you the panel and not the recording. Recent versions have two
+  settings that change this, both off by default in
+  [its settings file](https://github.com/Keruspe/GPaste/blob/master/data/gsettings/org.gnome.GPaste.gschema.xml):
+  `experimental-meta-daemon` runs the daemon inside GNOME Shell, and `track-extension-state`
+  stops recording when the extension is disabled.
 
 The formats differ and no extension reads another's file, so switching extensions means
 starting a fresh history. Keep the old file until you are sure nothing in it matters. Once
@@ -171,14 +172,14 @@ in.
 <SupportTable
   headers={["Extension", "Newest build on extensions.gnome.org", "Loads on GNOME 51", "Notes"]}
   rows={[
-    { name: "Clipboard History", cells: ["Version 52, Shell 48–51", "Yes", "A version 51 build still covers Shell 46–47"] },
-    { name: "Copyous", cells: ["Version 2.1.2, Shell 48–51", "Yes", "Released 18 October 2026"] },
-    { name: "GPaste", cells: ["Upstream 51.2; Ubuntu 26.10 packages 50.8", "Yes", "Debian added a patch marking it compatible with Shell 51 in August 2026; Ubuntu 26.04 stays on 45.3"] },
-    { name: "Clipboard Indicator", cells: ["Version 71, Shell 46–50", "No", "Issues #642, #643, #646 open; PRs #641, #658, #660 unmerged"] },
-    { name: "Pano", cells: ["Version 22, Shell 45 only; older builds cover 42–44", "No", "README marked unmaintained on 22 January 2026; author points to Copyous"] },
-    { name: "Clipmer paste helper", cells: ["Ships inside the app, Shell 46–51", "Yes", "Capture is not an extension; see below"], highlight: true },
+    { name: "Clipboard History", cells: ["Version 56, Shell 48–51", "Yes", "Version 51 still covers Shell 46–47"] },
+    { name: "Copyous", cells: ["Version 12, Shell 48–51", "Yes", "Upstream calls it 2.1.2, released 18 October 2026"] },
+    { name: "GPaste", cells: ["Not from there. Upstream is 51.3, Ubuntu 26.10 packages 50.8", "Yes", "Debian added a patch marking it compatible with Shell 51 in August 2026. Ubuntu 26.04 stays on 45.3"] },
+    { name: "Clipboard Indicator", cells: ["Version 74, Shell 47–51", "Yes", "Version 71 covers Shell 46. GNOME 51 support arrived on 5 November 2026"] },
+    { name: "Pano", cells: ["Version 22, Shell 45 only. Older builds cover 42–44", "No", "README marked unmaintained on 22 January 2026. Its author points to Copyous"] },
+    { name: "Clipmer paste helper", cells: ["Ships inside the app, Shell 46–51", "Yes", "Capture is not an extension, see below"], highlight: true },
   ]}
-  caption="Checked on 2 November 2026 against each extension's listing on extensions.gnome.org and its repository."
+  caption="Checked on 28 December 2026 against each extension's listing on extensions.gnome.org and its repository."
 />
 
 Pano is the cautionary case. Its listing stops at Shell 45, its README has said "no longer
@@ -194,7 +195,7 @@ The structural fix is to not depend on the Shell for the part you care about. GP
 this half right: its daemon records in a separate process, so an upgrade can only take away
 the panel. Clipmer is ours, so weigh what follows accordingly. It is built the same way for
 capture. Clipmer is an ordinary application that polls the
-clipboard every half second; under a Wayland session it runs through XWayland. A GNOME
+clipboard every half second. Under a Wayland session it runs through XWayland. A GNOME
 release has no way to stop it recording, and the window, search and shortcut are all its
 own.
 
@@ -208,16 +209,16 @@ cycle ourselves. The helper declared support only up to GNOME 49, so Ubuntu 26.0
 refused to load it. Choosing an entry copied without pasting until
 [3.2.1](/changelog) on 16 September, the same day GNOME 51 came out. The same release
 stopped using the API GNOME 51 removes. When the helper cannot load, Clipmer now shows the
-state GNOME reports in its settings rather than a toggle that reads on; choosing an entry
+state GNOME reports in its settings rather than a toggle that reads on. Choosing an entry
 still copies it, and you press Ctrl+V yourself. How the helper works is in
 [auto-paste on Wayland](/blog/clipboard-manager-auto-paste-wayland#how-clipmer-pastes-on-gnome).
 
 What to know before relying on it: the free version shows 100 entries, and Pro (200
 entries, folders and notes) is $9 once. Auto-paste is GNOME-only. We build and test on
-Ubuntu with GNOME; the `.deb`, `.rpm` and AppImage are on the [install page](/install), but
+Ubuntu with GNOME. The `.deb`, `.rpm` and AppImage are on the [install page](/install), but
 we have not tested it on Fedora or Arch. And an extension can do things a polling
-application cannot on Wayland;
+application cannot on Wayland, and
 [the trade-off nobody advertises](/blog/clipboard-managers-on-wayland#the-trade-off-nobody-advertises)
-goes through them. If Clipboard History suits you, it is a good choice that happens to
+goes through what. If Clipboard History suits you, it is a good choice that happens to
 need a maintainer twice a year. The point of this page is that when it stops, you can know
 why in thirty seconds, and that your history is still on disk.

@@ -1,0 +1,167 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { InstallCommand } from "@/components/blog/install-command";
+
+CopyQ can't paste into other windows on Wayland by itself. Its FAQ says pasting works
+["only on Windows, macOS and X11 on Linux"](https://copyq.readthedocs.io/en/latest/faq.html).
+The item you pick is still copied, so press **Ctrl + V** yourself and it should appear.
+
+To make CopyQ paste for you, add its Wayland Support command and a tool called ydotool. The steps
+are below. If pasting freezes for about 25 seconds instead, skip to
+[the freeze on GNOME](#copyq-freezes-for-25-seconds-when-you-paste-on-gnome).
+
+<Callout type="note" title="What we ran and what we only read">
+  We read CopyQ's docs, settings files, command code and issues on 28 December 2026. We also opened
+  the Ubuntu 26.04 packages of CopyQ and ydotool to see what they install. We did not run CopyQ or
+  try these fixes ourselves. We make Clipmer, another clipboard manager, which comes up near the
+  end.
+</Callout>
+
+## Why CopyQ doesn't paste on Wayland
+
+There is no "paste" command that one app can send to another. A clipboard manager copies the item
+for you, then pretends to press the paste keys. X11 lets any app do that. Wayland doesn't, so that
+one app can't type into another. [Why your clipboard manager won't paste on
+Wayland](/blog/clipboard-manager-auto-paste-wayland) explains the rule and the ways around it.
+
+You may also see the text land in the wrong window. In
+[issue #2136](https://github.com/hluk/CopyQ/issues/2136), open since October 2022, CopyQ pasted into
+the browser behind the terminal. CopyQ's developer
+[explained why](https://github.com/hluk/CopyQ/issues/2136#issuecomment-1305585007): when you switch
+to a native Wayland window, CopyQ can still think the last X11 window is in front.
+
+## Check these first
+
+1. **Confirm you are on Wayland.** Run `echo $XDG_SESSION_TYPE`. If it prints `x11`, go to
+   [CopyQ not pasting on X11](#if-you-are-on-x11).
+2. **Pick an item, then press Ctrl + V.** In a terminal, press
+   [Ctrl + Shift + V](/blog/copy-paste-linux-terminal). If the right text appears, CopyQ is fine
+   and only the automatic paste is missing.
+3. **If the wrong text appears,** CopyQ isn't setting the clipboard, and the fixes below won't help.
+   Look at CopyQ's [Wayland notes](https://copyq.readthedocs.io/en/latest/known-issues.html)
+   for clipboard monitoring.
+
+If pressing Ctrl + V is good enough, you can stop here. It is one key press and nothing to install.
+
+## Fix 1: make CopyQ paste with the Wayland Support command
+
+CopyQ's docs point to this fix. The
+[Wayland Support command](https://github.com/hluk/copyq-commands/tree/master#wayland-support)
+replaces CopyQ's paste with one that asks ydotool to press Shift + Insert. Its page names KDE, Sway
+and Hyprland "and possibly others". GNOME isn't on that list, although the code has GNOME parts.
+
+**Install ydotool.** On Ubuntu 26.04:
+
+```bash
+sudo apt install ydotool
+sudo usermod -aG input $USER
+```
+
+Then restart the computer. The package tells you to do both steps, and it sets up its background
+service for you.
+
+**Test it alone.** Copy some text, run this, and click into a text editor within three seconds:
+
+```bash
+sleep 3; ydotool key 42:1 110:1 110:0 42:0
+```
+
+Those numbers are Shift + Insert. If your text appears, ydotool works. If it says it can't connect
+to the socket, the service isn't running. Check it with `systemctl --user status ydotool`.
+
+**Add the command to CopyQ:**
+
+1. Open [the command's code](https://github.com/hluk/copyq-commands/blob/master/commands/wayland-support.ini)
+   and copy all of it.
+2. In CopyQ, press **F6** to open the commands window.
+3. Click **Paste Commands**, then apply.
+4. In **Preferences → History**, turn on **Paste to current window**. For the tray menu, turn on
+   **Paste activated item to current window** in the **Tray** tab.
+
+<Callout type="warn" title="What ydotool costs you">
+  Joining the `input` group lets programs you run read your keyboard and send key presses. Anything
+  that can reach ydotool can type into any window. That is the protection Wayland added, so decide
+  if one saved key press is worth it.
+</Callout>
+
+**On Ubuntu 24.04 this won't work as written.** It packages
+[ydotool 0.1.8](https://launchpad.net/ubuntu/+source/ydotool), and the number codes the command uses
+came with [version 1.0.0](https://github.com/ReimuNotMoe/ydotool#changelog).
+
+### Text goes to the wrong window, or nothing happens
+
+The command waits a tenth of a second before it presses the keys. If your desktop takes longer to
+go back to the last window, the paste can miss. One person on GNOME, with Ubuntu 26.04 and CopyQ 13,
+[uses their own CopyQ command](https://github.com/hluk/CopyQ/issues/2136#issuecomment-4603312682)
+with a longer wait and Ctrl + V in place of Shift + Insert. They call it a hack and say it has held
+up for them.
+
+You may also read advice to turn off **Focus last window** in the History tab. In #2136 one person
+saw no change and another said it worked only sometimes.
+
+## CopyQ freezes for 25 seconds when you paste on GNOME
+
+This is a different problem. In [issue #3806](https://github.com/hluk/CopyQ/issues/3806), opened on
+3 December 2026, pasting in any app hangs for about 25 seconds after you pick an item. It was
+reported with the CopyQ 17.0.0 AppImage and CopyQ's GNOME extension, on Ubuntu 26.04.
+
+The person who reported it got around it by starting CopyQ through XWayland:
+
+```bash
+env QT_QPA_PLATFORM=xcb copyq
+```
+
+Quit CopyQ first, so that the new one is the only one running. If CopyQ starts at login, put the same
+thing in the `Exec=` line of `~/.config/autostart/copyq.desktop`.
+
+This stops the freeze. It doesn't make CopyQ paste for you. CopyQ's docs warn that it can also
+[break recording](https://github.com/hluk/CopyQ/issues/3587) on some systems, so copy a few things
+and check that they show up. The report has no reply from the developer yet, and its author says an
+AI tool helped write it, so treat its explanation of the cause as unconfirmed.
+
+## If you are on X11
+
+Pasting should work there. These are the things CopyQ's FAQ says to check:
+
+- **The setting.** Turn on **Paste to current window** in the History tab.
+- **The keys.** CopyQ presses Shift + Insert. Try that by hand in the app you paste into. If it does
+  nothing, CopyQ has a setting called
+  [window_paste_with_ctrl_v_regex](https://copyq.readthedocs.io/en/latest/scripting-api.html) that
+  makes it press Ctrl + V in the windows you name.
+- **The format.** Some apps can't accept what you copied, such as an image in a plain text box.
+
+You may also find [issue #3383](https://github.com/hluk/CopyQ/issues/3383) in a search. That one is
+about Windows 11, so its details don't apply here.
+
+## Which fix to use
+
+<SupportTable
+  headers={["What happens", "Try this", "Watch out for"]}
+  rows={[
+    { name: "Nothing is pasted, but Ctrl + V works", cells: ["Keep pressing Ctrl + V, or Fix 1", "Fix 1 needs ydotool and the input group"] },
+    { name: "Text lands in the wrong window", cells: ["Press Ctrl + V yourself, or Fix 1 with a longer wait", "Turning off Focus last window may not help"] },
+    { name: "Pasting freezes for 25 seconds on GNOME", cells: ["Start CopyQ with QT_QPA_PLATFORM=xcb", "It can break recording on some systems"] },
+    { name: "It fails on X11 too", cells: ["Check the setting, the keys and the format", "Fix 1 is for Wayland"] },
+  ]}
+/>
+
+If the problem is that CopyQ won't open from its shortcut, that has its own fix:
+[clipboard manager shortcut not working on Wayland](/blog/clipboard-shortcut-not-working-wayland).
+
+## If you only want pasting to work on GNOME
+
+Clipmer is ours, so weigh this with that in mind. It can paste the entry you pick on GNOME, through
+a small GNOME extension that comes with the app. It doesn't need ydotool or the `input` group.
+
+- **It is off by default.** Turn on **Auto-paste on select** in **Settings → General**, then log out
+  and back in once.
+- **It works on GNOME only,** versions 46 to 51. On KDE, Sway or Hyprland you press Ctrl + V.
+- **It doesn't paste into terminals.** It presses Ctrl + V, and most terminals want Ctrl + Shift + V.
+- **It keeps text only.** The free version shows and searches the newest 100 entries.
+
+CopyQ is the better tool if you copy images or write scripts for your clipboard. Clipmer does
+neither. If those matter to you, stay with CopyQ and press Ctrl + V.
+
+<InstallCommand />
+
+For other choices on Ubuntu, see [clipboard history on Ubuntu](/blog/clipboard-history-ubuntu).

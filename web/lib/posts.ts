@@ -36,6 +36,28 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "copyq-not-pasting-wayland",
+    title: "CopyQ not pasting on Wayland? Why, and what to try",
+    seoTitle: "CopyQ Not Pasting on Wayland: Why, and What to Try",
+    metaDescription:
+      "CopyQ can't paste into other windows on Wayland. What to check first, the Wayland Support command with ydotool, and the 25-second freeze on GNOME.",
+    description:
+      "Why CopyQ copies the item you pick but doesn't paste it on Wayland, what to check first, how to add CopyQ's Wayland Support command with ydotool and what that costs you, and how to get around the 25-second freeze on GNOME. Read from CopyQ's own docs, code and issues on 28 December 2026.",
+    date: "2026-12-28",
+    tags: ["Clipboard", "Wayland", "Linux"],
+    readingMinutes: 6,
+    related: ["clipboard-manager-auto-paste-wayland", "clipboard-shortcut-not-working-wayland", "best-clipboard-manager-linux"],
+    toc: [
+      { id: "why-copyq-doesnt-paste-on-wayland", title: "Why CopyQ doesn't paste on Wayland" },
+      { id: "check-these-first", title: "Check these first" },
+      { id: "fix-1-make-copyq-paste-with-the-wayland-support-command", title: "Fix 1: make CopyQ paste with the Wayland Support command" },
+      { id: "copyq-freezes-for-25-seconds-when-you-paste-on-gnome", title: "CopyQ freezes for 25 seconds when you paste on GNOME" },
+      { id: "if-you-are-on-x11", title: "If you are on X11" },
+      { id: "which-fix-to-use", title: "Which fix to use" },
+      { id: "if-you-only-want-pasting-to-work-on-gnome", title: "If you only want pasting to work on GNOME" },
+    ],
+  },
+  {
     slug: "clipboard-indicator-alternative",
     title: "Clipboard Indicator alternatives, and what to try before you switch",
     seoTitle: "Clipboard Indicator Alternative: Fix It or Switch",
@@ -44,6 +66,7 @@ export const POSTS: Post[] = [
     description:
       "What people report with the Clipboard Indicator GNOME extension, which problems version 74 changed, and four things to try before you replace it. Then Clipboard History, GPaste, CopyQ and our own Clipmer compared on images, pasting, passwords and GNOME versions, with pros, cons and who each one suits. Read from each project's docs, code and issues on 27 December 2026.",
     date: "2026-12-27",
+    updated: "2026-12-28",
     tags: ["Clipboard", "GNOME", "Linux"],
     readingMinutes: 9,
     related: ["clipboard-extension-stopped-working-gnome-upgrade", "best-clipboard-manager-linux", "clipboard-manager-saving-passwords-linux"],
@@ -503,20 +526,20 @@ export const POSTS: Post[] = [
   },
   {
     slug: "clipboard-extension-stopped-working-gnome-upgrade",
-    title: "Clipboard extension stopped working after a GNOME upgrade? Why it happens every six months, and what to do",
-    seoTitle: "Clipboard Indicator Broken on GNOME 51: What to Do",
+    title: "Clipboard extension stopped working after a GNOME upgrade? How to fix it, and why it keeps happening",
+    seoTitle: "Clipboard Extension Not Working After a GNOME Upgrade",
     metaDescription:
-      "Clipboard Indicator has no GNOME 51 build, so it stops after the Ubuntu 26.10 or Fedora 45 upgrade. The 30-second check, the fixes, and where your history is.",
+      "Clipboard extension gone after a GNOME upgrade? Check its state in 30 seconds, update it, and see which ones work on GNOME 51. Clipboard Indicator now does.",
     description:
-      "Clipboard history gone from the top bar after a GNOME upgrade? The extension was refused, not broken: its build does not list your Shell version. Why this happens every six months, the 30-second check, the two fixes and when the override is a bad idea, where each extension keeps its history file, and the GNOME 51 status of Clipboard Indicator, Clipboard History, Copyous, GPaste and Pano.",
+      "Clipboard history gone from the top bar after a GNOME upgrade? The extension was refused, not broken: its build does not list your Shell version. The 30-second check, the two fixes and when the override is a bad idea, where each extension keeps its history file, and which of Clipboard Indicator, Clipboard History, Copyous, GPaste and Pano work on GNOME 51.",
     date: "2026-11-02",
-    updated: "2026-12-08",
+    updated: "2026-12-28",
     tags: ["Clipboard", "GNOME", "Ubuntu", "Linux"],
     readingMinutes: 9,
     related: ["clipboard-history-fedora", "clipboard-history-ubuntu", "best-clipboard-manager-wayland"],
     toc: [
       { id: "what-you-are-seeing", title: "What you are seeing" },
-      { id: "right-now-clipboard-indicator-has-no-gnome-51-build", title: "Right now: Clipboard Indicator has no GNOME 51 build" },
+      { id: "which-clipboard-extensions-work-on-gnome-51", title: "Which clipboard extensions work on GNOME 51" },
       { id: "why-this-happens-every-six-months", title: "Why this happens every six months" },
       { id: "check-in-30-seconds", title: "Check in 30 seconds" },
       { id: "fix-1-update-the-extension-then-look-at-github", title: "Fix 1: update the extension, then look at GitHub" },
@@ -533,9 +556,9 @@ export const POSTS: Post[] = [
     metaDescription:
       "Fedora ships no clipboard history. Which extensions load on Fedora 44 (GNOME 50) and 45 (GNOME 51), the dnf commands, and the check to run after each upgrade.",
     description:
-      "Fedora ships no clipboard history, and because it tracks upstream GNOME every release changes the Shell version your extensions must declare. Which clipboard extensions load on Fedora 44 (GNOME 50) and Fedora 45 (GNOME 51), GPaste and CopyQ from Fedora's own repository with the versions dnf installs, why Clipboard Indicator does not load on 45 yet, and the 30-second check to run after every upgrade.",
+      "Fedora ships no clipboard history, and because it tracks upstream GNOME every release changes the Shell version your extensions must declare. Which clipboard extensions load on Fedora 44 (GNOME 50) and Fedora 45 (GNOME 51), GPaste and CopyQ from Fedora's own repository with the versions dnf installs, the Clipboard Indicator version you need on 45, and the 30-second check to run after every upgrade.",
     date: "2026-11-02",
-    updated: "2026-12-08",
+    updated: "2026-12-28",
     tags: ["Clipboard", "GNOME", "Linux"],
     readingMinutes: 9,
     related: ["clipboard-extension-stopped-working-gnome-upgrade", "clipboard-history-ubuntu", "best-clipboard-manager-wayland"],
@@ -545,7 +568,7 @@ export const POSTS: Post[] = [
       { id: "option-1-clipboard-history-extension-declares-gnome-48-to-51", title: "Option 1: Clipboard History extension (declares GNOME 48 to 51)" },
       { id: "what-the-fedora-45-beta-showed-extensions-break-before-their-builds-catch-up", title: "What the Fedora 45 beta showed: extensions break before their builds catch up" },
       { id: "option-2-gpaste-from-fedoras-own-repository", title: "Option 2: GPaste from Fedora's own repository" },
-      { id: "option-3-clipboard-indicator-on-fedora-fine-on-44-not-on-45-yet", title: "Option 3: Clipboard Indicator on Fedora: fine on 44, not on 45 yet" },
+      { id: "option-3-clipboard-indicator-on-fedora-44-and-45", title: "Option 3: Clipboard Indicator on Fedora 44 and 45" },
       { id: "option-4-copyq-from-the-fedora-repository", title: "Option 4: CopyQ from the Fedora repository" },
       { id: "option-5-clipmer-whose-capture-does-not-depend-on-an-extension", title: "Option 5: Clipmer, whose capture does not depend on an extension" },
       { id: "which-one-by-what-you-need", title: "Which one, by what you need" },
@@ -577,28 +600,29 @@ export const POSTS: Post[] = [
   },
   {
     slug: "clipboard-history-linux-mint",
-    title: "Clipboard history on Linux Mint: Cinnamon has none, and here is what works",
-    seoTitle: "Clipboard History on Linux Mint and Cinnamon",
+    title: "Clipboard history on Linux Mint 27 and 22.3: how to get it on Cinnamon",
+    seoTitle: "Linux Mint Clipboard History: How to Get It (Mint 27)",
     metaDescription:
-      "Linux Mint has no clipboard history, but Cinnamon runs on X11, so every clipboard manager works. Spices applets, CopyQ, Diodon and Clipmer on Mint 22.3.",
+      "Linux Mint has no clipboard history of its own. How to add one on Mint 27 and 22.3 with CopyQ or a Cinnamon applet, and open it with Super + V.",
     description:
-      "Cinnamon ships no clipboard history, and Linux Mint 22.3 is no different. Because Mint logs you into X11 by default, every clipboard manager still works there, the opposite of the GNOME story. Both Spices applets compared honestly, CopyQ and Diodon from the repositories, where Clipmer stands untested on Cinnamon, and how to bind a Super+V-style shortcut in Cinnamon's Keyboard settings.",
+      "Linux Mint and Cinnamon ship no clipboard history. How to add one on Mint 27 and 22.3: CopyQ from the repositories, the two Cinnamon applets and the problem each one has, Diodon, and our own Clipmer with its limits. What changed in Mint 27, why the Wayland session is not ready for clipboard managers, and how to open your history with Super + V.",
     date: "2026-11-02",
-    updated: "2026-12-14",
+    updated: "2026-12-28",
     tags: ["Clipboard", "Linux", "Tools"],
-    readingMinutes: 9,
+    readingMinutes: 7,
     related: ["clipboard-history-ubuntu", "copyq-alternatives", "win-v-clipboard-history-linux"],
     toc: [
-      { id: "cinnamon-has-no-clipboard-history-and-on-x11-that-is-easy-to-fix", title: "Cinnamon has no clipboard history, and on X11 that is easy to fix" },
+      { id: "does-linux-mint-have-a-clipboard-history", title: "Does Linux Mint have a clipboard history?" },
+      { id: "what-changed-in-mint-27", title: "What changed in Mint 27" },
       { id: "first-check-which-session-you-are-in", title: "First, check which session you are in" },
-      { id: "option-1-a-cinnamon-clipboard-applet-from-spices", title: "Option 1: a Cinnamon clipboard applet from Spices" },
-      { id: "option-2-copyq-from-the-mint-repositories", title: "Option 2: CopyQ from the Mint repositories" },
-      { id: "option-3-diodon-parcellite-and-clipit", title: "Option 3: Diodon, Parcellite and ClipIt" },
-      { id: "option-4-clipmer", title: "Option 4: Clipmer" },
+      { id: "option-1-copyq-the-one-most-people-should-try", title: "Option 1: CopyQ, the one most people should try" },
+      { id: "option-2-a-cinnamon-clipboard-applet", title: "Option 2: a Cinnamon clipboard applet" },
+      { id: "option-3-diodon-and-the-older-tools", title: "Option 3: Diodon and the older tools" },
+      { id: "option-4-clipmer-which-is-ours", title: "Option 4: Clipmer, which is ours" },
       { id: "which-one-to-pick", title: "Which one to pick" },
-      { id: "set-a-super-v-style-shortcut-in-cinnamon", title: "Set a Super + V-style shortcut in Cinnamon" },
-      { id: "if-you-switch-to-the-wayland-session-later", title: "If you switch to the Wayland session later" },
-      { id: "one-thing-to-know-before-installing-any-of-these", title: "One thing to know before installing any of these" },
+      { id: "open-clipboard-history-with-super-v-on-linux-mint", title: "Open clipboard history with Super + V on Linux Mint" },
+      { id: "clipboard-managers-on-cinnamons-wayland-session", title: "Clipboard managers on Cinnamon's Wayland session" },
+      { id: "before-you-install-one", title: "Before you install one" },
     ],
   },
   {
@@ -1164,6 +1188,8 @@ export const POST_CONTENT: Record<
     import("@/content/blog/best-clipboard-manager-linux.mdx"),
   "clipboard-indicator-alternative": () =>
     import("@/content/blog/clipboard-indicator-alternative.mdx"),
+  "copyq-not-pasting-wayland": () =>
+    import("@/content/blog/copyq-not-pasting-wayland.mdx"),
 };
 
 /** Newest first. */
