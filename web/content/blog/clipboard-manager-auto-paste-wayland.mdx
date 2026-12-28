@@ -11,7 +11,7 @@ any of them. [A question on Launchpad](https://answers.launchpad.net/ubuntu/+que
 described it in 2017, and the
 [README of a much newer clipboard manager](https://github.com/davidboulay/Clippy) still carries
 the same disclaimer: no auto-paste, press Ctrl+V yourself. CopyQ's FAQ is just as direct:
-pasting from CopyQ "works only on Windows, macOS and X11 on Linux."
+[pasting from CopyQ](/blog/copyq-not-pasting-wayland) "works only on Windows, macOS and X11 on Linux."
 
 Here is why, the ways around it, and what each one costs you.
 
@@ -123,7 +123,7 @@ The honest list:
 
 - **Terminals.** GNOME Terminal, Ptyxis and most others paste with **Ctrl + Shift + V**.
   Plain Ctrl+V sends a control character to the shell instead. Auto-paste presses Ctrl+V,
-  so in a terminal choose the entry and paste with Ctrl+Shift+V yourself.
+  so in a terminal choose the entry and [paste with Ctrl+Shift+V](/blog/copy-paste-linux-terminal) yourself.
 - **KDE Plasma and the wlroots compositors.** The helper is a GNOME Shell extension, so it
   only exists on GNOME. Clipmer still records and restores your history elsewhere; you
   press Ctrl+V.

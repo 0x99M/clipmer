@@ -116,7 +116,7 @@ Debian 13 packages [CopyQ 10.0.0](https://sources.debian.org/src/copyq/); upstre
 usable on GNOME's Wayland session: from that version,
 [its changelog says](https://github.com/hluk/CopyQ/blob/master/CHANGES.md), the clipboard
 monitor and provider processes run in XWayland mode on GNOME, because GNOME doesn't support
-Wayland's data-control protocol. Global shortcuts are still the rough edge on Wayland, so
+Wayland's [data-control protocol](/wayland-clipboard-support). Global shortcuts are still the rough edge on Wayland, so
 plan to bind one in GNOME's own keyboard settings (the
 [shortcut section below](#set-a-super-v-style-shortcut) has the steps). On the Xorg
 session it works as a plain X11 app.
@@ -148,7 +148,7 @@ What we checked, and what we didn't:
   include one, unlike Ubuntu. To see the icon, install
   [`gnome-shell-extension-appindicator`](https://sources.debian.org/src/gnome-shell-extension-appindicator/),
   turn it on in Extension Manager, then log out and back in.
-- **Auto-paste.** Off by default, GNOME only, and not for terminals. Its helper declares
+- **[Auto-paste](/blog/clipboard-manager-auto-paste-wayland).** Off by default, GNOME only, and not for terminals. Its helper declares
   GNOME Shell 46 to 51, which includes Debian 13's 48. Untested on Debian.
 
 The free version shows 100 entries and can hide entries. [Clipmer Pro](/pro) is a one-time
@@ -203,7 +203,7 @@ gnome-extensions list
 gnome-extensions info clipboard-history@alexsaveau.dev
 ```
 
-`State: OUT OF DATE` means the build you have doesn't list the new Shell. Update it from
+[`State: OUT OF DATE`](/blog/clipboard-extension-stopped-working-gnome-upgrade) means the build you have doesn't list the new Shell. Update it from
 Extension Manager, which fetches the build made for your Shell if there is one. GPaste
 from apt comes with the matching version, so it needs nothing.
 

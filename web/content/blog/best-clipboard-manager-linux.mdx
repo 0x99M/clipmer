@@ -111,8 +111,8 @@ extra tools, per the same page.
 - On GNOME Wayland, recording needs a recent system package and its extension.
 - Open Wayland bugs: the shortcut toggling twice at login on KDE
   ([#3792](https://github.com/hluk/CopyQ/issues/3792)), shortcuts failing on Plasma with
-  Fedora 43 ([#3488](https://github.com/hluk/CopyQ/issues/3488)), pasting into the wrong
-  window ([#2136](https://github.com/hluk/CopyQ/issues/2136)) and a 25-second freeze after
+  Fedora 43 ([#3488](https://github.com/hluk/CopyQ/issues/3488)), [pasting into the wrong
+  window](/blog/copyq-not-pasting-wayland) ([#2136](https://github.com/hluk/CopyQ/issues/2136)) and a 25-second freeze after
   picking an item on GNOME ([#3806](https://github.com/hluk/CopyQ/issues/3806)).
 - The interface is dense, and most of its power is in scripting.
 
@@ -294,7 +294,7 @@ Settings can import a text export from CopyQ.
 - Hidden entries, for screen shares.
 - Records copies without a GNOME Shell extension, so a GNOME upgrade doesn't stop the
   history. The optional auto-paste helper is an extension, though.
-- Saves the history to disk on every change, so it survives a restart.
+- Saves the history to disk on every change, so it [survives a restart](/blog/clipboard-history-after-reboot-linux).
 - One open issue on GitHub.
 
 **Cons:**
@@ -307,7 +307,7 @@ Settings can import a text export from CopyQ.
 - **The free version shows and searches the newest 100 entries and saves up to 200.** Pro
   shows all 200. Entries filed in folders, a Pro feature, are kept beyond that.
 - **No time-based clearing and no sync** to another computer.
-- **Auto-paste works on GNOME only** and is off by default. It presses Ctrl+V for you, so
+- **[Auto-paste works on GNOME only](/blog/clipboard-manager-auto-paste-wayland)** and is off by default. It presses Ctrl+V for you, so
   it isn't for terminals. There is no auto-paste on KDE.
 - **It opens in the middle of a screen,** or where you last moved it. It does not open at
   the mouse or text cursor.
