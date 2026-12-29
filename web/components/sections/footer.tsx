@@ -6,7 +6,6 @@ import { GitHubIcon } from "@/components/icons";
 /** Our other products. Clipmer leaves itself out; every link opens a new tab. */
 const MORE_FROM = [
   { name: "Shadowkit", href: "https://shadowkit.app", line: "habits, money and notes on Android" },
-  { name: "Dotpane", href: "https://dotpane.com", line: "dashboards from small panes" },
   { name: "ShadowWidget", href: "https://shadowwidget.com", line: "your own Android widgets" },
   { name: "0x99M", href: "https://www.0x99m.com/portfolio", line: "all apps, built solo" },
 ] as const;
