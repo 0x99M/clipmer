@@ -1,0 +1,143 @@
+import { SupportTable } from "@/components/blog/support-table";
+import { Callout } from "@/components/blog/callout";
+import { InstallCommand } from "@/components/blog/install-command";
+import { Screenshot } from "@/components/screenshot";
+
+Clipmer is a clipboard history app for Linux, and we make it. If you copy commands, keys and
+bits of code all day, it does four things for you. It finds a command you copied before. It
+hides an API key in its list before you share your screen. It keeps snippets in folders. And
+it puts any of them back on the clipboard, ready to paste into a terminal or Claude Code.
+
+It keeps text only, it doesn't spot secrets for you, and its history file isn't encrypted.
+[The limits](#what-clipmer-doesnt-do) are all listed below, so you can rule it out quickly.
+
+## The short answer
+
+<SupportTable
+  headers={["What you want to do", "How it works in Clipmer", "Free or Pro"]}
+  rows={[
+    { name: "Find an SSH command again", cells: ["Ctrl+Shift+D, type part of it, ↓, Enter", "Free, in the newest 100 entries"] },
+    { name: "Hide an API key on screen", cells: ["⋯ menu → Hide. You do it by hand, for each entry", "Free"] },
+    { name: "Keep snippets in folders", cells: ["⋯ menu → Add to folder", "Pro, $9 once"] },
+    { name: "Paste into a terminal", cells: ["Pick the entry, then press Ctrl+Shift+V yourself", "Free"] },
+  ]}
+  caption="From the source code of Clipmer 3.6.4, read on 30 December 2026."
+/>
+
+To try the free version on Ubuntu:
+
+<InstallCommand />
+
+The [install page](/install) has the `.rpm` and the AppImage.
+
+## Find an SSH command and paste it again
+
+Every text you copy goes into the list, so the `ssh` line from this morning is already there.
+
+1. Press **Ctrl + Shift + D** to open the window.
+2. Type part of the command, such as `ssh` or `staging`. The list gets shorter as you type.
+3. Press **↓** to pick the first match, then **Enter**. The window closes and the command is on
+   your clipboard.
+
+<Screenshot shot="search" />
+
+Three things help to know:
+
+- **It looks for exactly what you type, in that order.** Capital letters don't matter. But
+  `ssh staging` won't find `ssh deploy@staging.example.com`, because those two words aren't
+  next to each other. Type `staging` instead.
+- **It searches the whole entry,** so a word in the middle of a long script still finds it.
+- **Copying the same command twice doesn't fill the list.** The old entry moves back to the top.
+
+Clipmer only knows what you copied. A command you typed and never copied is in your shell
+history, and **Ctrl + R** is the way to find that one.
+
+## Hide an API key before you share your screen
+
+You open the history to find a link, and the key you copied an hour ago is in the list for
+everyone to see. Hiding the entry stops that:
+
+1. Open the **⋯** menu on the entry.
+2. Choose **Hide**.
+
+The entry now shows as ten dots, whatever its real length. Search skips it, and its full view
+stays covered until you press **Reveal**. Picking it still copies the real key. If you copy the same
+key again while that entry is in the list, it stays hidden.
+
+<Screenshot shot="history" />
+
+**Clipmer doesn't recognise keys.** It has no list of key formats and doesn't look for
+passwords. A new key is readable in the list until you hide it, so do it before the call.
+
+Hiding only changes Clipmer's own window. The key is still readable in your editor, and in any
+terminal you paste it into. If a real key was already seen, hiding it is too late. Follow
+[what to do when an API key was shown on a screen share](/blog/api-key-shown-on-screen-share),
+which starts with revoking it.
+
+## Keep snippets in folders
+
+This part needs [Clipmer Pro](/pro), $9 once. A long history still loses things: once it is full, the
+oldest entry drops off. An entry in a folder doesn't. It also stays when you clear the history.
+
+- **Add one:** copy the snippet, open its **⋯** menu and choose **Add to folder**.
+- **Switch folders:** press **Shift + Tab**, or click the tabs above the list.
+- **Add a note,** such as "staging box". Press **Tab** in the search box to search your notes
+  instead of the text.
+
+<Screenshot shot="folders" />
+
+A snippet is the exact text you copied. You can't edit it inside Clipmer, and it can't fill in a
+name or a date. If you need that, a text expander fits better, and
+[reusing text snippets on Linux](/blog/reuse-text-snippets-linux) compares the options.
+
+## Paste into a terminal or Claude Code on Wayland
+
+Pick the entry in Clipmer, go back to the terminal and press **Ctrl + Shift + V**. That is the
+paste shortcut in most Linux terminals.
+[Copy and paste in the Linux terminal](/blog/copy-paste-linux-terminal) lists it for each one.
+
+Claude Code runs inside your terminal, so use the terminal's shortcut there too. Don't use
+Ctrl+V for text: [its docs](https://code.claude.com/docs/en/interactive-mode) list that key for
+pasting an image. A paste of more than 800 characters or three lines shows up as a short
+placeholder, and the full text is still sent, according to
+[the same docs](https://code.claude.com/docs/en/terminal-config#paste-large-content).
+
+<Callout type="note" title="Auto-paste doesn't suit terminals">
+  Clipmer can paste for you on GNOME, using a small GNOME extension. It is off by default. It
+  always presses Ctrl+V, and it can't tell that you are in a terminal. In bash, Ctrl+V doesn't
+  paste. It waits for the next key and types that as a raw character. Auto-paste is useful in a
+  browser or an editor. In a terminal, leave it off.
+</Callout>
+
+## What Clipmer doesn't do
+
+- **No images or files.** It records text only.
+- **It doesn't skip passwords.** Password managers can mark a copy as "don't record this".
+  Clipmer doesn't read that mark, so the password lands in the list like anything else.
+- **The history isn't encrypted.** It is a plain file, `~/.config/clipmer/clipmer-data.json`, and
+  hidden entries are readable in it. Anyone who can read your files can read them.
+- **The free version shows and searches the newest 100 entries.** It saves up to 200, and Pro
+  shows them all.
+- **No sync** between computers.
+- **Auto-paste is for GNOME only,** and off until you turn it on.
+- **It can't open at your text cursor.** It opens where you last left it. If there is no saved
+  place, it opens in the middle of the screen your pointer is on.
+- **It can miss very fast copies.** It checks the clipboard twice a second.
+- **Very long copies are cut** at 262,144 characters, so don't count on it for a huge log.
+- **You can read the source, but the licence isn't an open one.** It is PolyForm Strict, which
+  doesn't allow changed or shared copies.
+
+If images or skipped passwords matter to you, pick another tool.
+[The best clipboard managers for Linux](/blog/best-clipboard-manager-linux) shows which ones do
+each. If you are leaving a GNOME extension that stopped working, start with
+[Clipboard Indicator alternatives](/blog/clipboard-indicator-alternative).
+
+## How we checked
+
+We read Clipmer 3.6.4's source code on 30 December 2026 for each step and limit on this page. The
+two facts about Claude Code come from its docs, read the same day. We did not run a paste test in
+each terminal for this page. The screenshots show the real Clipmer window with example entries.
+
+<Callout type="note" title="Update log">
+  30 December 2026: first published.
+</Callout>

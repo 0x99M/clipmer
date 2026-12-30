@@ -36,6 +36,28 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: "clipboard-manager-for-developers-linux",
+    title: "Clipmer for developers: SSH commands, API keys and snippets on Linux",
+    seoTitle: "Clipboard Manager for Developers on Linux: 4 Uses",
+    metaDescription:
+      "Find an SSH command you copied, hide an API key before a screen share, keep snippets in folders, and paste into a terminal. With Clipmer's limits.",
+    description:
+      "Four uses for a clipboard history when you copy commands, keys and code: finding an SSH command again, hiding an API key before a screen share, keeping snippets in folders, and pasting into a terminal or Claude Code on Wayland. What is free, what is Pro, and what Clipmer doesn't do.",
+    date: "2026-12-30",
+    tags: ["Clipboard", "Linux", "Wayland"],
+    readingMinutes: 5,
+    related: ["copy-paste-linux-terminal", "api-key-shown-on-screen-share", "best-clipboard-manager-linux"],
+    toc: [
+      { id: "the-short-answer", title: "The short answer" },
+      { id: "find-an-ssh-command-and-paste-it-again", title: "Find an SSH command and paste it again" },
+      { id: "hide-an-api-key-before-you-share-your-screen", title: "Hide an API key before you share your screen" },
+      { id: "keep-snippets-in-folders", title: "Keep snippets in folders" },
+      { id: "paste-into-a-terminal-or-claude-code-on-wayland", title: "Paste into a terminal or Claude Code on Wayland" },
+      { id: "what-clipmer-doesnt-do", title: "What Clipmer doesn't do" },
+      { id: "how-we-checked", title: "How we checked" },
+    ],
+  },
+  {
     slug: "copyq-not-pasting-wayland",
     title: "CopyQ not pasting on Wayland? Why, and what to try",
     seoTitle: "CopyQ Not Pasting on Wayland: Why, and What to Try",
@@ -1190,6 +1212,8 @@ export const POST_CONTENT: Record<
     import("@/content/blog/clipboard-indicator-alternative.mdx"),
   "copyq-not-pasting-wayland": () =>
     import("@/content/blog/copyq-not-pasting-wayland.mdx"),
+  "clipboard-manager-for-developers-linux": () =>
+    import("@/content/blog/clipboard-manager-for-developers-linux.mdx"),
 };
 
 /** Newest first. */
